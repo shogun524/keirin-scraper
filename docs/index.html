@@ -248,7 +248,7 @@
 <header class="top">
   <div class="inner">
     <h1>競輪AI予想</h1>
-    <p class="meta"><b>2026-11-29(日)</b> ・ 更新 2026-11-29 04:12 ・ オッズ取得 0/54レース</p>
+    <p class="meta"><b>2026-11-29(日)</b> ・ 更新 2026-11-29 07:38 ・ オッズ取得 1/54レース</p>
     <div class="actions">
       <button type="button" class="btn" onclick="location.href=location.pathname+'?t='+Date.now()">↻ 最新を表示</button>
       <a class="btn btn-sub" href="https://github.com/shogun524/keirin-scraper/actions/workflows/daily.yml" target="_blank" rel="noopener">オッズを今すぐ取り直す</a>
@@ -264,6 +264,9 @@
   .nbets .nb-name { display: inline-block; font-weight: 700; color: #1F4D3A; margin-right: 4px; }
   .nbets .nb-teki .nb-name, .nbets .nb-girt .nb-name { color: #8A5A00; }
   .nbets .nb-ref .nb-name { color: #5B6B8A; }
+  .ana-line { margin: 6px 0 0; font-size: .82rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .ana-line b { color: #8A5A00; } .ana-line small { color: var(--ink-soft); font-size: .7rem; }
+  .ana-line .carx { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .75rem; border: 1px solid #0002; }
   .nbets .nb-ref .nb-name::after { content: "参考"; margin-left: 4px; padding: 0 4px; border: 1px solid #5B6B8A; border-radius: 3px; font-size: .68rem; font-weight: 400; }
   .nb-st { display: inline-block; padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: .78rem; }
   .nb-st.buy { background: #C0392B; color: #fff; }
@@ -347,6 +350,7 @@
     <br><b>参考</b>(11/27〜・検証中・買い推奨ではない。サイトには出さず、成績ページで記録だけ) = 1点2〜3倍未満の目は買わない前提で全券種を総当たりした中の上位。S級ワイド(人気1〜3位−AI2〜3位)、チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)、チャレンジ3連単(3着内率1〜3位→人気1〜4位→人気2〜3位)。何百万通りの中の上位なので偶然の可能性が高く、成績ページの実績で確かめています。</li>
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
+  <li><b>穴を買うならここから</b> … 3連単が100倍以上で決まるとしたら、各選手が3着以内に来る率(オッズから)の上位3人。過去の万車1万4千レースで、1位の選手は57%で3着以内に来ています(人気1位52%・AI1位50%より高い)。穴を狙うときの軸の候補に。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
   <li><b>★</b> … AIの買い目が「買い」になっているレース。</li>
 </ul></details><details class="aibet-summary fold"><summary><h2>今日の買い目 <small>これからのレース・条件に合うもの</small></h2></summary><p class="aibet-none">これからのレースで条件に合うものはありません</p><p class="aibet-none">※過去2年の検証は通っていますが、的中は5〜11%で外れが長く続くことがあり、もうかる保証はありません。実績は成績ページで毎日更新しています。お金を入れるなら、なくなっても困らない額を先に決めてください。S級ワイドなどの「参考」は検証中のため、ここには出しません。</p></details>
@@ -751,62 +755,62 @@
         <div class="race-title">
           <h2>Ａ級チャレンジ選抜</h2>
           <p class="race-sub">佐世保 <span class="post-time">締切 10:29</span></p>
-          <div class="chips"><p class="manbaken muted">万車率 オッズ待ち</p></div>
+          <div class="chips"><p class="manbaken">万車率 <b class="hi">35%</b><span class="sep">・</span>目安 <b>6,330円</b><span class="sep">・</span><b>穴</b></p><p class="ana-line"><b>穴を買うならここから</b> <span class="carx" style="background:#e07a1f;color:#ffffff">7</span> 47%　<span class="carx" style="background:#ffffff;color:#1b2430">1</span> 45%　<span class="carx" style="background:#e8c221;color:#1b2430">5</span> 44%<small>(万車になるとき3着以内に来る率)</small></p></div>
         </div>
       </header>
-      <div class="nbets"><div class="nb nb-hon2"><span class="nb-name">本命2着</span> 3連単 全員→人気1位→3着内率1〜3位 (オッズ待ち) <small>0点</small>　<span class="nb-st wait">オッズ待ち</span><div class="nb-note">全員→人気1位→3着内率1〜3位・過去(7車・F1/F2) 的中5〜6%・回収率225〜261%(10万で頭打ち146〜155%)</div></div></div>
+      <div class="nbets"><div class="nb nb-hon2"><span class="nb-name">本命2着</span> 3連単 全員 → <b>1</b> → <b>1・2・4</b> <small>10点</small>　<span class="nb-st skip">見送り</span> 合成12.0倍<small>(条件15倍以上)</small><div class="nb-note">全員→人気1位→3着内率1〜3位・過去(7車・F1/F2) 的中5〜6%・回収率225〜261%(10万で頭打ち146〜155%)</div></div></div>
       <div class="table-scroll">
       <table class="ht"><colgroup><col style="width:26px"><col style="width:50px"><col><col style="width:62px"><col style="width:64px"></colgroup>
         <thead><tr><th>印</th><th>番</th><th>名前</th><th>人気</th><th>1着率</th></tr></thead>
         <tbody>
         <tr class="top-pick">
           <td class="c"><span class="mark">◎</span></td>
-          <td class="c ubc"><span class="carb" style="background:#1f5fc4;color:#ffffff">4</span></td>
-          <td class="horse">藤井 凜太郎<br><small class="sub">A3 ・ 逃 ・ 先頭 ・ 70.9点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>47.9</b><small>%</small><br><small class="sub">3着内61%</small></td>
+          <td class="c ubc"><span class="carb" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td class="horse">加藤 大輔<br><small class="sub">A3 ・ 追 ・ 2番手 ・ 73.7点</small></td>
+          <td class="r od">1番人気<br><small class="plc">34%</small></td>
+          <td class="r pct"><b>33.6</b><small>%</small><br><small class="sub">3着内65%</small></td>
         </tr>
         <tr class="">
           <td class="c"><span class="mark">○</span></td>
-          <td class="c ubc"><span class="carb" style="background:#ffffff;color:#1b2430">1</span></td>
-          <td class="horse">加藤 大輔<br><small class="sub">A3 ・ 追 ・ 2番手 ・ 73.7点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>31.9</b><small>%</small><br><small class="sub">3着内72%</small></td>
+          <td class="c ubc"><span class="carb" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td class="horse">内田 淳<br><small class="sub">A3 ・ 逃 ・ 先頭 ・ 77.8点</small></td>
+          <td class="r od">2番人気<br><small class="plc">22%</small></td>
+          <td class="r pct"><b>25.2</b><small>%</small><br><small class="sub">3着内56%</small></td>
         </tr>
         <tr class="">
           <td class="c"><span class="mark">▲</span></td>
-          <td class="c ubc"><span class="carb" style="background:#1b1b1b;color:#ffffff">2</span></td>
-          <td class="horse">内田 淳<br><small class="sub">A3 ・ 逃 ・ 先頭 ・ 77.8点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>10.3</b><small>%</small><br><small class="sub">3着内42%</small></td>
+          <td class="c ubc"><span class="carb" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td class="horse">藤井 凜太郎<br><small class="sub">A3 ・ 逃 ・ 先頭 ・ 70.9点</small></td>
+          <td class="r od">3番人気<br><small class="plc">17%</small></td>
+          <td class="r pct"><b>16.4</b><small>%</small><br><small class="sub">3着内54%</small></td>
         </tr>
         <tr class="">
           <td class="c"><span class="mark">△</span></td>
           <td class="c ubc"><span class="carb" style="background:#e8c221;color:#1b2430">5</span></td>
           <td class="horse">鶴岡 與之<br><small class="sub">A3 ・ 追 ・ 2番手 ・ 76.0点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>6.5</b><small>%</small><br><small class="sub">3着内38%</small></td>
+          <td class="r od">4番人気<br><small class="plc">10%</small></td>
+          <td class="r pct"><b>9.3</b><small>%</small><br><small class="sub">3着内43%</small></td>
         </tr>
         <tr class="">
           <td class="c"><span class="rk">5</span></td>
           <td class="c ubc"><span class="carb" style="background:#e07a1f;color:#ffffff">7</span></td>
           <td class="horse">照屋 将貴<br><small class="sub">A3 ・ 追 ・ 3番手 ・ 73.6点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>1.6</b><small>%</small><br><small class="sub">3着内47%</small></td>
+          <td class="r od">5番人気<br><small class="plc">9%</small></td>
+          <td class="r pct"><b>8.3</b><small>%</small><br><small class="sub">3着内49%</small></td>
         </tr>
         <tr class="">
           <td class="c"><span class="rk">6</span></td>
-          <td class="c ubc"><span class="carb" style="background:#d8322a;color:#ffffff">3</span></td>
-          <td class="horse">村上 順規<br><small class="sub">A3 ・ 追 ・ 3番手 ・ 66.9点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>1.1</b><small>%</small><br><small class="sub">3着内24%</small></td>
+          <td class="c ubc"><span class="carb" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td class="horse">川口 秀人<br><small class="sub">A3 ・ 追 ・ 4番手 ・ 66.6点</small></td>
+          <td class="r od">6番人気<br><small class="plc">4%</small></td>
+          <td class="r pct"><b>3.9</b><small>%</small><br><small class="sub">3着内16%</small></td>
         </tr>
         <tr class="">
           <td class="c"><span class="rk">7</span></td>
-          <td class="c ubc"><span class="carb" style="background:#2f8f4e;color:#ffffff">6</span></td>
-          <td class="horse">川口 秀人<br><small class="sub">A3 ・ 追 ・ 4番手 ・ 66.6点</small></td>
-          <td class="r od"><span class="na">オッズ待ち</span></td>
-          <td class="r pct"><b>0.6</b><small>%</small><br><small class="sub">3着内17%</small></td>
+          <td class="c ubc"><span class="carb" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td class="horse">村上 順規<br><small class="sub">A3 ・ 追 ・ 3番手 ・ 66.9点</small></td>
+          <td class="r od">7番人気<br><small class="plc">4%</small></td>
+          <td class="r pct"><b>3.3</b><small>%</small><br><small class="sub">3着内16%</small></td>
         </tr></tbody>
       </table>
       </div>
@@ -3307,7 +3311,7 @@
         <div class="race-title">
           <h2>Ａ級チャレンジ一般</h2>
           <p class="race-sub">小倉 <span class="post-time">締切 15:54</span></p>
-          <div class="chips"><p class="manbaken muted">万車率 オッズ待ち</p></div>
+          <div class="chips"><p class="manbaken">万車率 <b class="">30%</b><span class="sep">・</span>目安 <b>5,700円</b></p></div>
         </div>
       </header>
       <div class="nbets"><div class="nb nb-hon2"><span class="nb-name">本命2着</span> 3連単 全員→人気1位→3着内率1〜3位 (オッズ待ち) <small>0点</small>　<span class="nb-st wait">オッズ待ち</span><div class="nb-note">全員→人気1位→3着内率1〜3位・過去(7車・F1/F2) 的中5〜6%・回収率225〜261%(10万で頭打ち146〜155%)</div></div></div>
@@ -3375,7 +3379,7 @@
         <div class="race-title">
           <h2>Ａ級チャレンジ一般</h2>
           <p class="race-sub">小倉 <span class="post-time">締切 16:17</span></p>
-          <div class="chips"><p class="manbaken muted">万車率 オッズ待ち</p></div>
+          <div class="chips"><p class="manbaken">万車率 <b class="hi">53%</b><span class="sep">・</span>目安 <b>11,550円</b><span class="sep">・</span><b>穴</b></p></div>
         </div>
       </header>
       <div class="nbets"><div class="nb nb-hon2"><span class="nb-name">本命2着</span> 3連単 全員→人気1位→3着内率1〜3位 (オッズ待ち) <small>0点</small>　<span class="nb-st wait">オッズ待ち</span><div class="nb-note">全員→人気1位→3着内率1〜3位・過去(7車・F1/F2) 的中5〜6%・回収率225〜261%(10万で頭打ち146〜155%)</div></div></div>
