@@ -4386,7 +4386,7 @@ def render_jra_index(all_race_data, date=None, now=None):
     for rd in all_race_data:
         by.setdefault(rd["race_info"]["venue"], []).append(rd)
     order = sorted(by, key=lambda v: min((rd["race_info"].get("deadline") or "99") for rd in by[v]))
-    venues, n_odds, n_all, upcoming = [], 0, 0, []
+    venues, n_odds, n_all, upcoming, allr = [], 0, 0, [], []
     for vi, v in enumerate(order):
         rds = sorted(by[v], key=lambda rd: rd["race_info"]["race_no"])
         races = []
@@ -4404,7 +4404,42 @@ def render_jra_index(all_race_data, date=None, now=None):
             if buys and (info.get("deadline") or "") > hm:
                 upcoming.append((info.get("deadline") or "", VENUE_NAMES.get(v, v), info["race_no"], vi, buys))
         venues.append((VENUE_NAMES.get(v, v), races, nxt))
+        for rd in rds:
+            dl = rd["race_info"].get("deadline") or ""
+            if dl:
+                allr.append((dl, VENUE_NAMES.get(v, v), int(rd["race_info"]["race_no"]), vi, rd["race_info"].get("title") or ""))
     vlist = [(name, races) for name, races, nxt in venues]
+    # 締切が近いレース(11/29): 全会場から締切が近い順に。押すとそのレースを開く。残り時間は1秒ごとに更新
+    allr.sort()
+    soon = ('<div class="soon"><h2>締切が近いレース</h2><div class="soon-list">'
+            + "".join(f'<button type="button" class="soon-b" data-dl="{dl}" data-v="{vi}" data-r="{no}">'
+                      f'<b>{vn} {no}R</b><span class="soon-t">{J.esc(tt)}</span><span class="soon-c">締切 {dl}</span></button>'
+                      for dl, vn, no, vi, tt in allr)
+            + '<p class="soon-none" hidden>今日のレースは全部締め切りました</p></div></div>'
+            + """<script>
+(function(){
+  var MAX = 4;
+  function go(v, r){ var b = document.querySelector('.tab-btn[data-tab="tab-' + v + '"]'); if (b) b.click();
+    var p = document.getElementById('tab-' + v); var rb = p && p.querySelector('.race-tab-btn[data-no="' + r + '"]'); if (rb) rb.click();
+    var c = p && p.querySelector('.race-panel.active') || p; if (c) c.scrollIntoView({behavior:'smooth', block:'start'});
+    try { history.replaceState(null, '', '?v=' + v + '&r=' + r); } catch(e){} }
+  function tick(){
+    var now = new Date(), shown = 0;
+    document.querySelectorAll('.soon-b').forEach(function(b){
+      var hm = b.dataset.dl.split(':'), t = new Date(now); t.setHours(+hm[0], +hm[1], 0, 0);
+      var sec = Math.floor((t - now) / 1000);
+      if (sec < 0 || shown >= MAX) { b.hidden = true; return; }
+      b.hidden = false; shown++;
+      var m = Math.floor(sec / 60), s = sec % 60;
+      b.querySelector('.soon-c').textContent = '締切 ' + b.dataset.dl + '・あと' + (m >= 60 ? Math.floor(m/60) + '時間' + (m%60) + '分' : m + '分' + ('0' + s).slice(-2) + '秒');
+      b.classList.toggle('urgent', sec < 300);
+    });
+    var n = document.querySelector('.soon-none'); if (n) n.hidden = shown > 0;
+  }
+  document.querySelectorAll('.soon-b').forEach(function(b){ b.addEventListener('click', function(){ go(b.dataset.v, b.dataset.r); }); });
+  tick(); setInterval(tick, 1000);
+})();
+</script>""")
     upcoming.sort()
     lis = "".join(f'<li><a href="?v={vi}&r={no}"><b>{vn}{no}R</b></a> 締切{dl}　'
                   + "　".join(f'<span class="nb-st buy">{x["name"]}</span> {_bet_short(x)}'
@@ -4430,7 +4465,16 @@ def render_jra_index(all_race_data, date=None, now=None):
     import aite, json as _json
     aite_js = aite.INDEX_JS.replace("__COLORS__", _json.dumps({str(k): v for k, v in aite.CAR_COLORS.items()}))
     links = [("AI相手選び", "aite.html")] + links
-    page = J.page("競輪AI予想", meta, vlist, f"<style>{NB_CSS}{aite.INDEX_CSS}</style>" + guide + summary + aite_js, links,
+    soon_css = """
+  .soon { margin: 0 0 12px; } .soon h2 { font-size: .95rem; margin: 0 0 6px; }
+  .soon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .soon-b { text-align: left; border: 1px solid var(--paper-line); background: #fff; border-radius: 10px; padding: 8px 10px; cursor: pointer; font: inherit; color: var(--ink); }
+  .soon-b b { display: block; font-size: .95rem; } .soon-t { display: block; font-size: .7rem; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .soon-c { display: block; font-size: .78rem; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .soon-b.urgent { border-color: #B0433A; } .soon-b.urgent .soon-c { color: #B0433A; font-weight: 700; }
+  .soon-none { font-size: .8rem; color: var(--ink-soft); }
+"""
+    page = J.page("競輪AI予想", meta, vlist, f"<style>{NB_CSS}{aite.INDEX_CSS}{soon_css}</style>" + soon + guide + summary + aite_js, links,
                   "https://github.com/shogun524/keirin-scraper/actions/workflows/daily.yml",
                   footer_html="<p>確率は過去のデータからの推定で、的中や回収を保証するものではありません。車券の最終判断はご自身でお願いします。</p>")
     # 各会場で「次のレース」を初期表示にする
