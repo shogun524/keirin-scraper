@@ -25278,6 +25278,33 @@
 "cls": "Ｓ級予選",
 "race_type": "Ｓ級予選",
 "bet": "3連単",
-"line": "1-4-7・4.6倍"
+"line": "1-4-7・4.6倍",
+"settled": true,
+"result": "4-1-2",
+"payout": 0,
+"final_odds": 4.6
+},
+{
+"date": "2026-11-29",
+"rule": "K6",
+"ticket": "7-2-5",
+"tickets": [
+"7-2-5"
+],
+"url": "nk:202611298111:kokura",
+"venue": "小倉",
+"race_no": 11,
+"cup": "Ａ級 準決勝",
+"grade": null,
+"start_at": 1795950900,
+"close_at": 1795950600,
+"cls": "Ａ級予選 2",
+"race_type": "Ａ級予選 2",
+"bet": "3連単",
+"line": "1点・合成36.7倍",
+"settled": true,
+"result": "4-7-2",
+"payout": 0,
+"final_odds": 36.7
 }
 ]
