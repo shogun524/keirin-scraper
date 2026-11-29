@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 17:43",
+ "updated": "2026-11-29 18:12",
  "failures": [
   {
    "race": "2026-11-29 tamano 11R",
@@ -23,17 +23,26 @@
    }
   },
   {
-   "race": "2026-11-29 kokura 5R",
+   "race": "2026-11-29 kokura 6R",
    "diag": {
     "venue": "kokura",
-    "race_id": "8120261128020005",
+    "race_id": "8120261128020006",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-11-29 nara 7R",
+   "diag": {
+    "venue": "nara",
+    "race_id": "5320261129010007",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 3983,
- "with_result": 3216,
+ "with_result": 3218,
  "without_url": 0,
- "pending_eligible": 754
+ "pending_eligible": 755
 }
