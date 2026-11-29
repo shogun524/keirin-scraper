@@ -1,27 +1,18 @@
 {
- "updated": "2026-11-29 19:13",
+ "updated": "2026-11-29 19:42",
  "failures": [
   {
-   "race": "2026-11-29 tamano 12R",
-   "diag": {
-    "venue": "tamano",
-    "race_id": "6120261129010012",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-11-29 nara 9R",
+   "race": "2026-11-29 nara 10R",
    "diag": {
     "venue": "nara",
-    "race_id": "5320261129010009",
+    "race_id": "5320261129010010",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 3983,
- "with_result": 3223,
+ "with_result": 3225,
  "without_url": 0,
  "pending_eligible": 754
 }
