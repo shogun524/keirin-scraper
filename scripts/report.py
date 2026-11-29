@@ -4259,7 +4259,7 @@ NB_CSS = """
   .nbets .nb-teki .nb-name, .nbets .nb-girt .nb-name { color: #8A5A00; }
   .nbets .nb-ref .nb-name { color: #5B6B8A; }
   .ana-line { margin: 6px 0 0; font-size: .82rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-  .ana-line b { color: #8A5A00; } .ana-line small { color: var(--ink-soft); font-size: .7rem; }
+  .ana-line b { color: #8A5A00; } .ana-line .a1 { font-weight: 700; } .ana-line small { color: var(--ink-soft); font-size: .7rem; }
   .ana-line .carx { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .75rem; border: 1px solid #0002; }
   .nbets .nb-ref .nb-name::after { content: "参考"; margin-left: 4px; padding: 0 4px; border: 1px solid #5B6B8A; border-radius: 3px; font-size: .68rem; font-weight: 400; }
   .nb-st { display: inline-block; padding: 0 6px; border-radius: 4px; font-weight: 700; font-size: .78rem; }
@@ -4325,16 +4325,17 @@ def _ana_line(result):
     tot = sum(v for k, v in w.items() if tri[k] >= 100)
     if not tot:
         return ""
-    p = {}
+    p, p1 = {}, {}
     for k, v in w.items():
         if tri[k] >= 100:
+            p1[k[0]] = p1.get(k[0], 0) + v / tot
             for c in k:
                 p[c] = p.get(c, 0) + v / tot
     top = sorted(p, key=lambda c: -p[c])[:3]
-    fg, bg = None, None
-    items = "　".join(f'<span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span> {p[c]:.0%}' for c in top)
+    items = "　".join(f'<span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span> '
+                     f'<span class="a1">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}' for c in top)
     return (f'<p class="ana-line"><b>穴を買うならここから</b> {items}'
-            f'<small>(万車になるとき3着以内に来る率)</small></p>')
+            f'<small>(万車になるときの率)</small></p>')
 
 
 def _jra_card(rd, vi):
@@ -4485,7 +4486,7 @@ def render_jra_index(all_race_data, date=None, now=None):
     <br><b>参考</b>(11/27〜・検証中・買い推奨ではない。サイトには出さず、成績ページで記録だけ) = 1点2〜3倍未満の目は買わない前提で全券種を総当たりした中の上位。S級ワイド(人気1〜3位−AI2〜3位)、チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)、チャレンジ3連単(3着内率1〜3位→人気1〜4位→人気2〜3位)。何百万通りの中の上位なので偶然の可能性が高く、成績ページの実績で確かめています。</li>
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
-  <li><b>穴を買うならここから</b> … 3連単が100倍以上で決まるとしたら、各選手が3着以内に来る率(オッズから)の上位3人。過去の万車1万4千レースで、1位の選手は57%で3着以内に来ています(人気1位52%・AI1位50%より高い)。穴を狙うときの軸の候補に。</li>
+  <li><b>穴を買うならここから</b> … 3連単が100倍以上で決まるとしたら、各選手が1着に来る率・3着以内に来る率(オッズから)。3着内の上位3人。過去の万車1万4千レースで、1位の選手は57%で3着以内に来ています(人気1位52%・AI1位50%より高い)。穴を狙うときの軸の候補に。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
   <li><b>★</b> … AIの買い目が「買い」になっているレース。</li>
 </ul></details>"""
