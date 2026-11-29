@@ -156,7 +156,7 @@ def race_for_settle(url):
 WIDE = {}   # fetch_odds_map が一緒に集めるワイドのオッズ(下限) {(場, レース番号): {(小, 大): 倍率}}
 
 
-def fetch_odds_map(races, today):
+def fetch_odds_map(races, today, frozen=None):
     """run_daily.py の予想の補正用: Kドリームスのレースに netkeirin の3連単オッズを付ける。
     戻り値 {(場, レース番号): {(1着,2着,3着): 倍率}}(winticket_source.fetch_odds_map と同じ形)"""
     nk = {}
@@ -167,8 +167,12 @@ def fetch_odds_map(races, today):
         info = race["race_info"]
         code = kd_code(race.get("url"))
         nkr = nk.get((code, int(info["race_no"]))) if code else None
-        if not nkr or (nkr.get("close_ts") or 0) < datetime.datetime.now().timestamp() - 600:
+        if not nkr:
             continue
+        if (nkr.get("close_ts") or 0) < datetime.datetime.now().timestamp() - 600:
+            # 締切後10分を過ぎたレースは、最終オッズをまだ残していないときだけ1回取る(11/29)
+            if frozen is None or (info["venue"], int(info["race_no"])) in frozen:
+                continue
         try:
             o = nk_api.odds(nkr["race_id"], types=("9", "7"))
         except Exception as e:  # noqa: BLE001

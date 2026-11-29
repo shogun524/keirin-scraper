@@ -348,7 +348,15 @@ def main():
                 import winticket_source
                 kd_odds = winticket_source.fetch_odds_map(today)
             else:   # 11/15〜 winticket がアクセス制限中 → netkeirin のオッズ
-                kd_odds = alt_source.fetch_odds_map(races, today)
+                _fz = set()
+                try:
+                    for _f in os.listdir(ODDS_FINAL_DIR):
+                        if _f.startswith(today.isoformat() + "_"):
+                            _v, _n = _f[11:].rsplit(".json.gz", 1)[0].rsplit("_", 1)
+                            _fz.add((_v, int(_n)))
+                except FileNotFoundError:
+                    pass
+                kd_odds = alt_source.fetch_odds_map(races, today, frozen=_fz)
         except Exception as e:
             print(f"[WARN] kドリームズ用のオッズ取得に失敗しました（補正AIで代用）: {e}")
             kd_odds = {}
