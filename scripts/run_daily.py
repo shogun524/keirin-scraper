@@ -156,6 +156,53 @@ def _load_races_cache(today):
     return races if d == today.isoformat() else None
 
 
+ODDS_FINAL_DIR = os.path.join(os.path.dirname(__file__), "..", "cache", "odds_final")
+
+
+def _freeze_odds(kd_odds, races, today):
+    """締切を過ぎたレースは、取れたオッズをファイルに残す。取れなかったら残したものを使う(レース後も予想・成績を見られるように)。
+    ワイドのオッズも一緒に(alt_source / winticket_source の WIDE)"""
+    import gzip
+    import sys as _s
+    os.makedirs(ODDS_FINAL_DIR, exist_ok=True)
+    now = datetime.datetime.now(JST)
+    wmods = [m for m in (_s.modules.get("alt_source"), _s.modules.get("winticket_source")) if m is not None and hasattr(m, "WIDE")]
+    kept = loaded = 0
+    for race in races:
+        info = race["race_info"]
+        if info.get("source") == "winticket":
+            continue
+        key = (info["venue"], info["race_no"])
+        hm = info.get("deadline") or ""
+        try:
+            h, m = map(int, hm.split(":"))
+        except ValueError:
+            continue
+        if now < now.replace(hour=h, minute=m, second=0, microsecond=0):
+            continue
+        fn = os.path.join(ODDS_FINAL_DIR, f"{today.isoformat()}_{info['venue']}_{int(info['race_no'])}.json.gz")
+        tri = kd_odds.get(key) or kd_odds.get((key[0], int(key[1])))
+        if tri:
+            wide = next((m.WIDE.get(key) or m.WIDE.get((key[0], int(key[1]))) for m in wmods if (m.WIDE.get(key) or m.WIDE.get((key[0], int(key[1]))))), None)
+            with gzip.open(fn, "wt", encoding="utf-8") as f:
+                json.dump({"tri": {"-".join(map(str, k)): v for k, v in tri.items()},
+                           "wide": {"-".join(map(str, k)): v for k, v in (wide or {}).items()}}, f, separators=(",", ":"))
+            kept += 1
+        elif os.path.exists(fn):
+            with gzip.open(fn, "rt", encoding="utf-8") as f:
+                o = json.load(f)
+            kd_odds[key] = {tuple(int(x) for x in k.split("-")): v for k, v in o["tri"].items()}
+            if o.get("wide") and wmods:
+                wmods[0].WIDE[key] = {tuple(int(x) for x in k.split("-")): v for k, v in o["wide"].items()}
+            loaded += 1
+    for f in os.listdir(ODDS_FINAL_DIR):   # 3日より前のものは消す
+        if f[:10] < (today - datetime.timedelta(days=3)).isoformat():
+            os.remove(os.path.join(ODDS_FINAL_DIR, f))
+    if kept or loaded:
+        print(f"[INFO] 終わったレースのオッズ: 保存{kept}・残したものを使う{loaded}")
+    return kd_odds
+
+
 def _light_rest(all_race_data, today, by_venue):
     """軽い更新: AIの買い目の記録・印刷ページ・場ごとのページ・見た目だけ"""
     try:
@@ -305,6 +352,10 @@ def main():
         except Exception as e:
             print(f"[WARN] kドリームズ用のオッズ取得に失敗しました（補正AIで代用）: {e}")
             kd_odds = {}
+    try:   # 締切を過ぎたレースのオッズを残す(11/29: 終わったレースが「オッズ待ち」に戻らないように)
+        kd_odds = _freeze_odds(kd_odds, races, today)
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 終わったレースのオッズの保存に失敗: {e}")
 
     # 「このレースの買い方」の判定の根拠：毎日の自動記録から集計した成績を画面に出す
     try:
@@ -456,6 +507,12 @@ def main():
     if not light:
         clean_stale_venue_dirs(set(by_venue.keys()))
 
+    if light:   # 終わったレースの結果を取る(トップのカードに結果を出すため。全体の更新では後で取る)
+        try:
+            import nb_log
+            nb_log.tally(max_fetch=40)
+        except Exception as e:  # noqa: BLE001
+            print(f"[WARN] 結果の取得に失敗: {e}")
     # トップページ（競輪場一覧）
     # 11/21: トップはJRA週末AI予想と同じ形(会場タブ → レースタブ → 表)。前の競輪場一覧の形は today.html に残す
     from report import render_jra_index

@@ -42,7 +42,7 @@ jobs:
             n=$(gh run list --workflow daily.yml --limit 5 --json status,createdAt --jq "[.[]|select(.status==\"in_progress\" or .status==\"queued\" or (.createdAt|fromdateiso8601) > (now-3600))]|length" || echo 1)
             if [ "$n" = "0" ]; then gh workflow run daily.yml --ref "${GITHUB_REF_NAME}" && echo "daily を起動しました"; fi
             (cd scripts && timeout 600 python run_daily.py) || echo "軽い更新に失敗"
-            git add docs/
+            git add docs/ cache/odds_final/ 2>/dev/null || git add docs/
             if ! git diff --staged --quiet; then
               git commit -q -m "chore: オッズを取り直してページを更新 ($(TZ=Asia/Tokyo date +'%m-%d %H:%M'))"
               for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }; done

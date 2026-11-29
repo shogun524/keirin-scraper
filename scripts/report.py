@@ -4258,6 +4258,9 @@ NB_CSS = """
   .nbets .nb-name { display: inline-block; font-weight: 700; color: #1F4D3A; margin-right: 4px; }
   .nbets .nb-teki .nb-name, .nbets .nb-girt .nb-name { color: #8A5A00; }
   .nbets .nb-ref .nb-name { color: #5B6B8A; }
+  .res-line { margin: 4px 0 6px; padding: 6px 10px; background: #F3EEDC; border-radius: 8px; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .res-line .carx { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .8rem; border: 1px solid #0002; }
+  .res-line .rs-bets { margin-left: 6px; font-size: .78rem; } .rs-hit { color: #2E7D46; } .rs-miss { color: #9a9286; }
   .ana-line { margin: 6px 0 0; font-size: .82rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .ana-line b { color: #8A5A00; } .ana-line .a1 { font-weight: 700; } .ana-line small { color: var(--ink-soft); font-size: .7rem; }
   .ana-line .carx { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .75rem; border: 1px solid #0002; }
@@ -4311,6 +4314,39 @@ def _hit_lines(info, result):
         out += (f'<p class="trioline">3連単 的中重視({"・".join(map(str, tp["base"]))}が頭・{len(tp["buy"])}点・'
                 f'的中約{tp["p"]:.0%}・合成{tp["comp"]:.1f}倍・過去の回収率76%): <b>{tk}</b></p>')
     return out
+
+
+_RES = {}   # (会場, レース番号) -> {"combo": "3-1-5", "pay": 12340}  (render_jra_index で _nb_log.json から読む)
+
+
+def _load_res(date):
+    global _RES
+    _RES = {}
+    try:
+        import os as _os
+        d = json.load(open(_os.path.join(_os.path.dirname(__file__), "..", "docs", "_nb_log.json"), encoding="utf-8"))
+        for e in d.values():
+            if e.get("date") == date.isoformat() and (e.get("res") or {}).get("combo"):
+                _RES[(e["venue"], int(e["race_no"]))] = e["res"]
+    except Exception as ex:  # noqa: BLE001
+        print(f"[WARN] 結果の読み込みに失敗: {ex}")
+
+
+def _res_line(info, bets):
+    r = _RES.get((info["venue"], int(info["race_no"])))
+    if not r:
+        return ""
+    combo = r["combo"]
+    cars = "".join(f'<span class="carx" style="background:{CAR_COLORS.get(int(c), ("#888", "#fff"))[0]};color:{CAR_COLORS.get(int(c), ("#888", "#fff"))[1]}">{c}</span>'
+                   for c in combo.split("-"))
+    hits = []
+    for b in bets or []:
+        if b.get("ref") or not b.get("buy"):
+            continue
+        tk = {"-".join(map(str, t)) for t in b.get("tickets") or []}
+        hits.append(f'{b["name"]} <b class="{"rs-hit" if combo in tk else "rs-miss"}">{"的中" if combo in tk else "外れ"}</b>')
+    return (f'<p class="res-line"><b>結果</b> {cars} 3連単 <b>{r["pay"]:,}円</b>'
+            + (f'<span class="rs-bets">{"　".join(hits)}</span>' if hits else "") + '</p>')
 
 
 def _ana_line(result):
@@ -4393,7 +4429,7 @@ def _jra_card(rd, vi):
                   + (f'<span class="sep">・</span><b>{"本命" if lv == "hon" else "穴"}</b>' if lv else "") + '</p>')
     else:
         chips += '<p class="manbaken muted">万車率 オッズ待ち</p>'
-    chips += _ana_line(result)
+    chips = _res_line(info, new_bets(info, result)) + chips + _ana_line(result)
     line_txt = rd.get("line_prediction_text") or ""   # 11/28 シンプルに: 頭向き・軸向き・相手の行はやめる
     sub_html = (f'{VENUE_NAMES.get(info["venue"], info["venue"])} <span class="post-time">締切 {info.get("deadline") or ""}</span>'
                 + (f' <small>並び {J.esc(line_txt)}</small>' if line_txt and len(line_txt) < 40 else ""))
@@ -4406,6 +4442,10 @@ def _jra_card(rd, vi):
 
 def render_jra_index(all_race_data, date=None, now=None):
     """JRA週末AI予想と同じ形のトップページ: 会場タブ → レースタブ → 6列の表"""
+    try:
+        _load_res(date or datetime.date.today())
+    except Exception:  # noqa: BLE001
+        pass
     import jra_layout as J
     date = date or datetime.date.today()
     now = now or datetime.datetime.now(ZoneInfo("Asia/Tokyo"))
