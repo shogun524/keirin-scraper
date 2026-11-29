@@ -1,27 +1,18 @@
 {
- "updated": "2026-11-29 11:02",
+ "updated": "2026-11-29 11:32",
  "failures": [
   {
-   "race": "2026-11-29 sasebo 7R",
-   "diag": {
-    "venue": "sasebo",
-    "race_id": "8520261127030007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-11-29 tamano 1R",
+   "race": "2026-11-29 tamano 2R",
    "diag": {
     "venue": "tamano",
-    "race_id": "6120261129010001",
+    "race_id": "6120261129010002",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 3983,
- "with_result": 3185,
+ "with_result": 3188,
  "without_url": 0,
- "pending_eligible": 752
+ "pending_eligible": 751
 }
