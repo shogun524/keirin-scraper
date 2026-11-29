@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 09:26",
+ "updated": "2026-11-29 09:32",
  "failures": [
   {
    "race": "2026-11-28 matsudo 8R",
@@ -39,10 +39,19 @@
     4,
     7
    ]
+  },
+  {
+   "race": "2026-11-29 sasebo 3R",
+   "diag": {
+    "venue": "sasebo",
+    "race_id": "8520261127030003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 3983,
  "with_result": 3181,
  "without_url": 0,
- "pending_eligible": 750
+ "pending_eligible": 751
 }
