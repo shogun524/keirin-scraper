@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29 15:35",
+ "updated": "2026-11-29 16:36",
  "failures": [
   {
    "race": "2026-11-29 hiratsuka 6R",
@@ -23,17 +23,26 @@
    ]
   },
   {
-   "race": "2026-11-29 hiratsuka 11R",
+   "race": "2026-11-29 tamano 12R",
    "diag": {
-    "venue": "hiratsuka",
-    "race_id": "3520261127030011",
+    "venue": "tamano",
+    "race_id": "6120261129010012",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-11-29 nara 3R",
+   "diag": {
+    "venue": "nara",
+    "race_id": "5320261129010003",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 3983,
- "with_result": 3205,
+ "with_result": 3211,
  "without_url": 0,
- "pending_eligible": 753
+ "pending_eligible": 754
 }
