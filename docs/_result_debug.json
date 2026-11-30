@@ -1,18 +1,27 @@
 {
- "updated": "2026-11-30 10:35",
+ "updated": "2026-11-30 11:05",
  "failures": [
   {
-   "race": "2026-11-30 toyohashi 6R",
+   "race": "2026-11-30 toyohashi 7R",
    "diag": {
     "venue": "toyohashi",
-    "race_id": "4520261130010006",
+    "race_id": "4520261130010007",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-11-30 tamano 1R",
+   "diag": {
+    "venue": "tamano",
+    "race_id": "6120261129020001",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4046,
- "with_result": 3233,
+ "with_result": 3234,
  "without_url": 0,
- "pending_eligible": 756
+ "pending_eligible": 757
 }
