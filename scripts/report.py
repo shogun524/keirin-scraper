@@ -4397,8 +4397,7 @@ def _ana_line(result):
         st = str(r.get("tactic") or "")
         if rk >= 4 and st == "逃":
             return '<span class="ab ab-up">来やすい</span>'
-        if rk == 1 or (rk <= 3 and st == "追"):
-            return '<span class="ab ab-dn">来にくい</span>'
+        # 「来にくい」(得点1位・上位の追込)は11/30にやめた: %より数%低いだけで、もともと一番強い選手なので普通に1着に来る
         return '<span class="ab"></span>'
     items = "".join(f'<span class="ana-it"><span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span>'
                     f'{_badge(c)}<span class="a1 ca-{card_adj.tone(result, c) or "n"}">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}</span>' for c in top)
