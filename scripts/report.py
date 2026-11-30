@@ -4271,6 +4271,11 @@ NB_CSS = """
   .nb-st.wait { background: #EEE8DA; color: #7A6F5E; }
   .nbets small { color: #8A7F6E; }
   .nb-note { font-size: .72rem; color: #8A7F6E; }
+  td.pct.ca-up { background: #FDECEA; } td.pct.ca-up b { color: #C0392B; }
+  td.pct.ca-down { background: #E8F0FA; } td.pct.ca-down b { color: #1E5FA8; }
+  .ana-line .a1.ca-up { color: #C0392B; } .ana-line .a1.ca-down { color: #1E5FA8; }
+  .ca-legend { font-size: .72rem; color: #8A7F6E; margin: 2px 14px 6px; }
+  .ca-legend .u { color: #C0392B; font-weight: 700; } .ca-legend .d { color: #1E5FA8; font-weight: 700; }
 """
 
 
@@ -4368,8 +4373,14 @@ def _ana_line(result):
             for c in k:
                 p[c] = p.get(c, 0) + v / tot
     top = sorted(p, key=lambda c: -p[c])[:3]
+    import card_adj
+    ca = result.get("card_adj") or {}
+    if ca:   # 出走表の補正(11/30)を1着にも掛ける
+        q = {c: v * (ca.get(c) or {}).get("r", 1.0) for c, v in p1.items()}
+        z = sum(q.values()) or 1
+        p1 = {c: v / z for c, v in q.items()}
     items = "　".join(f'<span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span> '
-                     f'<span class="a1">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}' for c in top)
+                     f'<span class="a1 ca-{card_adj.tone(result, c) or "n"}">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}' for c in top)
     return (f'<p class="ana-line"><b>穴を買うならここから</b> {items}'
             f'<small>(万車になるときの率)</small></p>')
 
@@ -4411,13 +4422,19 @@ def _jra_card(rd, vi):
         mm = ""
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
+        import card_adj
+        _t = card_adj.tone(result, c)
+        tn = f" ca-{_t}" if _t else ""
+        _why = "・".join(((result.get("card_adj") or {}).get(c) or {}).get("why") or [])
+        if _t and _why:
+            sub = (sub + " ・ " if sub else "") + ("▲" if _t == "up" else "▼") + _why
         body += f"""
         <tr class="{"top-pick" if c == top else ""}">
           <td class="c">{mk_cell}</td>
           <td class="c ubc"><span class="carb" style="background:{bg};color:{fg}">{c}</span></td>
           <td class="horse">{J.esc(r.get("name", ""))}<br><small class="sub">{J.esc(sub)}</small></td>
           <td class="r od">{odds}</td>
-          <td class="r pct"><b>{ai:.1f}</b><small>%</small><br><small class="sub">3着内{p3:.0f}%</small>{mm}</td>
+          <td class="r pct{tn}"><b>{ai:.1f}</b><small>%</small><br><small class="sub">3着内{p3:.0f}%</small>{mm}</td>
         </tr>"""
     lv = man_level(info, rows)
     mv = info.get("manshaken") or {}
@@ -4437,7 +4454,8 @@ def _jra_card(rd, vi):
     cols = [("印", 26), ("番", 50), ("名前", None), ("人気", 62), ("1着率", 64)]
     import aite
     return J.race_card(no, J.esc(info.get("title", "")), sub_html, chips, _bets_html(new_bets(info, result)), cols, body,
-                       extra_html=aite.card_html(info))
+                       extra_html=(('<p class="ca-legend">1着率の色: <span class="u">赤▲</span>=出走表から見て%より来やすい　'
+                                    '<span class="d">青▼</span>=来にくい(補正済みの%)</p>') if result.get("card_adj") else "") + aite.card_html(info))
 
 
 def render_jra_index(all_race_data, date=None, now=None):
