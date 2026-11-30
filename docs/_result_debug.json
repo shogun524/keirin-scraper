@@ -1,27 +1,27 @@
 {
- "updated": "2026-11-30 19:01",
+ "updated": "2026-11-30 19:31",
  "failures": [
   {
-   "race": "2026-11-30 kokura 1R",
+   "race": "2026-11-30 kokura 9R",
    "diag": {
     "venue": "kokura",
-    "race_id": "8120261128030001",
+    "race_id": "8120261128030009",
     "primary": "skipped",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-11-30 kokura 8R",
+   "race": "2026-11-30 nara 10R",
    "diag": {
-    "venue": "kokura",
-    "race_id": "8120261128030008",
+    "venue": "nara",
+    "race_id": "5320261129020010",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4046,
- "with_result": 3261,
+ "with_result": 3263,
  "without_url": 0,
- "pending_eligible": 757
+ "pending_eligible": 758
 }
