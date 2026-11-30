@@ -4261,7 +4261,9 @@ NB_CSS = """
   .res-line { margin: 4px 0 6px; padding: 6px 10px; background: #F3EEDC; border-radius: 8px; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .res-line .carx { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .8rem; border: 1px solid #0002; }
   .res-line .rs-bets { margin-left: 6px; font-size: .78rem; } .rs-hit { color: #2E7D46; } .rs-miss { color: #9a9286; }
-  .ana-line { margin: 6px 0 0; font-size: .82rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .ana-line { margin: 6px 0 0; font-size: .82rem; }
+  .ana-line .ana-hd { display: flex; align-items: baseline; gap: 6px; margin-bottom: 2px; }
+  .ana-line .ana-it { display: flex; align-items: center; gap: 6px; padding: 2px 0; white-space: nowrap; }
   .ana-line b { color: #8A5A00; } .ana-line .a1 { font-weight: 700; } .ana-line small { color: var(--ink-soft); font-size: .7rem; }
   .ana-line .carx { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .75rem; border: 1px solid #0002; }
   .nbets .nb-ref .nb-name::after { content: "参考"; margin-left: 4px; padding: 0 4px; border: 1px solid #5B6B8A; border-radius: 3px; font-size: .68rem; font-weight: 400; }
@@ -4273,7 +4275,7 @@ NB_CSS = """
   .nb-note { font-size: .72rem; color: #8A7F6E; }
   td.pct.ca-up { background: #FDECEA; } td.pct.ca-up b { color: #C0392B; }
   td.pct.ca-down { background: #E8F0FA; } td.pct.ca-down b { color: #1E5FA8; }
-  .ana-line .ab { margin-left: 3px; padding: 0 4px; border-radius: 3px; font-size: .68rem; font-weight: 700; color: #fff; }
+  .ana-line .ab { padding: 0 4px; border-radius: 3px; font-size: .68rem; font-weight: 700; color: #fff; }
   .ana-line .ab-up { background: #C0392B; } .ana-line .ab-dn { background: #1E5FA8; }
   .ana-line .a1.ca-up { color: #C0392B; } .ana-line .a1.ca-down { color: #1E5FA8; }
   .ca-legend { font-size: .72rem; color: #8A7F6E; margin: 2px 14px 6px; }
@@ -4398,10 +4400,9 @@ def _ana_line(result):
         if rk == 1 or (rk <= 3 and st == "追"):
             return '<span class="ab ab-dn">来にくい</span>'
         return ""
-    items = "　".join(f'<span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span> '
-                     f'<span class="a1 ca-{card_adj.tone(result, c) or "n"}">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}{_badge(c)}' for c in top)
-    return (f'<p class="ana-line"><b>穴を買うならここから</b> {items}'
-            f'<small>(万車になるときの率)</small></p>')
+    items = "".join(f'<span class="ana-it"><span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span>'
+                    f'{_badge(c)}<span class="a1 ca-{card_adj.tone(result, c) or "n"}">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}</span>' for c in top)
+    return (f'<div class="ana-line"><div class="ana-hd"><b>穴を買うならここから</b><small>(万車になるときの率)</small></div>{items}</div>')
 
 
 def _jra_card(rd, vi):
