@@ -4275,7 +4275,7 @@ NB_CSS = """
   .nb-note { font-size: .72rem; color: #8A7F6E; }
   td.pct.ca-up { background: #FDECEA; } td.pct.ca-up b { color: #C0392B; }
   td.pct.ca-down { background: #E8F0FA; } td.pct.ca-down b { color: #1E5FA8; }
-  .ana-line .ab { padding: 0 4px; border-radius: 3px; font-size: .68rem; font-weight: 700; color: #fff; }
+  .ana-line .ab { display: inline-block; min-width: 4.4em; text-align: center; padding: 0 4px; border-radius: 3px; font-size: .68rem; font-weight: 700; color: #fff; }
   .ana-line .ab-up { background: #C0392B; } .ana-line .ab-dn { background: #1E5FA8; }
   .ana-line .a1.ca-up { color: #C0392B; } .ana-line .a1.ca-down { color: #1E5FA8; }
   .ca-legend { font-size: .72rem; color: #8A7F6E; margin: 2px 14px 6px; }
@@ -4392,14 +4392,14 @@ def _ana_line(result):
         r = rws.get(c) or {}
         sc = r.get("score")
         if not isinstance(sc, (int, float)) or len(scs) < len(rws) / 2:
-            return ""
+            return '<span class="ab"></span>'
         rk = scs.index(sc) + 1
         st = str(r.get("tactic") or "")
         if rk >= 4 and st == "逃":
             return '<span class="ab ab-up">来やすい</span>'
         if rk == 1 or (rk <= 3 and st == "追"):
             return '<span class="ab ab-dn">来にくい</span>'
-        return ""
+        return '<span class="ab"></span>'
     items = "".join(f'<span class="ana-it"><span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span>'
                     f'{_badge(c)}<span class="a1 ca-{card_adj.tone(result, c) or "n"}">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}</span>' for c in top)
     return (f'<div class="ana-line"><div class="ana-hd"><b>穴を買うならここから</b><small>(万車になるときの率)</small></div>{items}</div>')
