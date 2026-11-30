@@ -73,8 +73,14 @@ def log(all_race_data, today):
             continue
         key = f"{today.isoformat()}_{info['venue']}_{no}"
         old = d.get(key) or {}
+        try:   # 出走表の補正の色(赤▲/青▼)と表示の1着率も残す(11/30)
+            import card_adj
+            ca = {str(r["car"]): card_adj.tone(res, r["car"]) for r in res["rows"] if card_adj.tone(res, r["car"])}
+            p1 = {str(r["car"]): round(float(r.get("adjusted") or 0), 1) for r in res["rows"]}
+        except Exception:  # noqa: BLE001
+            ca, p1 = {}, {}
         d[key] = dict(date=today.isoformat(), venue=info["venue"], race_no=no, rid=rid or old.get("rid"), close_at=close_at,
-                      n_cars=len(res["rows"]), logged_at=int(now),
+                      n_cars=len(res["rows"]), logged_at=int(now), ca=ca, p1=p1,
                       rules={b["key"]: dict(name=b["name"], buy=b["buy"], comp=round(b["comp"], 2) if b["comp"] else None,
                                             n=b["n"], verified=b["verified"], bt=b.get("bt", "3連単"),
                                             tickets=["-".join(map(str, t)) for t in b["tickets"]]) for b in bets})
@@ -180,3 +186,43 @@ def section_html():
             f'<h3 style="font-size:14px;margin:10px 0 4px;">日別（7車立て・条件どおり）</h3>'
             f'<div class="table-scroll"><table class="ov"><thead><tr><th class="l">日付</th><th>本命2着</th><th>ガールズ</th><th>ガールズ的中重視</th><th>S級ワイド</th><th>チャレンジワイド</th><th>チャレンジ3連単</th></tr></thead>'
             f'<tbody>{dtr}</tbody></table></div></section>')
+
+
+def ca_section_html():
+    """出走表の補正で赤▲(来やすい)/青▼(来にくい)になった選手の実際の成績(11/30から)"""
+    d = _load()
+    done = [e for e in d.values() if e.get("p1") and e.get("res") and e["res"].get("combo")]
+    if not done:
+        return ""
+    st = {k: [0, 0, 0.0, 0] for k in ("up", "down", "")}
+    days = {}
+    for e in done:
+        top = [int(x) for x in e["res"]["combo"].split("-")]
+        for c, p in e["p1"].items():
+            k = (e.get("ca") or {}).get(c, "")
+            for t in (st[k], days.setdefault(e["date"], {k2: [0, 0, 0.0, 0] for k2 in st})[k]):
+                t[0] += 1
+                t[1] += int(c) == top[0]
+                t[2] += p / 100
+                t[3] += int(c) in top
+    lab = {"up": '<b style="color:#C0392B">赤▲ 来やすい</b>', "down": '<b style="color:#1E5FA8">青▼ 来にくい</b>', "": "色なし"}
+    def cell(t):
+        n, w, e, t3 = t
+        return (f"<td>{n}</td><td>{w}</td><td><b>{w / n:.1%}</b></td><td>{e / n:.1%}</td><td>{t3 / n:.0%}</td>" if n
+                else "<td>0</td><td colspan=4>—</td>")
+    trs = "".join(f'<tr><td class="l">{lab[k]}</td>{cell(st[k])}</tr>' for k in ("up", "down", ""))
+    dtr = ""
+    for dd in sorted(days, reverse=True)[:14]:
+        cs = ""
+        for k in ("up", "down"):
+            n, w, e, _ = days[dd][k]
+            cs += f"<td>{n}人 1着{w}（{w / n:.0%}・表示{e / n:.0%}）</td>" if n else "<td>—</td>"
+        dtr += f'<tr><td class="l">{dd}</td>{cs}</tr>'
+    races = len(done)
+    return (f'<section><h2 class="section">1着率の色（赤▲・青▼）の成績</h2>'
+            f'<p style="font-size:13px;">出走表の補正で赤▲(来やすい)・青▼(来にくい)になった選手が実際に何回1着に来たか（{min(e["date"] for e in done)}〜・{races}レース）。'
+            f'「表示の1着率」より実際が高ければ赤は当たり、低ければ青は当たり。</p>'
+            f'<div class="table-scroll"><table class="ov"><thead><tr><th class="l">色</th><th>人数</th><th>1着</th><th>実際の1着率</th><th>表示の1着率</th><th>3着内</th></tr></thead>'
+            f'<tbody>{trs}</tbody></table></div>'
+            f'<h3 style="font-size:14px;margin:10px 0 4px;">日別</h3>'
+            f'<div class="table-scroll"><table class="ov"><thead><tr><th class="l">日付</th><th>赤▲</th><th>青▼</th></tr></thead><tbody>{dtr}</tbody></table></div></section>')
