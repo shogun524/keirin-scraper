@@ -4446,7 +4446,7 @@ def _jra_card(rd, vi):
         tn = f" ca-{_t}" if _t else ""
         _why = "・".join(((result.get("card_adj") or {}).get(c) or {}).get("why") or [])
         if _t and _why:
-            sub = (sub + " ・ " if sub else "") + ("▲" if _t == "up" else "▼") + _why
+            sub = (sub + " ・ " if sub else "") + ("▲" if _t == "up" else "▼") + _why + ("（2・3着向き）" if _t == "down" else "")
         body += f"""
         <tr class="{"top-pick" if c == top else ""}">
           <td class="c">{mk_cell}</td>
@@ -4474,7 +4474,7 @@ def _jra_card(rd, vi):
     import aite
     return J.race_card(no, J.esc(info.get("title", "")), sub_html, chips, _bets_html(new_bets(info, result)), cols, body,
                        extra_html=(('<p class="ca-legend">1着率の色: <span class="u">赤▲</span>=出走表から見て%より来やすい　'
-                                    '<span class="d">青▼</span>=来にくい(補正済みの%)</p>') if result.get("card_adj") else "") + aite.card_html(info))
+                                    '<span class="d">青▼</span>=1着は来にくいが2・3着には来る(補正済みの%)</p>') if result.get("card_adj") else "") + aite.card_html(info))
 
 
 def render_jra_index(all_race_data, date=None, now=None):
