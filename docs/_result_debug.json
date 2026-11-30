@@ -1,18 +1,27 @@
 {
- "updated": "2026-11-30 15:08",
+ "updated": "2026-11-30 16:08",
  "failures": [
   {
-   "race": "2026-11-30 tamano 10R",
+   "race": "2026-11-30 kokura 1R",
+   "diag": {
+    "venue": "kokura",
+    "race_id": "8120261128030001",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-11-30 tamano 12R",
    "diag": {
     "venue": "tamano",
-    "race_id": "6120261129020010",
+    "race_id": "6120261129020012",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4046,
- "with_result": 3244,
+ "with_result": 3247,
  "without_url": 0,
- "pending_eligible": 756
+ "pending_eligible": 757
 }
