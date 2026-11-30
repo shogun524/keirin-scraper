@@ -35,6 +35,8 @@ jobs:
           start=$(date +%s)
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
             hm=$(TZ=Asia/Tokyo date +%H%M)
+            # 12/1: 5時〜7時に起こされたら止まらずに7時まで待つ(朝のcronが間引かれても、6時台のフル更新から起こせるように)
+            if [ "$hm" -ge 0500 ] && [ "$hm" -lt 0700 ]; then echo "7時まで待ちます $hm"; sleep 120; continue; fi
             if [ "$hm" -lt 0700 ] || [ "$hm" -ge 2330 ]; then echo "時間外 $hm"; break; fi
             t0=$(date +%s)
             git pull --rebase --autostash -X theirs -q || git rebase --abort 2>/dev/null

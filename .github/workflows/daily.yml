@@ -35,6 +35,11 @@ jobs:
             n=$(gh run list --workflow keeper.yml --limit 5 --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
             if [ "$n" = "0" ]; then gh workflow run keeper.yml --ref "${GITHUB_REF_NAME}" && echo "keeper を起動しました"; fi
           fi
+          # 12/1: 5分おきのオッズ更新(refresh.yml)も止まっていれば起こす。5〜7時に起こした分は7時まで待ってから動く
+          if [ "$hm" -ge 0500 ] && [ "$hm" -lt 2300 ]; then
+            n=$(gh run list --workflow refresh.yml --limit 5 --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued")]|length')
+            if [ "$n" = "0" ]; then gh workflow run refresh.yml --ref "${GITHUB_REF_NAME}" && echo "refresh を起動しました"; fi
+          fi
       - name: Pythonをセットアップ
         uses: actions/setup-python@v5
         with:
