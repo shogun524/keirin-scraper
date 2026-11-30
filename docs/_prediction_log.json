@@ -888303,9 +888303,22 @@
     84.8
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    5,
+    4,
+    3
+   ],
+   "ranks": [
+    1,
+    2,
+    3
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-11-30 14:04"
  },
  "2026-11-30_tamano_8": {
   "date": "2026-11-30",
