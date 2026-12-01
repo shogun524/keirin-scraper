@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01 08:27",
+ "updated": "2026-12-01 09:32",
  "failures": [
   {
-   "race": "2026-11-30 gifu 3R",
-   "error": "着順が壊れて見えるため記録しない",
-   "cars": [
-    4,
-    3,
-    5
-   ]
+   "race": "2026-12-01 toyohashi 3R",
+   "diag": {
+    "venue": "toyohashi",
+    "race_id": "4520261130020003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4129,
- "with_result": 3286,
+ "with_result": 3290,
  "without_url": 0,
- "pending_eligible": 760
+ "pending_eligible": 761
 }
