@@ -1,7 +1,7 @@
 name: 競輪 オッズの取り直し（5分おき・ページの最新化）
 
 # 11/25: 出走表はフル更新(daily.yml)が保存したものを使い、netkeirin のオッズだけ5分おきに取り直して
-# トップ・印刷・場ごとのページを書き直す。GitHubのcronは間引かれるので、5時間半動き続けて最後に自分を起こし直す。
+# トップ・印刷・場ごとのページを書き直す。GitHubのcronは間引かれるので、5時間半動き続けて最後に自分を起こし直す(12/2から夜も待機してつなぐ)。
 on:
   schedule:
     - cron: "7 * * * *"   # 保険(止まっていたら起こす)
@@ -35,9 +35,15 @@ jobs:
           start=$(date +%s)
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
             hm=$(TZ=Asia/Tokyo date +%H%M)
-            # 12/1: 5時〜7時に起こされたら止まらずに7時まで待つ(朝のcronが間引かれても、6時台のフル更新から起こせるように)
-            if [ "$hm" -ge 0500 ] && [ "$hm" -lt 0700 ]; then echo "7時まで待ちます $hm"; sleep 120; continue; fi
-            if [ "$hm" -lt 0700 ] || [ "$hm" -ge 2330 ]; then echo "時間外 $hm"; break; fi
+            # 12/2: GitHubのcronが一晩まるごと間引かれて朝に何も動かなかったので、夜も止まらずに待ち続けて自分を起こし直す(リレー)。
+            # 夜(23:30〜7:00)は5分ずつ待つだけ。5:30以降は1時間に1回フル更新(出走表の取得)を起こす
+            if [ "$hm" -lt 0700 ] || [ "$hm" -ge 2330 ]; then
+              if [ "$hm" -ge 0530 ] && [ "$hm" -lt 0700 ]; then
+                n=$(gh run list --workflow daily.yml --limit 5 --json status,createdAt --jq "[.[]|select(.status==\"in_progress\" or .status==\"queued\" or (.createdAt|fromdateiso8601) > (now-3600))]|length" || echo 1)
+                if [ "$n" = "0" ]; then gh workflow run daily.yml --ref "${GITHUB_REF_NAME}" && echo "朝のフル更新を起動しました $hm"; fi
+              fi
+              echo "待機 $hm"; sleep 300; continue
+            fi
             t0=$(date +%s)
             git pull --rebase --autostash -X theirs -q || git rebase --abort 2>/dev/null
             # フル更新(出走表・並び・成績)は1時間おき。cronが間引かれて止まっていたら起こす
@@ -51,10 +57,9 @@ jobs:
             fi
             el=$(( $(date +%s) - t0 )); [ $el -lt 300 ] && sleep $(( 300 - el ))
           done
-      - name: 開催時間中なら自分を起こし直す
+      - name: 自分を起こし直す(12/2から夜も。cronに頼らず1日中つなぐ)
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          hm=$(TZ=Asia/Tokyo date +%H%M)
-          if [ "$hm" -ge 0630 ] && [ "$hm" -lt 2300 ]; then gh workflow run refresh.yml --ref "${GITHUB_REF_NAME}" && echo "次の回を起動しました"; fi
+          gh workflow run refresh.yml --ref "${GITHUB_REF_NAME}" && echo "次の回を起動しました"
