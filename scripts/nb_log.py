@@ -153,7 +153,8 @@ def section_html():
             '<th>払戻</th><th>回収率</th></tr></thead>')
     trs = ""
     for rk, name, cond in (("ev", "期待値1以上(1着率1〜3位が頭・10〜30倍)", "当たる率×オッズが1以上の目を1点ずつ"),
-                           ("ev9", "期待値0.9〜1(同じ条件)", "当たる率×オッズが0.9〜1の目を1点ずつ"), ("hon2", "本命2着(全員→1番人気→3着内率1〜3位)", "合成15倍以上"), ("gir", "ガールズ(人気1〜5位→AI1位→人気1〜4位)", "合成4倍以上"),
+                           ("ev9", "期待値0.9〜1(同じ条件)", "当たる率×オッズが0.9〜1の目を1点ずつ"),
+                           ("hk", "本命3・穴2(10倍未満を期待値順に3点・10〜30倍を2点)", "毎レース"), ("hon2", "本命2着(全員→1番人気→3着内率1〜3位)", "合成15倍以上"), ("gir", "ガールズ(人気1〜5位→AI1位→人気1〜4位)", "合成4倍以上"),
                            ("girt", "ガールズ的中重視(3着内率1〜3位→3着内率2〜4位→人気2〜4位)", "合成2倍以上"),
                            ("sw", "参考・S級ワイド(人気1〜3位−AI2〜3位)", "1点3倍以上の目・4倍以上"),
                            ("cw", "参考・チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)", "1点3倍以上の目・4倍以上"),
@@ -162,8 +163,8 @@ def section_html():
         if not any(rk in e["rules"] for e in done):
             continue
         buy = [(e, rk) for e in done if e["rules"].get(rk, {}).get("buy")]
-        trs += row(f'<b>{name}</b>（{cond}で買い）' + ("" if rk in ("ev", "ev9") else "・7車立て"), [x for x in buy if x[0]["rules"][rk]["verified"]])
-        if rk in ("ev", "ev9"):
+        trs += row(f'<b>{name}</b>（{cond}で買い）' + ("" if rk in ("ev", "ev9", "hk") else "・7車立て"), [x for x in buy if x[0]["rules"][rk]["verified"]])
+        if rk in ("ev", "ev9", "hk"):
             continue
         if rk in ("kai", "teki"):
             trs += row(f'{name}・それ以外(参考)', [x for x in buy if not x[0]["rules"][rk]["verified"]])
@@ -174,7 +175,7 @@ def section_html():
     dtr = ""
     for dd in days:
         cells = ""
-        for rk in ("ev", "ev9", "hon2", "gir", "girt", "sw", "cw", "c3"):
+        for rk in ("hk", "ev", "ev9", "hon2", "gir", "girt", "sw", "cw", "c3"):
             rows = [(e, rk) for e in done if e["date"] == dd and e["rules"].get(rk, {}).get("buy") and e["rules"][rk]["verified"]]
             R, pts, h, ret = _stats(rows)
             cells += f'<td>{R}R {h}的中 <b>{(ret / (pts * 100)):.0%}</b></td>' if pts else '<td>—</td>'
@@ -188,7 +189,7 @@ def section_html():
             f'参考＝11/27から。1点2〜3倍未満の目を買わない条件で全券種を総当たりした中の上位で、偶然の可能性も高いため実績で確かめ中。</p>'
             f'<div class="table-scroll"><table class="ov">{head}<tbody>{trs}</tbody></table></div>'
             f'<h3 style="font-size:14px;margin:10px 0 4px;">日別（7車立て・条件どおり）</h3>'
-            f'<div class="table-scroll"><table class="ov"><thead><tr><th class="l">日付</th><th>期待値1以上</th><th>期待値0.9〜1</th><th>本命2着</th><th>ガールズ</th><th>ガールズ的中重視</th><th>S級ワイド</th><th>チャレンジワイド</th><th>チャレンジ3連単</th></tr></thead>'
+            f'<div class="table-scroll"><table class="ov"><thead><tr><th class="l">日付</th><th>本命3・穴2</th><th>期待値1以上</th><th>期待値0.9〜1</th><th>本命2着</th><th>ガールズ</th><th>ガールズ的中重視</th><th>S級ワイド</th><th>チャレンジワイド</th><th>チャレンジ3連単</th></tr></thead>'
             f'<tbody>{dtr}</tbody></table></div></section>')
 
 

@@ -4207,7 +4207,7 @@ def new_bets(info, result):
         comp = (1 / inv) if inv else (0.0 if od else None)
         out.append(dict(b, bt=bt, fst=fst, sec=sec, thd=thd, tickets=tk, n=len(tk), comp=comp,
                         buy=bool(comp and comp >= b["cmin"] and verified), verified=verified))
-    for ev in (ev_bet(result), ev_bet(result, 0.9, 1.0, "ev9")):
+    for ev in (hk_bet(result), ev_bet(result), ev_bet(result, 0.9, 1.0, "ev9")):
         if ev:
             out.append(ev)
     return out
@@ -4239,6 +4239,44 @@ def ev_bet(result, lo=EV_MIN, hi=99.0, key="ev"):
                 comp=(1 / inv) if inv else 0.0, buy=bool(tk))
 
 
+def hk_bet(result):
+    """12/1: 本命3点・穴2点。1着率1〜3位が頭の3連単から、10倍未満を期待値の高い順に最大3点、10〜30倍を期待値の高い順に2点。
+    過去約5万レース(最終オッズ): 平均3.4点・的中27〜29%(本命の目で18〜20%)・回収80〜81%。的中重視で、回収は100%に届かない"""
+    jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
+    if not jt:
+        return None
+    p1 = {}
+    for k, p in jt.items():
+        p1[k[0]] = p1.get(k[0], 0) + p
+    heads = sorted(p1, key=lambda c: -p1[c])[:3]
+    base = dict(key="hk", name="本命3・穴2", bt="3連単", first=("all",), second=("all",), third=("all",), fst=[], sec=[], thd=[], cmin=0.0,
+                verified=True, note="")
+    if not od:
+        return dict(base, tickets=[], tk_ev=[], n=0, comp=None, buy=False, n_hon=0)
+    L = [(k, jt[k] * od[k], od[k]) for k in jt if k[0] in heads and od.get(k)]
+    hon = sorted([z for z in L if z[2] < 10], key=lambda z: -z[1])[:3]
+    ana = sorted([z for z in L if 10 <= z[2] < 30], key=lambda z: -z[1])[:2]
+    tk = hon + ana
+    inv = sum(1 / z[2] for z in tk)
+    return dict(base, tickets=[z[0] for z in tk], tk_ev=[(round(z[1], 3), z[2]) for z in tk], n=len(tk), n_hon=len(hon),
+                comp=(1 / inv) if inv else 0.0, buy=bool(tk))
+
+
+def _hk_html(b):
+    if b["comp"] is None:
+        body = '<span class="nb-st wait">オッズ待ち</span>'
+    else:
+        it = lambda k, e, o: (f'<b>{"-".join(map(str, k))}</b> <small>{o:.1f}倍・期待値<span class="{"evg" if e >= 0.9 else ""}">{e:.2f}</span></small>')
+        z = list(zip(b["tickets"], b["tk_ev"]))
+        hon, ana = z[:b["n_hon"]], z[b["n_hon"]:]
+        body = ('<span class="hk-l">本命</span> ' + ("　".join(it(k, e, o) for k, (e, o) in hon) or "—")
+                + '<br><span class="hk-l ana">穴</span> ' + ("　".join(it(k, e, o) for k, (e, o) in ana) or "—")
+                + f'<br><small>{b["n"]}点・合成{b["comp"]:.1f}倍</small>')
+    return (f'<div class="nb nb-hk"><span class="nb-name">本命3・穴2</span> 3連単<br>{body}'
+            f'<div class="nb-note">1着率1〜3位が頭。10倍未満を期待値の高い順に最大3点、10〜30倍を2点。過去は的中27〜29%・回収80〜81%(的中重視・100%には届かない)。'
+            f'緑の期待値は0.9以上</div></div>')
+
+
 def _ev_html(b):
     if b["comp"] is None:
         body = '<span class="nb-st wait">オッズ待ち</span>'
@@ -4255,7 +4293,7 @@ def _ev_html(b):
 
 def _bet_short(x):
     j = lambda v: "・".join(map(str, v))
-    if x.get("key") in ("ev", "ev9"):
+    if x.get("key") in ("ev", "ev9", "hk"):
         return "3連単 " + " ".join("-".join(map(str, k)) for k in x["tickets"])
     f1 = "全員" if x["first"][0] == "all" else j(x["fst"])
     if x.get("bt") == "ワイド":
@@ -4269,6 +4307,9 @@ def _bets_html(bets, cls="nbets"):
         return ""
     lis = ""
     for b in bets:
+        if b["key"] == "hk":
+            lis += _hk_html(b)
+            continue
         if b["key"] in ("ev", "ev9"):
             lis += _ev_html(b)
             continue
@@ -4306,6 +4347,8 @@ NB_CSS = """
   .nbets .nb-name { display: inline-block; font-weight: 700; color: #1F4D3A; margin-right: 4px; }
   .nbets .nb-teki .nb-name, .nbets .nb-girt .nb-name { color: #8A5A00; }
   .nbets .nb-ref .nb-name { color: #5B6B8A; }
+  .nbets .hk-l { display: inline-block; min-width: 2.6em; font-weight: 700; color: #1F4D3A; } .nbets .hk-l.ana { color: #C0392B; }
+  .nbets .evg { color: #1F7A3A; font-weight: 700; }
   .res-line { margin: 4px 0 6px; padding: 6px 10px; background: #F3EEDC; border-radius: 8px; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .res-line .carx { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .8rem; border: 1px solid #0002; }
   .res-line .rs-bets { margin-left: 6px; font-size: .78rem; } .rs-hit { color: #2E7D46; } .rs-miss { color: #9a9286; }
@@ -4551,7 +4594,7 @@ def render_jra_index(all_race_data, date=None, now=None):
             if rd.get("prediction") and rd["prediction"].get("fix_mode") == "odds":
                 n_odds += 1
             nb = new_bets(info, rd.get("prediction"))
-            buys = [x for x in nb if x["buy"] and not x.get("ref")]   # 参考(検証中)の買い方はトップに出さない
+            buys = [x for x in nb if x["buy"] and not x.get("ref") and x["key"] != "hk"]   # 参考(検証中)と毎レース出る本命3・穴2はトップに出さない
             star = "★" if buys else ""
             card = _jra_card(rd, vi)
             races.append((info["race_no"], star, card))
