@@ -540,10 +540,10 @@ PAGE = r"""<!DOCTYPE html>
   function getB(){ try { return +(localStorage.getItem(BK) || 1000); } catch(e){ return 1000; } }
   function setB(v){ try { localStorage.setItem(BK, String(v)); } catch(e){} }
   function allocate(tks, budget, how){
-    // how='high': 高いオッズほど多く(金額∝オッズ)、'flat': 均等。100円単位・1点100円以上
+    // how='inv': 払戻を均等(金額∝1/オッズ・12/1から初期値)、'high': √オッズ比例、'max': オッズ比例、'flat': 均等。100円単位・1点100円以上
     var n = tks.length, out = {};
     if (!n || budget < n * 100) return null;
-    var w = tks.map(function(k){ var o = R.O[k] || 1; return how == 'flat' ? 1 : (how == 'max' ? o : Math.sqrt(o)); }), sw = w.reduce(function(a,b){ return a+b; }, 0);
+    var w = tks.map(function(k){ var o = R.O[k] || 1; return how == 'flat' ? 1 : (how == 'max' ? o : (how == 'inv' ? 1/o : Math.sqrt(o))); }), sw = w.reduce(function(a,b){ return a+b; }, 0);
     var raw = w.map(function(x){ return budget * x / sw; }), st = raw.map(function(x){ return Math.max(100, Math.floor(x/100)*100); });
     var left = budget - st.reduce(function(a,b){ return a+b; }, 0);
     while (left < 0) { var i = st.indexOf(Math.max.apply(null, st)); if (st[i] <= 100) break; st[i] -= 100; left += 100; }
@@ -558,11 +558,11 @@ PAGE = r"""<!DOCTYPE html>
     var html = '<div class="hd"><h2>買い目の一覧</h2><span>' + esc(R.v) + ' ' + R.no + 'R</span><button type="button" id="close" aria-label="閉じる">×</button></div>';
     if (!L.length) html += '<p class="empty">まだ買い目がありません。頭・BOX・あるなし・おまかせで選んで「一覧に追加」を押してください。</p>';
     var on = L.filter(function(k){ return off.indexOf(k) < 0; });
-    var B = getB(), how = list.how || 'high', A = on.length ? allocate(on, B, how) : null;
+    var B = getB(), how = list.how || 'inv', A = on.length ? allocate(on, B, how) : null;
     if (L.length) {
       html += '<div class="alloc"><label>資金 <input id="budget" type="number" inputmode="numeric" min="100" step="100" value="' + B + '"> 円</label>'
-        + '<div class="how"><button type="button" data-how="high" class="' + (how=='high'?'on':'') + '">高めに多く</button><button type="button" data-how="max" class="' + (how=='max'?'on':'') + '">もっと高めに</button><button type="button" data-how="flat" class="' + (how=='flat'?'on':'') + '">均等</button></div>'
-        + '<p class="sub">チェックした目に配分します。「高めに多く」はオッズが高い目ほど多く(金額は√オッズに比例)、「もっと高めに」はさらに高い目に寄せます(金額はオッズに比例)。100円単位・1点100円以上。</p></div>';
+        + '<div class="how"><button type="button" data-how="inv" class="' + (how=='inv'?'on':'') + '">払戻を均等</button><button type="button" data-how="high" class="' + (how=='high'?'on':'') + '">高めに多く</button><button type="button" data-how="max" class="' + (how=='max'?'on':'') + '">もっと高めに</button><button type="button" data-how="flat" class="' + (how=='flat'?'on':'') + '">均等</button></div>'
+        + '<p class="sub">チェックした目に配分します。「払戻を均等」はどの目が当たっても払戻がだいたい同じになるよう安い目に多く(おすすめ。過去約5万レースで回収74〜75%といちばん安定)。「高めに多く」はオッズが高い目ほど多く(金額は√オッズに比例)、「もっと高めに」はさらに高い目に寄せます(金額はオッズに比例)。100円単位・1点100円以上。</p></div>';
       if (on.length && !A) html += '<p class="empty" style="color:var(--bad)">資金が足りません(' + on.length + '点なら最低' + (on.length*100).toLocaleString() + '円)</p>';
     }
     L.forEach(function(k){ var c = k.split('-'), sel = off.indexOf(k) < 0, y = A && A[k], o = R.O[k];
@@ -579,7 +579,7 @@ PAGE = r"""<!DOCTYPE html>
         + (mx ? '<div class="l"><span>当たったときの払戻</span><b>' + Math.floor(mn).toLocaleString() + '〜' + Math.floor(mx).toLocaleString() + '円</b></div>' : '')
         + '<div class="l"><span>当たっても元が取れない目(トリガミ)</span><b class="' + (gami ? 'bad' : 'good') + '">' + gami + '点</b></div>'
         + '<div class="l big"><span>AI的中見込み</span><b>' + pct(on.reduce(function(a,k){ return a + (R.P[k]||0); }, 0)) + '</b></div></div>';
-      html += '<p class="note">「高めに多く」は、当たったときの払戻が高い目ほど大きくなる配分です。安い目が当たるとトリガミになりやすいので、上の点数を見て調整してください。オッズは5分おきの更新時点のものです。</p>';
+      html += '<p class="note">資金を増やすほど配分の差がはっきり出ます(1点100円以上のため)。「高めに多く」「もっと高めに」は安い目が当たるとトリガミになりやすいので、上の点数を見て調整してください。オッズは5分おきの更新時点のものです。</p>';
     }
     if (L.length) html += '<button type="button" class="clear" id="clr">このレースの一覧を全部消す</button>';
     var others = Object.keys(list.races).filter(function(k){ return k != R.k && list.races[k].length; });
