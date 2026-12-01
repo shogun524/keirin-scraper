@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-01 10:38",
+ "updated": "2026-12-01 11:42",
  "failures": [
   {
-   "race": "2026-12-01 toyohashi 6R",
+   "race": "2026-12-01 odawara 1R",
    "diag": {
-    "venue": "toyohashi",
-    "race_id": "4520261130020006",
+    "venue": "odawara",
+    "race_id": "3620261201010001",
     "primary": "skipped",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-12-01 tachikawa 6R",
+   "race": "2026-12-01 tamano 2R",
    "diag": {
-    "venue": "tachikawa",
-    "race_id": "2820261201010006",
+    "venue": "tamano",
+    "race_id": "6120261129030002",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4129,
- "with_result": 3296,
+ "with_result": 3302,
  "without_url": 0,
  "pending_eligible": 762
 }
