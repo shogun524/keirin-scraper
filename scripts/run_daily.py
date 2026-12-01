@@ -587,7 +587,7 @@ def main():
         import nb_log
         nb_log.tally()
         nb_log.log(all_race_data, today)
-        nb_html = nb_log.section_html() + nb_log.ca_section_html()
+        nb_html = nb_log.section_html()   # 12/1夜: 赤青の色分けをやめたので色の成績欄も出さない(記録は続ける)
     except Exception as e:
         print(f"[WARN] AIの買い目の記録・採点に失敗しました: {e}")
 

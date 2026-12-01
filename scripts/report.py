@@ -4491,7 +4491,7 @@ def _ana_line(result):
         # 「来にくい」(得点1位・上位の追込)は11/30にやめた: %より数%低いだけで、もともと一番強い選手なので普通に1着に来る
         return '<span class="ab"></span>'
     items = "".join(f'<span class="ana-it"><span class="carx" style="background:{CAR_COLORS.get(c, ("#888", "#fff"))[0]};color:{CAR_COLORS.get(c, ("#888", "#fff"))[1]}">{c}</span>'
-                    f'{_badge(c)}<span class="a1 ca-{card_adj.tone(result, c) or "n"}">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}</span>' for c in top)
+                    f'{_badge(c)}<span class="a1">1着{p1.get(c, 0):.0%}</span>・3着内{p[c]:.0%}</span>' for c in top)
     return (f'<div class="ana-line"><div class="ana-hd"><b>穴を買うならここから</b><small>(万車になるときの率)</small></div>{items}</div>')
 
 
@@ -4533,11 +4533,7 @@ def _jra_card(rd, vi):
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
         import card_adj
-        _t = card_adj.tone(result, c)
-        tn = f" ca-{_t}" if _t else ""
-        _why = "・".join(((result.get("card_adj") or {}).get(c) or {}).get("why") or [])
-        if _t and _why:
-            sub = (sub + " ・ " if sub else "") + ("▲" if _t == "up" else "▼") + _why + ("（2・3着向き）" if _t == "down" else "")
+        tn = ""   # 12/1夜: 赤青の色分けはやめた(青でも1着率1位なら普通に来て紛らわしい)。補正は1着率の数字に入っている
         body += f"""
         <tr class="{"top-pick" if c == top else ""}">
           <td class="c">{mk_cell}</td>
@@ -4564,8 +4560,7 @@ def _jra_card(rd, vi):
     cols = [("印", 26), ("番", 50), ("名前", None), ("人気", 62), ("1着率", 64)]
     import aite
     return J.race_card(no, J.esc(info.get("title", "")), sub_html, chips, _bets_html(new_bets(info, result)), cols, body,
-                       extra_html=(('<p class="ca-legend">1着率の色: <span class="u">赤▲</span>=出走表から見て%より来やすい　'
-                                    '<span class="d">青▼</span>=1着は来にくいが2・3着には来る(補正済みの%)</p>') if result.get("card_adj") else "") + aite.card_html(info))
+                       extra_html=aite.card_html(info))
 
 
 def render_jra_index(all_race_data, date=None, now=None):
