@@ -248,6 +248,7 @@ PAGE = r"""<!DOCTYPE html>
   .prev .l b { font-size:1.1rem; font-variant-numeric:tabular-nums; }
   .prev .big b { font-size:1.6rem; }
   .prev .good { color:var(--good); } .prev .bad { color:var(--bad); }
+  .tk.are { background:#FFF4E5; } .aretag { color:#C0392B; font-size:.75rem; }
   .prev .vt { margin-top:4px; padding-top:6px; border-top:1px dashed var(--line); } .prev .vt b { font-size:1rem; }
   .prev .sm { font-size:.74rem; color:var(--soft); }
   .prev.ana { border-color:#E0B25A; background:#FFF9EC; }
@@ -426,7 +427,7 @@ PAGE = r"""<!DOCTYPE html>
     return [html, tk];
   }
   // ---- おまかせ: 頭だけ選ぶと、その頭の3連単を当たる率の高い順に自動で入れる(12/1〜)
-  var CAP = 2.0, MAXN = 15, COV = 0.78;   // おまかせ: 合成2倍を切らない・最大15点(オッズ待ちは的中見込み78%まで)
+  var CAP = 2.0, MAXN = 15, COV = 0.78, ARE = 3;   // おまかせ: 合成2倍を切らない・最大15点(オッズ待ちは的中見込み78%まで)
   function autoFor(h){
     // 12/1: 2着・3着をしきい値で選んで総当たりにするのをやめ、その頭の3連単を当たる率の高い順に入れる。
     // 合成オッズが2倍を切る手前か15点で止める(オッズ待ちのときは頭が来たときの的中見込み78%か15点まで)。
@@ -436,12 +437,18 @@ PAGE = r"""<!DOCTYPE html>
     R.cars_.forEach(function(b){ R.cars_.forEach(function(c){ if (b == h || c == h || b == c) return;
       var k = h+'-'+b+'-'+c; if ((R.P[k]||0) > 0) cand.push(k); }); });
     cand.sort(function(a,b){ return (R.P[b]||0)-(R.P[a]||0); });
-    var tk = [], inv = 0, cov = 0;
-    for (var i = 0; i < cand.length && tk.length < MAXN; i++) {
+    var tk = [], inv = 0, cov = 0, are = [];
+    // 12/1: 頭が1着率1位(本命)のときは、2・3着が荒れたときの目(20倍以上で当たる率の高い3点)を先に入れる。
+    // 過去約5万レース: 合成2倍以上のまま、全体の的中33%→32%・回収74%は同じで、荒れた決着の8%を拾える(2位・3位の頭では回収が下がるので入れない)
+    var top = R.cars_.slice().sort(function(a,b){ return (R.p1[b]||0)-(R.p1[a]||0); })[0];
+    if (h == top) cand.forEach(function(k){ if (are.length < ARE && R.O[k] >= 20) { are.push(k); tk.push(k); inv += 1/R.O[k]; cov += (R.P[k]||0)/ph; } });
+    var nmain = 0;
+    for (var i = 0; i < cand.length && nmain < MAXN; i++) {
+      if (tk.indexOf(cand[i]) >= 0) continue;
       var k = cand[i], o = R.O[k];
       if (o > 0) { if (tk.length && 1/(inv + 1/o) < CAP) break; inv += 1/o; }
       else if (cov >= COV) break;
-      tk.push(k); cov += (R.P[k]||0)/ph;
+      tk.push(k); cov += (R.P[k]||0)/ph; nmain++;
     }
     var s2 = {}, s3 = {};
     tk.forEach(function(k){ var c = k.split('-'); s2[c[1]] = (s2[c[1]]||0) + (R.P[k]||0)/ph; s3[c[2]] = (s3[c[2]]||0) + (R.P[k]||0)/ph; });
@@ -454,7 +461,7 @@ PAGE = r"""<!DOCTYPE html>
       var o = R.O[k], p = R.P[k] || 0; if (!(o >= 20) || p <= 0) return;
       var v = p * o / 0.75; if (v >= 1.1) ana.push([k, v]); }); });
     ana.sort(function(a,b){ return b[1]-a[1]; });
-    return {sec:sec, thd:thd, tk:tk, ana:ana.slice(0, 8)};
+    return {sec:sec, thd:thd, tk:tk, are:are, ana:ana.slice(0, 8)};
   }
   function drawAuto(){
     var html = '<p class="desc">頭(1着)だけ選んでください。その頭の3連単を当たる率の高い順に、合成オッズが2倍を切る手前(最大15点)まで自動で入れます。頭は何車選んでもOK。</p>';
@@ -466,10 +473,10 @@ PAGE = r"""<!DOCTYPE html>
       var x = autoFor(h); tk = tk.concat(x.tk);
       html += '<h3>' + car(h,1) + ' が頭のとき(自動)</h3>';
       var cv = 0; x.tk.forEach(function(k){ cv += (R.P[k]||0); });
-      html += '<p class="sub">' + x.tk.length + '点・この頭が1着なら当たる見込み ' + Math.round(cv/(R.p1[h]||1e-9)*100) + '%</p>';
+      html += '<p class="sub">' + x.tk.length + '点・この頭が1着なら当たる見込み ' + Math.round(cv/(R.p1[h]||1e-9)*100) + '%' + (x.are.length ? '(うち荒れ目' + x.are.length + '点: 2・3着が荒れたとき用)' : '') + '</p>';
       html += '<p class="sub">2着に入れた車: ' + x.sec.map(function(z){ return car(z[0],1); }).join(' ') + '　3着に入れた車: ' + x.thd.map(function(z){ return car(z[0],1); }).join(' ') + '</p>';
       html += '<div class="prev">' + x.tk.slice().sort(function(a,b){ return (R.P[b]||0)-(R.P[a]||0); }).map(function(k){ var c = k.split('-');
-        return '<div class="tk"><div class="cs">' + car(c[0],1) + '<em>-</em>' + car(c[1],1) + '<em>-</em>' + car(c[2],1) + '</div><div class="p">この目が当たる率 ' + pct(R.P[k]||0)
+        return '<div class="tk' + (x.are.indexOf(k) >= 0 ? ' are' : '') + '"><div class="cs">' + car(c[0],1) + '<em>-</em>' + car(c[1],1) + '<em>-</em>' + car(c[2],1) + '</div><div class="p">' + (x.are.indexOf(k) >= 0 ? '<b class="aretag">荒れ目</b> ' : '') + 'この目が当たる率 ' + pct(R.P[k]||0)
           + '<small>' + (R.O[k] ? R.O[k].toFixed(1) + '倍' : 'オッズ待ち') + '</small></div></div>'; }).join('') + '</div>';
       html += '<p class="sub"><b>穴</b>(本線以外で20倍以上・確率のわりにオッズが甘い目)</p>';
       if (x.ana.length) {
