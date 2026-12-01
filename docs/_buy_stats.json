@@ -61,112 +61,112 @@
     "中間": {
       "syn1.5": {
         "all": {
-          "races": 918,
-          "hits": 534,
-          "points": 19394,
-          "return": 16002.0,
-          "hit_pct": 58.2,
-          "roi_pct": 82.5
+          "races": 922,
+          "hits": 536,
+          "points": 19467,
+          "return": 16074.5,
+          "hit_pct": 58.1,
+          "roi_pct": 82.6
         },
         "live": {
-          "races": 918,
-          "hits": 534,
-          "points": 19394,
-          "return": 16002.0,
-          "hit_pct": 58.2,
-          "roi_pct": 82.5
+          "races": 922,
+          "hits": 536,
+          "points": 19467,
+          "return": 16074.5,
+          "hit_pct": 58.1,
+          "roi_pct": 82.6
         }
       },
       "top5": {
         "all": {
-          "races": 918,
-          "hits": 294,
-          "points": 4590,
-          "return": 4716.6,
+          "races": 922,
+          "hits": 295,
+          "points": 4610,
+          "return": 4724.8,
           "hit_pct": 32.0,
-          "roi_pct": 102.8
+          "roi_pct": 102.5
         },
         "live": {
-          "races": 918,
-          "hits": 294,
-          "points": 4590,
-          "return": 4716.6,
+          "races": 922,
+          "hits": 295,
+          "points": 4610,
+          "return": 4724.8,
           "hit_pct": 32.0,
-          "roi_pct": 102.8
+          "roi_pct": 102.5
         }
       },
       "top10": {
         "all": {
-          "races": 918,
-          "hits": 410,
-          "points": 9180,
-          "return": 8335.3,
-          "hit_pct": 44.7,
-          "roi_pct": 90.8
+          "races": 922,
+          "hits": 411,
+          "points": 9220,
+          "return": 8343.5,
+          "hit_pct": 44.6,
+          "roi_pct": 90.5
         },
         "live": {
-          "races": 918,
-          "hits": 410,
-          "points": 9180,
-          "return": 8335.3,
-          "hit_pct": 44.7,
-          "roi_pct": 90.8
+          "races": 922,
+          "hits": 411,
+          "points": 9220,
+          "return": 8343.5,
+          "hit_pct": 44.6,
+          "roi_pct": 90.5
         }
       }
     },
     "混戦": {
       "syn1.5": {
         "all": {
-          "races": 255,
+          "races": 256,
           "hits": 134,
-          "points": 7560,
+          "points": 7586,
           "return": 5824.1,
-          "hit_pct": 52.5,
-          "roi_pct": 77.0
+          "hit_pct": 52.3,
+          "roi_pct": 76.8
         },
         "live": {
-          "races": 255,
+          "races": 256,
           "hits": 134,
-          "points": 7560,
+          "points": 7586,
           "return": 5824.1,
-          "hit_pct": 52.5,
-          "roi_pct": 77.0
+          "hit_pct": 52.3,
+          "roi_pct": 76.8
         }
       },
       "top5": {
         "all": {
-          "races": 255,
+          "races": 256,
           "hits": 54,
-          "points": 1275,
+          "points": 1280,
           "return": 1178.7,
-          "hit_pct": 21.2,
-          "roi_pct": 92.4
+          "hit_pct": 21.1,
+          "roi_pct": 92.1
         },
         "live": {
-          "races": 255,
+          "races": 256,
           "hits": 54,
-          "points": 1275,
+          "points": 1280,
           "return": 1178.7,
-          "hit_pct": 21.2,
-          "roi_pct": 92.4
+          "hit_pct": 21.1,
+          "roi_pct": 92.1
         }
       },
       "top10": {
         "all": {
-          "races": 255,
+          "races": 256,
           "hits": 84,
-          "points": 2550,
+          "points": 2560,
           "return": 2376.0,
-          "hit_pct": 32.9,
-          "roi_pct": 93.2
+          "hit_pct": 32.8,
+          "roi_pct": 92.8
         },
         "live": {
-          "races": 255,
+          "races": 256,
           "hits": 84,
-          "points": 2550,
+          "points": 2560,
           "return": 2376.0,
-          "hit_pct": 32.9,
-          "roi_pct": 93.2
+          "hit_pct": 32.8,
+          "roi_pct": 92.8
         }
       }
     }
