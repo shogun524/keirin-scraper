@@ -235,18 +235,28 @@
     html += prevHtml(tk, 'あるなし') + '<button type="button" class="add" id="add"' + (tk.length?'':' disabled') + '>一覧に追加</button>';
     return [html, tk];
   }
-  // ---- おまかせ: 頭だけ選ぶと、その頭のときの2着率・3着率から2着・3着を自動で選ぶ
-  var S2 = 0.10, S3 = 0.15;   // 2着＝頭が1着のときの2着率10%以上、3着＝(頭→選んだ2着)のときの3着率15%以上(どちらも最低2車)
+  // ---- おまかせ: 頭だけ選ぶと、その頭の3連単を当たる率の高い順に自動で入れる(12/1〜)
+  var CAP = 2.0, MAXN = 15, COV = 0.78;   // おまかせ: 合成2倍を切らない・最大15点(オッズ待ちは的中見込み78%まで)
   function autoFor(h){
+    // 12/1: 2着・3着をしきい値で選んで総当たりにするのをやめ、その頭の3連単を当たる率の高い順に入れる。
+    // 合成オッズが2倍を切る手前か15点で止める(オッズ待ちのときは頭が来たときの的中見込み78%か15点まで)。
+    // 過去約5万レース(2025/2026)で、頭が1着のときの的中 今までの組み方64% → 78%(平均11点)
     var ph = R.p1[h] || 1e-9;
-    var c2 = R.cars_.filter(function(x){ return x != h; }).map(function(x){ return [x, (R.p12[h+'-'+x]||0)/ph]; }).sort(function(a,b){ return b[1]-a[1]; });
-    var sec = c2.filter(function(z){ return z[1] >= S2; }); if (sec.length < 2) sec = c2.slice(0, 2);
-    var base = 0; sec.forEach(function(z){ base += R.p12[h+'-'+z[0]] || 0; });
-    var c3 = R.cars_.filter(function(x){ return x != h; }).map(function(y){ var q = 0;
-      sec.forEach(function(z){ if (z[0] != y) q += R.P[h+'-'+z[0]+'-'+y] || 0; }); return [y, base ? q/base : 0]; }).sort(function(a,b){ return b[1]-a[1]; });
-    var thd = c3.filter(function(z){ return z[1] >= S3; }); if (thd.length < 2) thd = c3.slice(0, 2);
-    var tk = [];
-    sec.forEach(function(b){ thd.forEach(function(c){ if (b[0] != c[0]) tk.push(h+'-'+b[0]+'-'+c[0]); }); });
+    var cand = [];
+    R.cars_.forEach(function(b){ R.cars_.forEach(function(c){ if (b == h || c == h || b == c) return;
+      var k = h+'-'+b+'-'+c; if ((R.P[k]||0) > 0) cand.push(k); }); });
+    cand.sort(function(a,b){ return (R.P[b]||0)-(R.P[a]||0); });
+    var tk = [], inv = 0, cov = 0;
+    for (var i = 0; i < cand.length && tk.length < MAXN; i++) {
+      var k = cand[i], o = R.O[k];
+      if (o > 0) { if (tk.length && 1/(inv + 1/o) < CAP) break; inv += 1/o; }
+      else if (cov >= COV) break;
+      tk.push(k); cov += (R.P[k]||0)/ph;
+    }
+    var s2 = {}, s3 = {};
+    tk.forEach(function(k){ var c = k.split('-'); s2[c[1]] = (s2[c[1]]||0) + (R.P[k]||0)/ph; s3[c[2]] = (s3[c[2]]||0) + (R.P[k]||0)/ph; });
+    var srt = function(m){ return Object.keys(m).map(function(x){ return [+x, m[x]]; }).sort(function(a,b){ return b[1]-a[1]; }); };
+    var sec = srt(s2), thd = srt(s3);
     // 穴: この頭の3連単のうち、本線に入っていない20倍以上の目で、確率のわりにオッズが甘い(平均より10%以上)ものを最大8点
     var ana = [];
     R.cars_.forEach(function(b){ R.cars_.forEach(function(c){ var k = h+'-'+b+'-'+c;
@@ -257,8 +267,7 @@
     return {sec:sec, thd:thd, tk:tk, ana:ana.slice(0, 8)};
   }
   function drawAuto(){
-    var html = '<p class="desc">頭(1着)だけ選んでください。2着・3着は、その頭が1着のときの2着率・3着率から自動で選びます'
-      + '(2着＝2着率10%以上、3着＝その並びのときの3着率15%以上。どちらも最低2車)。頭は何車選んでもOK。</p>';
+    var html = '<p class="desc">頭(1着)だけ選んでください。その頭の3連単を当たる率の高い順に、合成オッズが2倍を切る手前(最大15点)まで自動で入れます。頭は何車選んでもOK。</p>';
     html += '<h3>頭を選ぶ</h3><p class="sub">1着率の高い順</p>';
     R.cars_.slice().sort(function(a,b){ return R.p1[b]-R.p1[a]; }).forEach(function(c){ var on = st.ah.indexOf(c) >= 0;
       html += row(c, R.p1[c]||0, '1着率', on ? '頭から外す' : '頭にする', on, false, 'kah'); });
@@ -266,8 +275,9 @@
     st.ah.forEach(function(h){
       var x = autoFor(h); tk = tk.concat(x.tk);
       html += '<h3>' + car(h,1) + ' が頭のとき(自動)</h3>';
-      html += '<p class="sub">2着: ' + x.sec.map(function(z){ return car(z[0],1) + ' ' + Math.round(z[1]*100) + '%'; }).join('　') + '</p>';
-      html += '<p class="sub">3着: ' + x.thd.map(function(z){ return car(z[0],1) + ' ' + Math.round(z[1]*100) + '%'; }).join('　') + '</p>';
+      var cv = 0; x.tk.forEach(function(k){ cv += (R.P[k]||0); });
+      html += '<p class="sub">' + x.tk.length + '点・この頭が1着なら当たる見込み ' + Math.round(cv/(R.p1[h]||1e-9)*100) + '%</p>';
+      html += '<p class="sub">2着に入れた車: ' + x.sec.map(function(z){ return car(z[0],1); }).join(' ') + '　3着に入れた車: ' + x.thd.map(function(z){ return car(z[0],1); }).join(' ') + '</p>';
       html += '<div class="prev">' + x.tk.slice().sort(function(a,b){ return (R.P[b]||0)-(R.P[a]||0); }).map(function(k){ var c = k.split('-');
         return '<div class="tk"><div class="cs">' + car(c[0],1) + '<em>-</em>' + car(c[1],1) + '<em>-</em>' + car(c[2],1) + '</div><div class="p">この目が当たる率 ' + pct(R.P[k]||0)
           + '<small>' + (R.O[k] ? R.O[k].toFixed(1) + '倍' : 'オッズ待ち') + '</small></div></div>'; }).join('') + '</div>';
@@ -282,7 +292,7 @@
     if (st.ah.length) html += '<button type="button" class="clear" id="anaTog">' + (st.ana ? '穴を一覧に入れない' : '穴も一覧に入れる') + '</button>';
     if (!st.ah.length) html += '<p class="empty">頭を選ぶと、買い目が自動で出ます</p>';
     html += '<p class="note">2着率・3着率は「頭が1着だったときだけ」の率です。3連単1点が当たる率は、1着率×2着率×3着率なので、ずっと小さくなります(各目の右に出している%)。'
-      + '過去2年の約5万レースでは、この組み方の的中は30%台・回収率は77〜79%でした(100%は超えません)。穴は当たる率が低い(多くは1%前後)ので、外れが続くのが普通です。</p>';
+      + '過去約5万レース(2025/2026)で、頭が1着だったときの的中は78%(前の組み方は64%)。ただし頭が1着に来なければ外れなので、全体の的中は頭の1着率次第です。回収率は100%を超えません。穴は当たる率が低い(多くは1%前後)ので、外れが続くのが普通です。</p>';
     html += prevHtml(tk, 'おまかせ') + '<button type="button" class="add" id="add"' + (tk.length?'':' disabled') + '>一覧に追加</button>';
     return [html, tk];
   }
