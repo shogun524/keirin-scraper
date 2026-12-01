@@ -4207,7 +4207,8 @@ def new_bets(info, result):
         comp = (1 / inv) if inv else (0.0 if od else None)
         out.append(dict(b, bt=bt, fst=fst, sec=sec, thd=thd, tickets=tk, n=len(tk), comp=comp,
                         buy=bool(comp and comp >= b["cmin"] and verified), verified=verified))
-    for ev in (hk_bet(result), ev_bet(result), ev_bet(result, 0.9, 1.0, "ev9")):
+    acls = bool(re.search(r"[AＡ]級", str(info.get("title") or "") + str(info.get("class") or "")))
+    for ev in (hk_bet(result), ev_bet(result, acls=acls), ev_bet(result, 0.9, 1.0, "ev9", acls=acls), ev_bet(result, acls=acls, key="eva")):
         if ev:
             out.append(ev)
     return out
@@ -4217,10 +4218,14 @@ def new_bets(info, result):
 # 過去約5万レース(1着率1〜3位が頭・最終オッズ): 2025 回収119%/102%(10〜20倍/20〜30倍)・2026 120%/110%、約4か月ごと6期間すべて100%超え。
 # ただし過去は最終オッズでの計算。買うときは締切前のオッズなので、締切前の判定で記録して実際に100%を超えるか確かめる(検証中)。
 # 12/1夕: 0.9〜1.0も「ev9」として別に出して記録(過去 回収 0.9〜0.95: 85%/91%、0.95〜1.0: 90%/99%)
-EV_MIN, EV_OLO, EV_OHI = 1.0, 10.0, 30.0
+# 12/1夜: 20〜30倍をやめて20倍未満に(2025で条件を探して2026で確認):
+#   期待値1以上・20倍未満・頭1〜3位        2025 120%・2026 117%(約2点/日)
+#   うちA級・頭が1着率1〜2位(◎・key=eva)  2025 144%・2026 145%(約1点/日、約3か月ごと8期間すべて112%以上)
+#   期待値0.9〜1・20倍未満                 2025 88%・2026 99%
+EV_MIN, EV_OLO, EV_OHI = 1.0, 0.0, 20.0
 
 
-def ev_bet(result, lo=EV_MIN, hi=99.0, key="ev"):
+def ev_bet(result, lo=EV_MIN, hi=99.0, key="ev", acls=False):
     jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
     if not jt:
         return None
@@ -4228,14 +4233,18 @@ def ev_bet(result, lo=EV_MIN, hi=99.0, key="ev"):
     for k, p in jt.items():
         p1[k[0]] = p1.get(k[0], 0) + p
     heads = sorted(p1, key=lambda c: -p1[c])[:3]
-    base = dict(key=key, name="期待値1以上" if key == "ev" else "期待値0.9〜1", bt="3連単", first=("all",), second=("all",), third=("all",), fst=[], sec=[], thd=[], cmin=0.0,
+    if key == "eva" and not acls:
+        return None
+    base = dict(key=key, name={"ev": "期待値1以上", "ev9": "期待値0.9〜1", "eva": "期待値1以上◎"}[key], bt="3連単", first=("all",), second=("all",), third=("all",), fst=[], sec=[], thd=[], cmin=0.0,
                 verified=True, note="")
     if not od:
         return dict(base, tickets=[], tk_ev=[], n=0, comp=None, buy=False)
-    tk = sorted([(k, jt[k] * od[k]) for k in jt if k[0] in heads and od.get(k) and EV_OLO <= od[k] < EV_OHI and lo <= jt[k] * od[k] < hi],
+    hs = heads[:2] if key == "eva" else heads
+    tk = sorted([(k, jt[k] * od[k]) for k in jt if k[0] in hs and od.get(k) and EV_OLO <= od[k] < EV_OHI and lo <= jt[k] * od[k] < hi],
                 key=lambda z: -z[1])
     inv = sum(1 / od[k] for k, _ in tk)
-    return dict(base, tickets=[k for k, _ in tk], tk_ev=[(round(e, 3), od[k]) for k, e in tk], n=len(tk),
+    star = [bool(acls and k[0] in heads[:2]) for k, _ in tk]   # ◎ = A級で頭が1着率1〜2位
+    return dict(base, tickets=[k for k, _ in tk], tk_ev=[(round(e, 3), od[k]) for k, e in tk], tk_star=star, n=len(tk),
                 comp=(1 / inv) if inv else 0.0, buy=bool(tk))
 
 
@@ -4283,17 +4292,20 @@ def _ev_html(b):
     elif not b["n"]:
         body = '<span class="nb-st skip">なし</span>'
     else:
-        body = "　".join(f'<b>{"-".join(map(str, k))}</b> <small>{o:.1f}倍・期待値{e:.2f}</small>' for k, (e, o) in zip(b["tickets"], b["tk_ev"]))
+        st = b.get("tk_star") or [False] * b["n"]
+        body = "　".join(f'{"<b class=evs>◎</b>" if sr else ""}<b>{"-".join(map(str, k))}</b> <small>{o:.1f}倍・期待値{e:.2f}</small>'
+                         for k, (e, o), sr in zip(b["tickets"], b["tk_ev"], st))
         body = f'<span class="nb-st buy">あり</span> {body}'
-    note = ("1着率1〜3位が頭・10〜30倍で、当たる率×オッズが1以上の目・1点ずつ。過去は回収109〜114%(最終オッズで計算)。締切前のオッズで記録して確かめ中"
-            if b["key"] == "ev" else "同じ条件で期待値0.9〜1の目。過去は回収85〜99%(最終オッズで計算)。記録して確かめ中")
+    note = ("1着率1〜3位が頭・20倍未満で、当たる率×オッズが1以上の目・1点ずつ。過去は回収117〜120%。"
+            "◎はA級で頭が1着率1〜2位の目で、過去は回収144〜145%(どちらも最終オッズで計算)。締切前のオッズで記録して確かめ中"
+            if b["key"] == "ev" else "同じ条件(20倍未満)で期待値0.9〜1の目。過去は回収88〜99%(最終オッズで計算)。記録して確かめ中")
     return (f'<div class="nb nb-{b["key"]}"><span class="nb-name">{b["name"]}</span> 3連単 {body}'
             f'<div class="nb-note">{note}</div></div>')
 
 
 def _bet_short(x):
     j = lambda v: "・".join(map(str, v))
-    if x.get("key") in ("ev", "ev9", "hk"):
+    if x.get("key") in ("ev", "ev9", "hk", "eva"):
         return "3連単 " + " ".join("-".join(map(str, k)) for k in x["tickets"])
     f1 = "全員" if x["first"][0] == "all" else j(x["fst"])
     if x.get("bt") == "ワイド":
@@ -4307,6 +4319,8 @@ def _bets_html(bets, cls="nbets"):
         return ""
     lis = ""
     for b in bets:
+        if b["key"] == "eva":   # 「期待値1以上」の◎の分。記録用で、表示は期待値1以上の行の◎
+            continue
         if b["key"] == "hk":
             lis += _hk_html(b)
             continue
@@ -4348,7 +4362,7 @@ NB_CSS = """
   .nbets .nb-teki .nb-name, .nbets .nb-girt .nb-name { color: #8A5A00; }
   .nbets .nb-ref .nb-name { color: #5B6B8A; }
   .nbets .hk-l { display: inline-block; min-width: 2.6em; font-weight: 700; color: #1F4D3A; } .nbets .hk-l.ana { color: #C0392B; }
-  .nbets .evg { color: #1F7A3A; font-weight: 700; }
+  .nbets .evg { color: #1F7A3A; font-weight: 700; } .nbets .evs { color: #C0392B; margin-right: 2px; }
   .res-line { margin: 4px 0 6px; padding: 6px 10px; background: #F3EEDC; border-radius: 8px; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .res-line .carx { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .8rem; border: 1px solid #0002; }
   .res-line .rs-bets { margin-left: 6px; font-size: .78rem; } .rs-hit { color: #2E7D46; } .rs-miss { color: #9a9286; }
@@ -4589,7 +4603,7 @@ def render_jra_index(all_race_data, date=None, now=None):
             if rd.get("prediction") and rd["prediction"].get("fix_mode") == "odds":
                 n_odds += 1
             nb = new_bets(info, rd.get("prediction"))
-            buys = [x for x in nb if x["buy"] and not x.get("ref") and x["key"] != "hk"]   # 参考(検証中)と毎レース出る本命3・穴2はトップに出さない
+            buys = [x for x in nb if x["buy"] and not x.get("ref") and x["key"] not in ("hk", "eva")]   # 参考(検証中)と毎レース出る本命3・穴2はトップに出さない
             star = "★" if buys else ""
             card = _jra_card(rd, vi)
             races.append((info["race_no"], star, card))
