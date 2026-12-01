@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 14:43",
+ "updated": "2026-12-01 15:43",
  "failures": [
   {
    "race": "2026-12-01 odawara 1R",
@@ -29,17 +29,26 @@
    }
   },
   {
-   "race": "2026-12-01 tamano 9R",
+   "race": "2026-12-01 tamano 11R",
    "diag": {
     "venue": "tamano",
-    "race_id": "6120261129030009",
+    "race_id": "6120261129030011",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-01 yokkaichi 1R",
+   "diag": {
+    "venue": "yokkaichi",
+    "race_id": "4820261201010001",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4129,
- "with_result": 3314,
+ "with_result": 3318,
  "without_url": 0,
- "pending_eligible": 764
+ "pending_eligible": 765
 }
