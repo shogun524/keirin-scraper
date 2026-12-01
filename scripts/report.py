@@ -4207,19 +4207,20 @@ def new_bets(info, result):
         comp = (1 / inv) if inv else (0.0 if od else None)
         out.append(dict(b, bt=bt, fst=fst, sec=sec, thd=thd, tickets=tk, n=len(tk), comp=comp,
                         buy=bool(comp and comp >= b["cmin"] and verified), verified=verified))
-    ev = ev_bet(result)
-    if ev:
-        out.append(ev)
+    for ev in (ev_bet(result), ev_bet(result, 0.9, 1.0, "ev9")):
+        if ev:
+            out.append(ev)
     return out
 
 
 # 12/1: 期待値(サイトの3連単の当たる率×オッズ)が1.0以上で、オッズ10〜30倍の目だけ買う。
 # 過去約5万レース(1着率1〜3位が頭・最終オッズ): 2025 回収119%/102%(10〜20倍/20〜30倍)・2026 120%/110%、約4か月ごと6期間すべて100%超え。
 # ただし過去は最終オッズでの計算。買うときは締切前のオッズなので、締切前の判定で記録して実際に100%を超えるか確かめる(検証中)。
+# 12/1夕: 0.9〜1.0も「ev9」として別に出して記録(過去 回収 0.9〜0.95: 85%/91%、0.95〜1.0: 90%/99%)
 EV_MIN, EV_OLO, EV_OHI = 1.0, 10.0, 30.0
 
 
-def ev_bet(result):
+def ev_bet(result, lo=EV_MIN, hi=99.0, key="ev"):
     jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
     if not jt:
         return None
@@ -4227,11 +4228,11 @@ def ev_bet(result):
     for k, p in jt.items():
         p1[k[0]] = p1.get(k[0], 0) + p
     heads = sorted(p1, key=lambda c: -p1[c])[:3]
-    base = dict(key="ev", name="期待値", bt="3連単", first=("all",), second=("all",), third=("all",), fst=[], sec=[], thd=[], cmin=0.0,
+    base = dict(key=key, name="期待値1以上" if key == "ev" else "期待値0.9〜1", bt="3連単", first=("all",), second=("all",), third=("all",), fst=[], sec=[], thd=[], cmin=0.0,
                 verified=True, note="")
     if not od:
         return dict(base, tickets=[], tk_ev=[], n=0, comp=None, buy=False)
-    tk = sorted([(k, jt[k] * od[k]) for k in jt if k[0] in heads and od.get(k) and EV_OLO <= od[k] < EV_OHI and jt[k] * od[k] >= EV_MIN],
+    tk = sorted([(k, jt[k] * od[k]) for k in jt if k[0] in heads and od.get(k) and EV_OLO <= od[k] < EV_OHI and lo <= jt[k] * od[k] < hi],
                 key=lambda z: -z[1])
     inv = sum(1 / od[k] for k, _ in tk)
     return dict(base, tickets=[k for k, _ in tk], tk_ev=[(round(e, 3), od[k]) for k, e in tk], n=len(tk),
@@ -4246,14 +4247,15 @@ def _ev_html(b):
     else:
         body = "　".join(f'<b>{"-".join(map(str, k))}</b> <small>{o:.1f}倍・期待値{e:.2f}</small>' for k, (e, o) in zip(b["tickets"], b["tk_ev"]))
         body = f'<span class="nb-st buy">あり</span> {body}'
-    return (f'<div class="nb nb-ev"><span class="nb-name">期待値1以上</span> 3連単 {body}'
-            f'<div class="nb-note">1着率1〜3位が頭・10〜30倍で、当たる率×オッズが1以上の目だけ・1点ずつ。過去は回収102〜120%(最終オッズで計算)。'
-            f'締切前のオッズで記録して実績を確かめ中</div></div>')
+    note = ("1着率1〜3位が頭・10〜30倍で、当たる率×オッズが1以上の目・1点ずつ。過去は回収109〜114%(最終オッズで計算)。締切前のオッズで記録して確かめ中"
+            if b["key"] == "ev" else "同じ条件で期待値0.9〜1の目。過去は回収85〜99%(最終オッズで計算)。記録して確かめ中")
+    return (f'<div class="nb nb-{b["key"]}"><span class="nb-name">{b["name"]}</span> 3連単 {body}'
+            f'<div class="nb-note">{note}</div></div>')
 
 
 def _bet_short(x):
     j = lambda v: "・".join(map(str, v))
-    if x.get("key") == "ev":
+    if x.get("key") in ("ev", "ev9"):
         return "3連単 " + " ".join("-".join(map(str, k)) for k in x["tickets"])
     f1 = "全員" if x["first"][0] == "all" else j(x["fst"])
     if x.get("bt") == "ワイド":
@@ -4267,7 +4269,7 @@ def _bets_html(bets, cls="nbets"):
         return ""
     lis = ""
     for b in bets:
-        if b["key"] == "ev":
+        if b["key"] in ("ev", "ev9"):
             lis += _ev_html(b)
             continue
         j = lambda x: "・".join(map(str, x))
