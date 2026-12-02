@@ -77,9 +77,9 @@ def _combo(k):
     return "-".join(str(int(k[i:i + 2])) for i in range(0, len(k), 2))
 
 
-def odds(race_id, types=("9",)):
+def odds(race_id, types=("9",), tries=3):
     """オッズ -> {"official_dt": "YYYY-MM-DD HH:MM:SS" or "", "3連単": {"1-2-3": 12.3, ...}, ...}"""
-    data = call("AplRaceOdds", race_id=race_id)
+    data = call("AplRaceOdds", tries=tries, race_id=race_id)
     d = data.get(f"nkrace_odds::{race_id}") or {}
     out = {"official_dt": d.get("official_dt") or ""}
     for t in types:

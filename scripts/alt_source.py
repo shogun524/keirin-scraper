@@ -12,6 +12,7 @@ wt_picks.py(穴レース・ルールW など)は winticket のレース情報(R)
 注意: 予想印は winticket のものではなく Kドリームスの印。ルールは winticket の印で検証したので、成績は見直しが必要。
 """
 import datetime
+import time
 import re
 import sys
 import os
@@ -163,8 +164,12 @@ def fetch_odds_map(races, today, frozen=None):
     for r in nk_api.race_list(today.strftime("%Y%m%d")):
         nk[(str(r["jyo_cd"]).zfill(2), r["race_no"])] = r
     out = {}
+    t_start = time.time()
     for race in races:
         info = race["race_info"]
+        if time.time() - t_start > 420:   # 12/3: 全体で7分まで(軽い更新は10分で打ち切られるため)
+            print("[WARN] オッズ取得が7分を超えたので残りは次の回に")
+            break
         code = kd_code(race.get("url"))
         nkr = nk.get((code, int(info["race_no"]))) if code else None
         if not nkr:
@@ -174,7 +179,8 @@ def fetch_odds_map(races, today, frozen=None):
             if frozen is None or (info["venue"], int(info["race_no"])) in frozen:
                 continue
         try:
-            o = nk_api.odds(nkr["race_id"], types=("9", "7"))
+            # 12/3: オッズがまだ出ていないレースはエラーが返り、3回やり直し(12秒待ち)×75レースで10分を超えていた → 1回だけ
+            o = nk_api.odds(nkr["race_id"], types=("9", "7"), tries=1)
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] {nkr['venue']}{info['race_no']}R オッズ失敗: {e}")
             continue
