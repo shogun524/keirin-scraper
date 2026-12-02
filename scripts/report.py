@@ -4362,6 +4362,8 @@ NB_CSS = """
   .nbets .nb-teki .nb-name, .nbets .nb-girt .nb-name { color: #8A5A00; }
   .nbets .nb-ref .nb-name { color: #5B6B8A; }
   .nbets .hk-l { display: inline-block; min-width: 2.6em; font-weight: 700; color: #1F4D3A; } .nbets .hk-l.ana { color: #C0392B; }
+  td.pct .bh { display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 3px; font-size: .68rem; font-weight: 700; }
+  td.pct .bh-buy { background: #1F7A3A; color: #fff; } td.pct .bh-skip { background: #E3DED4; color: #8A7F6E; }
   .nbets .evg { color: #1F7A3A; font-weight: 700; } .nbets .evs { color: #C0392B; margin-right: 2px; }
   .res-line { margin: 4px 0 6px; padding: 6px 10px; background: #F3EEDC; border-radius: 8px; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .res-line .carx { display: inline-flex; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 4px; font-weight: 700; font-size: .8rem; border: 1px solid #0002; }
@@ -4544,6 +4546,14 @@ def _jra_card(rd, vi):
         if not result.get("ml") and not odds_mode:
             p3 = honmei_tags.calib_place(p3 / 100) * 100
         mm = ""
+        # 12/2: 1着率10%以上の選手に「買い」(1着率がオッズの1着の見込みより5%以上高い)・「見送り」(5%以上低い)。
+        # 過去約5万レース(2025/2026)、頭にして合成3倍で買うと 買い 78%/77%(約3か月ごと8期間すべて74〜83%)・見送り 66%/60%・それ以外 71%/70%
+        if odds_mode and ms.get(c) and ai >= 10:
+            _rr = ai / 100 / ms[c]
+            if _rr >= 1.05:
+                mm = '<br><span class="bh bh-buy">買い</span>'
+            elif _rr < 0.95:
+                mm = '<br><span class="bh bh-skip">見送り</span>'
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
         import card_adj
@@ -4566,7 +4576,7 @@ def _jra_card(rd, vi):
                   + (f'<span class="sep">・</span><b>{"本命" if lv == "hon" else "穴"}</b>' if lv else "") + '</p>')
     else:
         chips += '<p class="manbaken muted">万車率 オッズ待ち</p>'
-    chips = _res_line(info, new_bets(info, result)) + chips + _ana_line(result)
+    chips = _res_line(info, new_bets(info, result)) + chips   # 12/2: 「穴を買うならここから」はやめた(来ない)
     line_txt = rd.get("line_prediction_text") or ""   # 11/28 シンプルに: 頭向き・軸向き・相手の行はやめる
     sub_html = (f'{VENUE_NAMES.get(info["venue"], info["venue"])} <span class="post-time">締切 {info.get("deadline") or ""}</span>'
                 + (f' <small>並び {J.esc(line_txt)}</small>' if line_txt and len(line_txt) < 40 else ""))
@@ -4663,7 +4673,7 @@ def render_jra_index(all_race_data, date=None, now=None):
     <br><b>参考</b>(11/27〜・検証中・買い推奨ではない。サイトには出さず、成績ページで記録だけ) = 1点2〜3倍未満の目は買わない前提で全券種を総当たりした中の上位。S級ワイド(人気1〜3位−AI2〜3位)、チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)、チャレンジ3連単(3着内率1〜3位→人気1〜4位→人気2〜3位)。何百万通りの中の上位なので偶然の可能性が高く、成績ページの実績で確かめています。</li>
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
-  <li><b>穴を買うならここから</b> … 3連単が100倍以上で決まるとしたら、各選手が1着に来る率・3着以内に来る率(オッズから)。3着内の上位3人。過去の万車1万4千レースで、1位の選手は57%で3着以内に来ています(人気1位52%・AI1位50%より高い)。穴を狙うときの軸の候補に。</li>
+  <li><b>買い・見送り</b> … 1着率10%以上の選手に出ます。「買い」は1着率がオッズ(人気)の1着の見込みより5%以上高い選手、「見送り」は5%以上低い選手。過去約5万レースで頭にして合成3倍で買うと、買い 77〜78%・見送り 60〜66%・それ以外 70〜71%(どれも100%には届きません。頭選びの目安に)。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
   <li><b>★</b> … AIの買い目が「買い」になっているレース。</li>
 </ul></details>"""
