@@ -1,58 +1,58 @@
 {
   "updated": "2026-12-02",
-  "races": 2520,
+  "races": 2521,
   "summary": {
     "堅い": {
       "syn1.5": {
         "all": {
-          "races": 775,
-          "hits": 463,
-          "points": 8228,
-          "return": 7299.9,
-          "hit_pct": 59.7,
+          "races": 776,
+          "hits": 464,
+          "points": 8240,
+          "return": 7307.9,
+          "hit_pct": 59.8,
           "roi_pct": 88.7
         },
         "live": {
-          "races": 775,
-          "hits": 463,
-          "points": 8228,
-          "return": 7299.9,
-          "hit_pct": 59.7,
+          "races": 776,
+          "hits": 464,
+          "points": 8240,
+          "return": 7307.9,
+          "hit_pct": 59.8,
           "roi_pct": 88.7
         }
       },
       "top5": {
         "all": {
-          "races": 775,
-          "hits": 353,
-          "points": 3875,
-          "return": 3392.9,
-          "hit_pct": 45.5,
-          "roi_pct": 87.6
+          "races": 776,
+          "hits": 354,
+          "points": 3880,
+          "return": 3400.9,
+          "hit_pct": 45.6,
+          "roi_pct": 87.7
         },
         "live": {
-          "races": 775,
-          "hits": 353,
-          "points": 3875,
-          "return": 3392.9,
-          "hit_pct": 45.5,
-          "roi_pct": 87.6
+          "races": 776,
+          "hits": 354,
+          "points": 3880,
+          "return": 3400.9,
+          "hit_pct": 45.6,
+          "roi_pct": 87.7
         }
       },
       "top10": {
         "all": {
-          "races": 775,
-          "hits": 475,
-          "points": 7750,
-          "return": 6899.9,
+          "races": 776,
+          "hits": 476,
+          "points": 7760,
+          "return": 6907.9,
           "hit_pct": 61.3,
           "roi_pct": 89.0
         },
         "live": {
-          "races": 775,
-          "hits": 475,
-          "points": 7750,
-          "return": 6899.9,
+          "races": 776,
+          "hits": 476,
+          "points": 7760,
+          "return": 6907.9,
           "hit_pct": 61.3,
           "roi_pct": 89.0
         }
@@ -117,56 +117,56 @@
     "混戦": {
       "syn1.5": {
         "all": {
-          "races": 261,
-          "hits": 136,
-          "points": 7743,
-          "return": 5918.4,
-          "hit_pct": 52.1,
-          "roi_pct": 76.4
+          "races": 262,
+          "hits": 137,
+          "points": 7781,
+          "return": 5981.6,
+          "hit_pct": 52.3,
+          "roi_pct": 76.9
         },
         "live": {
-          "races": 261,
-          "hits": 136,
-          "points": 7743,
-          "return": 5918.4,
-          "hit_pct": 52.1,
-          "roi_pct": 76.4
+          "races": 262,
+          "hits": 137,
+          "points": 7781,
+          "return": 5981.6,
+          "hit_pct": 52.3,
+          "roi_pct": 76.9
         }
       },
       "top5": {
         "all": {
-          "races": 261,
+          "races": 262,
           "hits": 55,
-          "points": 1305,
+          "points": 1310,
           "return": 1197.3,
-          "hit_pct": 21.1,
-          "roi_pct": 91.7
+          "hit_pct": 21.0,
+          "roi_pct": 91.4
         },
         "live": {
-          "races": 261,
+          "races": 262,
           "hits": 55,
-          "points": 1305,
+          "points": 1310,
           "return": 1197.3,
-          "hit_pct": 21.1,
-          "roi_pct": 91.7
+          "hit_pct": 21.0,
+          "roi_pct": 91.4
         }
       },
       "top10": {
         "all": {
-          "races": 261,
+          "races": 262,
           "hits": 85,
-          "points": 2610,
+          "points": 2620,
           "return": 2394.6,
-          "hit_pct": 32.6,
-          "roi_pct": 91.7
+          "hit_pct": 32.4,
+          "roi_pct": 91.4
         },
         "live": {
-          "races": 261,
+          "races": 262,
           "hits": 85,
-          "points": 2610,
+          "points": 2620,
           "return": 2394.6,
-          "hit_pct": 32.6,
-          "roi_pct": 91.7
+          "hit_pct": 32.4,
+          "roi_pct": 91.4
         }
       }
     }
