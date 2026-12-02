@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-02 12:58",
+ "updated": "2026-12-02 13:59",
  "failures": [
-  {
-   "race": "2026-12-01 kumamoto 7R",
-   "error": "結果の車番が出走車番と一致しない",
-   "cars": [
-    4,
-    1,
-    2,
-    3,
-    6,
-    5,
-    7
-   ]
-  },
   {
    "race": "2026-12-02 tachikawa 6R",
    "diag": {
@@ -22,19 +9,10 @@
     "primary": "skipped",
     "day_parsed": false
    }
-  },
-  {
-   "race": "2026-12-02 odawara 5R",
-   "diag": {
-    "venue": "odawara",
-    "race_id": "3620261201020005",
-    "primary": "skipped",
-    "day_parsed": false
-   }
   }
  ],
  "tracked": 4199,
- "with_result": 3362,
+ "with_result": 3365,
  "without_url": 0,
- "pending_eligible": 786
+ "pending_eligible": 785
 }
