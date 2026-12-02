@@ -4550,6 +4550,13 @@ def _jra_card(rd, vi):
     shown = ({r["car"]: r["adjusted"] for r in rows} if odds_mode else {c: v * 100 for c, v in cw.items()})
     top = max(shown, key=shown.get) if shown else top
     mks = {c: m for c, m in zip(sorted(shown, key=lambda c: -shown[c]), "◎○▲△")}   # 印もこの1着率の順
+    # 12/2夜: おすすめの頭 = 1着率10%以上で、頭にした合成3倍の買い目の期待値の平均が一番高い選手(0.70以下=買わなくていい は除く)。
+    # 過去約5万レース: 1着率1位を頭にするより回収が高い 2025 77%(1位74%)・2026 76%(1位70%)、約3か月ごと8期間すべてで上回った(差は2〜10%)
+    best_head = None
+    if odds_mode:
+        _hev = {c: _head_ev(result, c) for c, v in shown.items() if v >= 10}
+        _hev = {c: v for c, v in _hev.items() if v is not None and v > 0.70}
+        best_head = max(_hev, key=_hev.get) if _hev else None
     for r in sorted(rows, key=lambda r: -shown.get(r["car"], 0)):
         c = r["car"]
         bg, fg = car_color(c)
@@ -4570,6 +4577,8 @@ def _jra_card(rd, vi):
         # (12/2夕の「買い/見送り」は差が小さく1日では逆に出ることが多いのでやめた)
         if odds_mode and ai >= 10 and _head_ev(result, c) is not None and _head_ev(result, c) <= 0.70:
             mm = '<br><span class="bh bh-skip">買わなくていい</span>'
+        elif c == best_head:
+            mm = '<br><span class="bh bh-buy">おすすめの頭</span>'
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
         import card_adj
@@ -4690,6 +4699,7 @@ def render_jra_index(all_race_data, date=None, now=None):
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
   <li><b>買わなくていい</b> … 1着率10%以上の選手に出ます。その選手を頭にして合成3倍で買うときの買い目が、オッズ的に買われすぎ(当たる率×オッズの平均が0.70以下)の選手。1着には%どおり来ますが、来ても配当が安いので、頭で買うと過去約5万レースで回収60〜63%(それ以外の頭は74〜79%)。</li>
+  <li><b>おすすめの頭</b> … 1着率10%以上の選手のうち、頭にして合成3倍で買うときの買い目の期待値(当たる率×オッズ)の平均が一番高い選手。1レースに1人。過去約5万レースで、1着率1位を頭にするより回収率が高く(76〜77% と 70〜74%)、約3か月ごとの8期間すべてで上回りました。100%には届かないので頭選びの目安に。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
   <li><b>★</b> … AIの買い目が「買い」になっているレース。</li>
 </ul></details>"""
