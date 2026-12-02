@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02 15:04",
+ "updated": "2026-12-02 16:09",
  "failures": [
   {
    "race": "2026-12-02 tachikawa 6R",
@@ -9,10 +9,28 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-02 shizuoka 1R",
+   "diag": {
+    "venue": "shizuoka",
+    "race_id": "3820261202010001",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-02 odawara 12R",
+   "diag": {
+    "venue": "odawara",
+    "race_id": "3620261201020012",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4199,
- "with_result": 3367,
+ "with_result": 3370,
  "without_url": 0,
- "pending_eligible": 785
+ "pending_eligible": 787
 }
