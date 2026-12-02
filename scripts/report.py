@@ -9,6 +9,7 @@ GitHub Pages で公開する docs/ 以下のファイルを生成する。
 """
 
 import datetime
+import html
 import json
 import math
 import re
@@ -3163,6 +3164,66 @@ def _scoped_css(css, scope):
 
 _PRINT_STYLE += "\n@media print{\n" + _PRINT_COMPACT + "\n}\n" + _scoped_css(_PRINT_COMPACT, "html.pvp")
 
+_PRINT_STYLE += """
+/* ---- 12/3 印刷用の作り直し(pz-) ---- */
+.pv-card.pz{ border:none; border-radius:0; padding:0; background:#fff; color:#15171c; font-size:12px; overflow:visible;
+  box-shadow:0 0 0 1.5px #14213d; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.pz-head{ display:flex; align-items:stretch; background:#14213d; color:#fff; }
+.pz-rn{ display:flex; align-items:baseline; gap:6px; padding:4px 12px 3px; background:#0b1428; border-right:4px solid #c9a227; }
+.pz-v{ font-size:15px; font-weight:700; letter-spacing:.08em; }
+.pz-no{ font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif; font-size:28px; font-weight:900; line-height:1; color:#f3d36b; }
+.pz-no small{ font-size:15px; margin-left:1px; }
+.pz-ti{ flex:1; display:flex; flex-direction:column; justify-content:center; padding:2px 12px; line-height:1.25; }
+.pz-ti b{ font-size:14px; letter-spacing:.04em; } .pz-ti span{ font-size:11px; color:#c8d0de; }
+.pz-ms{ display:flex; align-items:center; gap:4px; padding:0 10px; }
+.pz-m{ display:flex; flex-direction:column; align-items:center; background:rgba(255,255,255,.08); border-radius:4px; padding:2px 8px; font-size:9.5px; color:#c8d0de; line-height:1.2; }
+.pz-m b{ font-size:14px; color:#fff; }
+.pz-mid{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:4px 14px; align-items:center; padding:5px 10px 4px; border-bottom:1px solid #d6d9e0; background:#f6f4ee; }
+.pz-nr{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.pz-bl{ font-size:10px; font-weight:700; color:#14213d; border:1px solid #14213d; border-radius:3px; padding:0 4px; }
+.pz-ln{ display:inline-flex; gap:1px; padding:2px; border-radius:4px; background:#e4e0d4; }
+.pz-c{ display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:22px; border-radius:4px; border:1px solid rgba(0,0,0,.35); font-weight:800; font-size:13px; }
+.pz-c.sm{ min-width:18px; height:18px; font-size:11px; border-radius:3px; }
+.pz-buy{ display:flex; flex-direction:column; gap:2px; }
+.pz-br{ display:flex; align-items:center; flex-wrap:wrap; gap:3px 6px; }
+.pz-bt{ font-size:10px; font-weight:700; color:#fff; border-radius:3px; padding:1px 6px; }
+.pz-bt.ev{ background:#1f6b45; } .pz-bt.hon{ background:#14213d; } .pz-bt.ana{ background:#b3261e; margin-left:6px; }
+.pz-tk{ display:inline-flex; align-items:baseline; gap:3px; border-bottom:1px solid #b9b3a3; padding:0 2px; }
+.pz-tk b{ font-size:13px; letter-spacing:.02em; } .pz-tk small{ font-size:9.5px; color:#5d6472; } .pz-tk i{ font-style:normal; color:#b3261e; font-weight:800; }
+.pz-none{ font-size:11px; color:#8a8f99; }
+table.pz-t{ width:100%; border-collapse:collapse; }
+table.pz-t th{ background:#e9ebf0; color:#14213d; font-size:10px; font-weight:700; padding:2px 4px; border-bottom:1.5px solid #14213d; text-align:center; white-space:nowrap; }
+table.pz-t th.l{ text-align:left; }
+table.pz-t td{ border-bottom:1px solid #e1e3e8; padding:2px 4px; text-align:center; vertical-align:middle; white-space:nowrap; }
+table.pz-t tr:nth-child(odd) td{ background:#fbfbfd; }
+table.pz-t tr.pz-top td{ background:#fdf6e0; }
+.pz-mk{ font-size:16px; font-weight:800; color:#b3261e; width:22px; } .pz-mk.rp{ color:#3a3f4a; font-size:13px; font-weight:600; }
+.pz-nm{ text-align:left !important; }
+.pz-nm .n{ font-size:14.5px; font-weight:800; letter-spacing:.03em; }
+.pz-nm .s{ font-size:9.5px; color:#555b66; } .pz-nm .s b{ color:#14213d; }
+.pz-jr{ font-size:9px; font-weight:700; color:#fff; background:#b3261e; border-radius:3px; padding:0 3px; margin-left:4px; vertical-align:2px; }
+.pz-sc{ font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+.pz-p{ min-width:78px; }
+.pz-p .v b{ font-size:16px; font-weight:800; font-variant-numeric:tabular-nums; } .pz-p .v small{ font-size:10px; }
+.pz-p .bar{ height:4px; background:#e6e8ee; border-radius:2px; margin:1px 4px; } .pz-p .bar span{ display:block; height:100%; background:#b3261e; border-radius:2px; }
+.pz-p .s{ font-size:9.5px; color:#555b66; }
+.pz-lab{ display:inline-block; margin-top:1px; font-size:9px; font-weight:700; border-radius:3px; padding:0 4px; }
+.pz-lab.ok{ background:#1f6b45; color:#fff; } .pz-lab.ng{ background:#d9d6cc; color:#5a5647; }
+.pz-pop{ font-size:13px; font-weight:700; } .pz-pop small{ font-size:9px; font-weight:400; }
+.pz-rc{ text-align:left !important; min-width:70px; }
+.pz-rh{ font-size:8.5px; color:#7a7f8a; }
+.pz-rr{ display:flex; gap:3px; flex-wrap:wrap; }
+.pz-ri{ display:inline-flex; align-items:baseline; gap:1px; } .pz-ri i{ font-style:normal; font-size:8.5px; color:#555b66; }
+.pz-ri b{ font-size:12px; min-width:13px; text-align:center; border-radius:2px; }
+.pz-ri b.f1{ background:#b3261e; color:#fff; } .pz-ri b.f23{ background:#f6d5d2; }
+.pz-ot{ font-size:11px; font-weight:700; } .pz-ot small{ font-weight:400; font-size:9px; color:#555b66; }
+.pz-cm{ white-space:normal !important; text-align:left !important; font-size:10px; line-height:1.3; max-width:150px; color:#2b2f38; }
+.pv-grid.two .pz-mid{ grid-template-columns:1fr; }
+html.pvp .pv-card.pz, .pv-card.pz{ padding:0; }
+html.pvp table.pz-t td{ padding:1px 3px; } html.pvp .pz-nm .n{ font-size:13px; }
+@media print{ table.pz-t td{ padding:1px 3px; } .pz-nm .n{ font-size:13px; } }
+"""
+
 _PRINT_SCRIPT = """
 (function(){
   var ctl = document.querySelector('.pv-controls');
@@ -3503,70 +3564,73 @@ def _role_line(result, cls="roles"):
 
 
 def _print_card_html(rd):
+    """印刷用の1レース(12/3 作り直し)。上に濃紺の帯(場・R・種別・締切・万車率)、並びと買い目、選手の表。
+    1着率・印・おすすめの頭/買わなくていいはサイトのカードと同じ。"""
     result = rd.get("prediction")
     if not result:
         return ""
     info = rd["race_info"]
     rows = result["rows"]
-    by_rank = {r["car"]: i for i, r in enumerate(rows)}
-    slug = result.get("venue_slug") or info["venue"]
     venue_name = VENUE_NAMES.get(info["venue"], info["venue"])
     deadline = info.get("deadline") or ""
-
-    flags, flag_html = [], []
+    odds_mode = result.get("fix_mode") == "odds"
     _mv = info.get("manshaken") or {}
-    _lv = man_level(info, result.get("rows"))
-    _hon = _lv == "hon"
-    _keshi = info.get("ai_keshi") or []
-    _rec = [(k, lb, list(ts)) for k, lb, ts in (info.get("recommend") or [])]
-    _rec = [x for x in _rec if x[2]]
-    if _hon:
-        flags.append("honmei"); flag_html.append("<span>本命(見送り)</span>")
-    else:
-        flags.append("nothonmei")
-        if _lv == "ana":
-            flags.append("ana"); flag_html.append("<span>穴</span>")
+    _lv = man_level(info, rows)
+    flags = ["honmei"] if _lv == "hon" else ["nothonmei"] + (["ana"] if _lv == "ana" else [])
     if result.get("is_close_race"):
-        flags.append("close"); flag_html.append("<span>拮抗</span>")
+        flags.append("close")
     if info.get("odds_value_alert"):
-        flags.append("value"); flag_html.append("<span>妙味</span>")
+        flags.append("value")
 
-    bank = VENUE_BANK_DATA.get(slug) or {}
-    bank_bits = []
-    if bank.get("circumference"):
-        bank_bits.append(f'周長{bank["circumference"]}')
-    if bank.get("literal_straight"):
-        bank_bits.append(f'直線{bank["literal_straight"]}m')
-    tend = straight_tendency(bank.get("literal_straight")) if bank.get("literal_straight") else None
-    if tend:
-        bank_bits.append(tend)
-    vavg = kimarite_venue_average(slug) or {}
-    if vavg:
-        bank_bits.append("場平均(1着) " + " ".join(f'{t}{vavg[t]:.0f}%' for t in ("逃", "捲", "差", "マ") if t in vavg))
-    bank_html = f'<div class="pv-sub pv-opt">バンク：{" ／ ".join(bank_bits)}</div>' if bank_bits else ""
+    shown = {r["car"]: float(r.get("adjusted") or 0) for r in rows}
+    order = sorted(shown, key=lambda c: -shown[c])
+    mk = {c: m for c, m in zip(order, "◎○▲△×")}
+    ms = _mkt_share(result)
+    pop = {c: i + 1 for i, c in enumerate(sorted(ms, key=lambda c: -ms[c]))}
+    best, skip = _head_labels(result, shown) if odds_mode else (None, set())
 
-    ratio = result.get("kimarite_ratio") or {}
-    ratio_txt = " ".join(f'{t}{ratio[t]:.0f}%' for t in ("逃", "捲", "差", "マ") if t in ratio)
-    mr = result.get("most_reliable")
-    sub = f'並び：<b>{_lines_label(rows, with_region=True)}</b>'
-    if ratio_txt:
-        sub += f'　／　予測の決まり手 {ratio_txt}'
-    if mr:
-        sub += f'　／　信頼度で選ぶなら <b>{mr["car"]}番</b>'
+    def chip(c, cls="pz-c"):
+        bg, fg = car_color(c)
+        return f'<span class="{cls}" style="background:{bg};color:{fg}">{c}</span>'
 
-    first_p = {r["car"]: r["adjusted"] / 100 for r in rows}
-    second_m = {r["car"]: 0.0 for r in rows}
-    for y, cands in (result.get("second_place_matrix") or {}).items():
-        for c in cands:
-            second_m[c["car"]] = second_m.get(c["car"], 0.0) + first_p.get(y, 0.0) * c["prob"] / 100
+    # 並び
+    lines, singles = {}, []
+    for r in rows:
+        li = r.get("line_info")
+        if li and li.get("line_size", 1) > 1:
+            lines.setdefault(li["line_index"], []).append((li["position"], r["car"]))
+        else:
+            singles.append(r["car"])
+    groups = [[c for _, c in sorted(v)] for k, v in sorted(lines.items())] + [[c] for c in sorted(singles)]
+    narabi = "".join(f'<span class="pz-ln">{"".join(chip(c, "pz-c sm") for c in g)}</span>' for g in groups)
+
+    # 買い目(期待値1以上・本命3穴2)
+    nb = {b["key"]: b for b in new_bets(info, result)}
+    def tks(b, star=True):
+        st = b.get("tk_star") or [False] * b["n"]
+        return "".join(f'<span class="pz-tk">{"<i>◎</i>" if (star and sr) else ""}<b>{"-".join(map(str, k))}</b><small>{o:.1f}</small></span>'
+                       for k, (e, o), sr in zip(b["tickets"], b["tk_ev"], st))
+    buy = ""
+    ev = nb.get("ev")
+    if ev is not None:
+        body = ("オッズ待ち" if ev["comp"] is None else (tks(ev) if ev["n"] else '<span class="pz-none">なし</span>'))
+        buy += f'<div class="pz-br"><span class="pz-bt ev">期待値1以上</span>{body}</div>'
+    hk = nb.get("hk")
+    if hk is not None and hk["comp"] is not None and hk["n"]:
+        nh = hk["n_hon"]
+        z = list(zip(hk["tickets"], hk["tk_ev"]))
+        f = lambda zz: "".join(f'<span class="pz-tk"><b>{"-".join(map(str, k))}</b><small>{o:.1f}</small></span>' for k, (e, o) in zz) or '<span class="pz-none">—</span>'
+        buy += (f'<div class="pz-br"><span class="pz-bt hon">本命</span>{f(z[:nh])}'
+                f'<span class="pz-bt ana">穴</span>{f(z[nh:])}</div>')
+    man = (f'<span class="pz-m">万車率<b>{_mv["man"] * 100:.0f}%</b></span><span class="pz-m">配当の目安<b>{_mv["q50"]:,.0f}円</b></span>'
+           if _mv.get("man") is not None else '<span class="pz-m">万車率<b>—</b></span>')
 
     def num(v, fmt="{:.1f}"):
         return fmt.format(v) if isinstance(v, (int, float)) else "-"
 
-    def recent_cell(items, venue=""):
-        """今場所・前場所などの成績を新聞風に: 上に場名、下に「レース種別+着順(大きく)」を並べる"""
+    def recent(items, head):
         if not items:
-            return '<td class="pv-opt rcn none"></td>'
+            return '<td class="pv-opt pz-rc"></td>'
         its = ""
         for it in items:
             kind = it.get("kind", "")
@@ -3574,87 +3638,59 @@ def _print_card_html(rd):
                 kind = kind.replace(x, y)
             fin = str(it.get("finish", ""))
             fin = fin[:-1] if fin.endswith("着") else fin
-            fcls = "f1" if fin == "1" else ("f23" if fin in ("2", "3") else "")
-            its += f'<span class="ri"><i>{kind}</i><b class="{fcls}">{fin or "-"}</b></span>'
-        head = f'<span class="rv">{venue}</span>' if venue else ""
-        return f'<td class="pv-opt rcn"><div class="rit">{head}{its}</div></td>'
+            fc = "f1" if fin == "1" else ("f23" if fin in ("2", "3") else "")
+            its += f'<span class="pz-ri"><i>{kind}</i><b class="{fc}">{fin or "-"}</b></span>'
+        return f'<td class="pv-opt pz-rc"><div class="pz-rh">{head}</div><div class="pz-rr">{its}</div></td>'
 
     trs = ""
-    for r in sorted(rows, key=lambda x: x["car"]):
-        rank = by_rank[r["car"]]
-        bg, fg = car_color(r["car"])
-        ai = _AI_MARKS[rank] if rank < len(_AI_MARKS) else ""
+    for c in order:
+        r = next(x for x in rows if x["car"] == c)
         li = r.get("line_info")
         pos = "単騎" if not li or li.get("line_size", 1) == 1 else ("先頭" if li["position"] == 1 else f'{li["position"]}番手')
-        kim = r.get("kimarite") or {}
-        kp = r.get("kimarite_prediction") or {}
-        w1 = r["adjusted"]
-        w2 = second_m.get(r["car"], 0.0) * 100
-        age = r.get("age"); per = r.get("period")
-        prof = f'{r.get("pref") or ""} {int(age) if age else ""}歳 {int(per) if per else ""}期'.strip()
+        age, per = r.get("age"), r.get("period")
+        prof = " ".join(x for x in [r.get("pref") or "", f"{int(age)}歳" if age else "", f"{int(per)}期" if per else ""] if x)
+        w1 = shown[c]
+        lab = ('<span class="pz-lab ok">おすすめの頭</span>' if c == best
+               else ('<span class="pz-lab ng">買わなくていい</span>' if c in skip else ""))
         rec = r.get("recent") or {}
-        cr = r.get("course_record")
-        ft = r.get("form_trend")
         fin = r.get("finishes") or {}
-        other = [f'通算 <b>{fin.get("f1", 0)}-{fin.get("f2", 0)}-{fin.get("f3", 0)}-{fin.get("fo", 0)}</b>']
+        cr = r.get("course_record")
+        oth = f'{fin.get("f1", 0)}-{fin.get("f2", 0)}-{fin.get("f3", 0)}-{fin.get("fo", 0)}'
         if cr:
-            other.append(f'当地 <b>{cr["races"]}走{cr["wins"]}勝</b> 連対{cr["top3"]}')
-        if ft and ft.get("trend") in ("up", "down"):
-            other.append('調子 <b class="' + ("up" if ft["trend"] == "up" else "dn") + '">' + ("↑上向き" if ft["trend"] == "up" else "↓下降") + "</b>")
-        comment = _rider_comment(r, rank, pos, kp)
-        kim_txt = " ".join(f'{t}<b>{kim.get(t, 0)}</b>' for t in ("逃", "捲", "差", "マ"))
-        jr_tag = '<span class="jr">自力</span>' if says_jiriki(r.get("comment")) else ""
-        bar = f'<span class="pv-bar"><span style="width:{min(w1 * 2.5, 100):.0f}%"></span></span>'
-        # 1選手=1行(2段)にまとめる(11/22 印刷枚数を減らすため。展開コメントは右端の列へ)
-        trs += (f'<tr class="{"top" if rank == 0 else ""} r1">'
-                f'<td><span class="pv-car big" style="background:{bg};color:{fg};">{r["car"]}</span></td>'
-                f'<td class="mkc">{r.get("mark") or ""}</td><td class="mkc ai">{ai}</td>'
-                f'<td class="nm"><div class="rn">{r["name"]}{jr_tag} <span class="pv-pref"><b>{r.get("rank") or ""}</b> {r.get("tactic") or ""}</span></div>'
-                f'<div class="pv-pref">{prof} ・ {pos} ・ ギア{num(r.get("gear"), "{:.2f}")}</div></td>'
-                f'<td class="sc"><b>{r.get("score", 0):.1f}</b></td>'
-                f'<td class="pv-opt sm st">勝{num(r.get("win_rate"))} 2連{num(r.get("rentai2"))}<br>3連{num(r.get("rentai3"))}</td>'
-                f'<td class="pv-opt sm st">S<b>{num(r.get("s_count"), "{:.0f}")}</b> B<b>{num(r.get("b_count"), "{:.0f}")}</b><br>{kim_txt}</td>'
-                f'<td class="aiw"><b>{w1:.1f}</b><small>%</small>{bar}<div class="sm">2着{w2:.0f} 3内<b>{r.get("place_rate", 0):.0f}</b></div></td>'
-                f'{recent_cell(rec.get("now"), "今場所")}'
-                f'{recent_cell(rec.get("prev"), "前 " + (rec.get("prev_venue") or ""))}'
-                f'{recent_cell(rec.get("prev2"), "前々 " + (rec.get("prev2_venue") or ""))}'
-                f'<td class="pv-opt sm oth">{"<br>".join(other)}</td>'
-                f'<td class="pv-opt cmt">{comment}</td></tr>')
-    thead = ("<tr><th>番</th><th>記者</th><th>AI</th><th>選手 ／ 府県 年齢 期 ／ 級班 脚質 位置 ギア</th><th>得点</th>"
-             "<th class='pv-opt'>成績率%</th><th class='pv-opt'>S・B<br>決まり手(回)</th><th>AI 1着%<br>2着・3着内%</th>"
-             "<th class='pv-opt'>今場所</th><th class='pv-opt'>前場所</th><th class='pv-opt'>前々場所</th><th class='pv-opt'>通算・当地・調子</th>"
-             "<th class='pv-opt'>展開コメント</th></tr>")
-
-    # 穴党向け: AIの確率上位の買い目(=消し目)は出さず、穴の買い目・消し目・万車率を出す
-    if _mv.get("man") is not None:
-        man_txt = (f'万車率 <b>{_mv["man"] * 100:.0f}%</b>　配当の目安 <b>{_mv["q50"]:,.0f}円</b>'
-                   f'（真ん中3分の1は {_mv["q25"]:,.0f}〜{_mv["q75"]:,.0f}円）'
-                   + (f'　中穴率(5,000円以上) <b>{_mv["chu"]:.0%}</b>' if _mv.get("chu") is not None else ""))
-    else:
-        man_txt = "万車率：オッズ待ち"
-    # 11/24 シンプルに: 買い目はAIの買い目(回収率重視・的中重視)だけ。展開・消し目・穴党の買い目はやめる
-    tickets = (f'<div class="pv-box"><div class="pv-box-t">AIの買い目（3連単・1着は全員）</div>'
-               f'{_bets_html(new_bets(info, result), "nbets pv-nb")}<div class="pv-sub">{man_txt}</div></div>')
-    form_html = ""
-    dev_html = ""
-    view = f'<div class="pv-view"><b class="t">AIの見立て</b>{_view_text(result, rows, flags)}{form_html}</div>'
-
-    # 3連単の出目確率表は11/22にやめた(代わりに上の段に「軸向き・頭向き…」)
-    view = _role_line(result, "pv-sub roles") + view
+            oth += f'<br><small>当地 {cr["races"]}走{cr["wins"]}勝</small>'
+        cm = str(r.get("comment") or "").strip()
+        jr = '<span class="pz-jr">自力</span>' if says_jiriki(r.get("comment")) else ""
+        trs += (f'<tr class="{"pz-top" if c == order[0] else ""}">'
+                f'<td class="pz-car">{chip(c)}</td>'
+                f'<td class="pz-mk">{mk.get(c, "")}</td>'
+                f'<td class="pz-mk rp">{r.get("mark") or ""}</td>'
+                f'<td class="pz-nm"><div class="n">{html.escape(str(r.get("name", "")))}{jr}</div>'
+                f'<div class="s"><b>{r.get("rank") or ""}</b> {r.get("tactic") or ""} ・ {pos} ・ {prof} ・ ギア{num(r.get("gear"), "{:.2f}")}</div></td>'
+                f'<td class="pz-sc">{num(r.get("score"))}</td>'
+                f'<td class="pz-p"><div class="v"><b>{w1:.1f}</b><small>%</small></div>'
+                f'<div class="bar"><span style="width:{min(w1 * 1.6, 100):.0f}%"></span></div>'
+                f'<div class="s">3着内 {float(r.get("place_rate") or 0):.0f}%</div>{lab}</td>'
+                f'<td class="pz-pop">{(str(pop[c]) + "<small>人気</small>") if c in pop else "—"}</td>'
+                f'{recent(rec.get("now"), "今場所")}'
+                f'{recent(rec.get("prev"), "前 " + (rec.get("prev_venue") or ""))}'
+                f'{recent(rec.get("prev2"), "前々 " + (rec.get("prev2_venue") or ""))}'
+                f'<td class="pv-opt pz-ot">{oth}<br><small>勝{num(r.get("win_rate"))} 3連{num(r.get("rentai3"))} B{num(r.get("b_count"), "{:.0f}")}</small></td>'
+                f'<td class="pv-opt pz-cm">{html.escape(cm[:44])}</td></tr>')
+    thead = ('<tr><th>車</th><th>AI</th><th>記者</th><th class="l">選手</th><th>得点</th><th>1着率</th><th>人気</th>'
+             '<th class="pv-opt">今場所</th><th class="pv-opt">前場所</th><th class="pv-opt">前々場所</th><th class="pv-opt">通算</th>'
+             '<th class="pv-opt l">選手コメント</th></tr>')
     return f"""
-    <div class="pv-card" id="pv-{info['venue']}-{info['race_no']}" data-venue="{info['venue']}" data-flags="{' '.join(flags)}" data-deadline="{deadline}">
-      <div class="pv-head"><b>{venue_name} {info['race_no']}R</b>
-        <span class="pv-t">{info.get('title') or ''} {('締切 ' + deadline) if deadline else ''}</span>
-        <span class="pv-flags">{''.join(flag_html)}</span></div>
-      <div class="pv-top"><div class="pv-topl">
-      {bank_html}
-      {tickets}
-      <div class="pv-sub">{sub}</div>
-      {dev_html}
-      {view}
-      </div></div>
-      <table class="pv-t"><colgroup><col class="k-car"><col class="k-mk"><col class="k-mk"><col class="k-nm"><col class="k-sc"><col class="k-st pv-opt"><col class="k-sb pv-opt">
-      <col class="k-ai"><col class="pv-opt"><col class="pv-opt"><col class="pv-opt"><col class="k-oth pv-opt"><col class="k-cm pv-opt"></colgroup>{thead}{trs}</table>
+    <div class="pv-card pz" id="pv-{info['venue']}-{info['race_no']}" data-venue="{info['venue']}" data-flags="{' '.join(flags)}" data-deadline="{deadline}">
+      <div class="pz-head">
+        <div class="pz-rn"><span class="pz-v">{venue_name}</span><span class="pz-no">{info['race_no']}<small>R</small></span></div>
+        <div class="pz-ti"><b>{html.escape(str(info.get("title") or ""))}</b><span>{len(rows)}車立て{('　締切 ' + deadline) if deadline else ''}</span></div>
+        <div class="pz-ms">{man}</div>
+      </div>
+      <div class="pz-mid">
+        <div class="pz-nr"><span class="pz-bl">並び</span>{narabi}</div>
+        <div class="pz-buy">{buy}</div>
+      </div>
+      <table class="pz-t">{thead}{trs}</table>
     </div>"""
 
 
@@ -4465,6 +4501,15 @@ def _res_line(info, bets):
             + (f'<span class="rs-bets">{"　".join(hits)}</span>' if hits else "") + '</p>')
 
 
+def _head_labels(result, shown):
+    """(おすすめの頭, {買わなくていいの車}) 。shown は {車: 1着率%}。1着率10%以上の選手だけ"""
+    ev = {c: _head_ev(result, c) for c, v in shown.items() if v >= 10}
+    ev = {c: v for c, v in ev.items() if v is not None}
+    skip = {c for c, v in ev.items() if v <= 0.70}
+    ok = {c: v for c, v in ev.items() if c not in skip}
+    return (max(ok, key=ok.get) if ok else None), skip
+
+
 def _head_ev(result, h, cap=3.0, mx=20):
     """その選手を頭にした合成cap倍の買い目(当たる率の高い順・入れると合成を切る目は飛ばす・最大mx点)の期待値の平均"""
     jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
@@ -4552,11 +4597,7 @@ def _jra_card(rd, vi):
     mks = {c: m for c, m in zip(sorted(shown, key=lambda c: -shown[c]), "◎○▲△")}   # 印もこの1着率の順
     # 12/2夜: おすすめの頭 = 1着率10%以上で、頭にした合成3倍の買い目の期待値の平均が一番高い選手(0.70以下=買わなくていい は除く)。
     # 過去約5万レース: 1着率1位を頭にするより回収が高い 2025 77%(1位74%)・2026 76%(1位70%)、約3か月ごと8期間すべてで上回った(差は2〜10%)
-    best_head = None
-    if odds_mode:
-        _hev = {c: _head_ev(result, c) for c, v in shown.items() if v >= 10}
-        _hev = {c: v for c, v in _hev.items() if v is not None and v > 0.70}
-        best_head = max(_hev, key=_hev.get) if _hev else None
+    best_head = _head_labels(result, shown)[0] if odds_mode else None
     for r in sorted(rows, key=lambda r: -shown.get(r["car"], 0)):
         c = r["car"]
         bg, fg = car_color(c)
