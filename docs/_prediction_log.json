@@ -937024,7 +937024,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-03_beppu_4": {
@@ -937580,9 +937580,34 @@
     105.1
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    8,
+    1,
+    3,
+    5,
+    7,
+    4,
+    9,
+    6,
+    2
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 1,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-03 14:06"
  },
  "2026-12-03_beppu_6": {
   "date": "2026-12-03",
@@ -937846,9 +937871,34 @@
     97.5
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    5,
+    1,
+    9,
+    8,
+    4,
+    2,
+    3,
+    7,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-03 14:06"
  },
  "2026-12-03_beppu_7": {
   "date": "2026-12-03",
@@ -938112,9 +938162,34 @@
     96.2
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    5,
+    1,
+    6,
+    4,
+    2,
+    8,
+    9,
+    7
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-03 14:06"
  },
  "2026-12-03_beppu_8": {
   "date": "2026-12-03",
@@ -939665,7 +939740,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-03_odawara_2": {
@@ -940834,9 +940909,30 @@
     101.7
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    7,
+    5,
+    1,
+    4,
+    2,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-03 14:06"
  },
  "2026-12-03_odawara_7": {
   "date": "2026-12-03",
@@ -941056,9 +941152,30 @@
     85.5
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    4,
+    2,
+    7,
+    5,
+    1,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-03 14:06"
  },
  "2026-12-03_odawara_8": {
   "date": "2026-12-03",
@@ -941279,7 +941396,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-03_odawara_9": {
