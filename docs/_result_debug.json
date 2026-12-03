@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-03 18:20",
+ "updated": "2026-12-03 19:21",
  "failures": [
-  {
-   "race": "2026-12-03 odawara 1R",
-   "diag": {
-    "venue": "odawara",
-    "race_id": "3620261201030001",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-03 beppu 3R",
    "diag": {
@@ -45,10 +36,19 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-03 yokkaichi 9R",
+   "diag": {
+    "venue": "yokkaichi",
+    "race_id": "4820261201030009",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4274,
- "with_result": 3434,
+ "with_result": 3438,
  "without_url": 0,
- "pending_eligible": 809
+ "pending_eligible": 810
 }
