@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-03 20:26",
+ "updated": "2026-12-03 21:26",
  "failures": [
-  {
-   "race": "2026-12-03 beppu 9R",
-   "diag": {
-    "venue": "beppu",
-    "race_id": "8620261203010009",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-03 shizuoka 6R",
    "diag": {
@@ -29,17 +20,35 @@
    }
   },
   {
-   "race": "2026-12-03 yokkaichi 12R",
+   "race": "2026-12-03 kawasaki 1R",
    "diag": {
-    "venue": "yokkaichi",
-    "race_id": "4820261201030012",
+    "venue": "kawasaki",
+    "race_id": "3420261203010001",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-03 kawasaki 2R",
+   "diag": {
+    "venue": "kawasaki",
+    "race_id": "3420261203010002",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-03 matsuyama 3R",
+   "diag": {
+    "venue": "matsuyama",
+    "race_id": "7520261203010003",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4274,
- "with_result": 3443,
+ "with_result": 3448,
  "without_url": 0,
- "pending_eligible": 810
+ "pending_eligible": 812
 }
