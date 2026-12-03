@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 21:26",
+ "updated": "2026-12-03 21:56",
  "failures": [
   {
    "race": "2026-12-03 shizuoka 6R",
@@ -29,26 +29,26 @@
    }
   },
   {
-   "race": "2026-12-03 kawasaki 2R",
+   "race": "2026-12-03 kawasaki 3R",
    "diag": {
     "venue": "kawasaki",
-    "race_id": "3420261203010002",
+    "race_id": "3420261203010003",
     "primary": "skipped",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-12-03 matsuyama 3R",
+   "race": "2026-12-03 matsuyama 4R",
    "diag": {
     "venue": "matsuyama",
-    "race_id": "7520261203010003",
+    "race_id": "7520261203010004",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4274,
- "with_result": 3448,
+ "with_result": 3451,
  "without_url": 0,
  "pending_eligible": 812
 }
