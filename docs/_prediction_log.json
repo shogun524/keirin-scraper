@@ -955188,9 +955188,34 @@
     102.8
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    1,
+    7,
+    2,
+    4,
+    9,
+    5,
+    6,
+    3,
+    8
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-04 12:57"
  },
  "2026-12-04_beppu_4": {
   "date": "2026-12-04",
@@ -955454,9 +955479,34 @@
     88.3
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    2,
+    9,
+    1,
+    3,
+    7,
+    4,
+    6,
+    8,
+    5
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-04 12:57"
  },
  "2026-12-04_beppu_5": {
   "date": "2026-12-04",
@@ -955721,7 +955771,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-04_beppu_6": {
@@ -967836,7 +967886,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-04_kochi_5": {
