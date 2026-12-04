@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-04 20:54",
+ "updated": "2026-12-04 21:54",
  "failures": [
-  {
-   "race": "2026-12-04 beppu 6R",
-   "diag": {
-    "venue": "beppu",
-    "race_id": "8620261203020006",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-04 shizuoka 1R",
    "diag": {
@@ -45,10 +36,23 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-04 matsuyama 1R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    2,
+    4,
+    3,
+    1,
+    5,
+    7,
+    6
+   ]
   }
  ],
  "tracked": 4337,
- "with_result": 3499,
+ "with_result": 3503,
  "without_url": 0,
- "pending_eligible": 820
+ "pending_eligible": 823
 }
