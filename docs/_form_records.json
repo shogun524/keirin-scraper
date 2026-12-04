@@ -384,12 +384,6 @@
     "recent": [
       {
         "date": "2026-12-01",
-        "venue": "tamano",
-        "finish": 5,
-        "kimarite": null
-      },
-      {
-        "date": "2026-12-01",
         "venue": "kumamoto",
         "finish": 7,
         "kimarite": null
@@ -439,6 +433,12 @@
       {
         "date": "2026-12-04",
         "venue": "kochi",
+        "finish": 6,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
         "finish": 6,
         "kimarite": null
       }
@@ -531,12 +531,6 @@
     "recent": [
       {
         "date": "2026-11-28",
-        "venue": "matsusaka",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
-        "date": "2026-11-28",
         "venue": "kurume",
         "finish": 5,
         "kimarite": null
@@ -587,6 +581,12 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 4,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 5,
         "kimarite": null
       }
     ]
@@ -729,18 +729,6 @@
     "name": "吉田",
     "recent": [
       {
-        "date": "2026-12-01",
-        "venue": "toyohashi",
-        "finish": 6,
-        "kimarite": null
-      },
-      {
-        "date": "2026-12-01",
-        "venue": "yokkaichi",
-        "finish": 6,
-        "kimarite": null
-      },
-      {
         "date": "2026-12-02",
         "venue": "toyohashi",
         "finish": 7,
@@ -786,6 +774,18 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 9,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 8,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 5,
         "kimarite": null
       }
     ]
@@ -1859,12 +1859,6 @@
     "recent": [
       {
         "date": "2026-12-01",
-        "venue": "tachikawa",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
-        "date": "2026-12-01",
         "venue": "odawara",
         "finish": 5,
         "kimarite": null
@@ -1915,6 +1909,12 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 6,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 5,
         "kimarite": null
       }
     ]
@@ -3154,12 +3154,6 @@
     "name": "奥出",
     "recent": [
       {
-        "date": "2026-11-01",
-        "venue": "utsunomiya",
-        "finish": 5,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-03",
         "venue": "kurume",
         "finish": 7,
@@ -3211,6 +3205,12 @@
         "date": "2026-12-02",
         "venue": "shizuoka",
         "finish": 6,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 4,
         "kimarite": null
       }
     ]
@@ -4653,12 +4653,6 @@
     "recent": [
       {
         "date": "2026-11-25",
-        "venue": "shizuoka",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
-        "date": "2026-11-25",
         "venue": "seibuen",
         "finish": 4,
         "kimarite": null
@@ -4709,6 +4703,12 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 8,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -5634,12 +5634,6 @@
     "name": "内山",
     "recent": [
       {
-        "date": "2026-11-15",
-        "venue": "kawasaki",
-        "finish": 5,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-16",
         "venue": "kawasaki",
         "finish": 6,
@@ -5690,6 +5684,12 @@
       {
         "date": "2026-12-03",
         "venue": "yokkaichi",
+        "finish": 7,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
         "finish": 7,
         "kimarite": null
       }
@@ -6875,12 +6875,6 @@
     "name": "川口",
     "recent": [
       {
-        "date": "2026-11-21",
-        "venue": "kokura",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-22",
         "venue": "kokura",
         "finish": 4,
@@ -6931,6 +6925,12 @@
       {
         "date": "2026-11-29",
         "venue": "hiratsuka",
+        "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
         "finish": 5,
         "kimarite": null
       }
@@ -7340,12 +7340,6 @@
     "name": "山田",
     "recent": [
       {
-        "date": "2026-11-27",
-        "venue": "matsusaka",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-29",
         "venue": "hiratsuka",
         "finish": 6,
@@ -7397,6 +7391,12 @@
         "date": "2026-12-03",
         "venue": "yokkaichi",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 7,
         "kimarite": null
       }
     ]
@@ -9935,12 +9935,6 @@
     "recent": [
       {
         "date": "2026-11-27",
-        "venue": "sasebo",
-        "finish": 6,
-        "kimarite": null
-      },
-      {
-        "date": "2026-11-27",
         "venue": "hiratsuka",
         "finish": 5,
         "kimarite": null
@@ -9991,6 +9985,12 @@
         "date": "2026-12-03",
         "venue": "shizuoka",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -11206,12 +11206,6 @@
     "name": "岡田",
     "recent": [
       {
-        "date": "2026-11-22",
-        "venue": "maebashi",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-23",
         "venue": "kawasaki",
         "finish": 6,
@@ -11263,6 +11257,12 @@
         "date": "2026-12-03",
         "venue": "tachikawa",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 4,
         "kimarite": null
       }
     ]
@@ -12303,6 +12303,12 @@
         "venue": "utsunomiya",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 2,
+        "kimarite": null
       }
     ]
   },
@@ -12597,12 +12603,6 @@
     "name": "藤田",
     "recent": [
       {
-        "date": "2026-11-27",
-        "venue": "hiratsuka",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-28",
         "venue": "kurume",
         "finish": 4,
@@ -12654,6 +12654,12 @@
         "date": "2026-12-03",
         "venue": "shizuoka",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 4,
         "kimarite": null
       }
     ]
@@ -13033,12 +13039,6 @@
     "name": "小林",
     "recent": [
       {
-        "date": "2026-11-30",
-        "venue": "nara",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
         "date": "2026-12-01",
         "venue": "odawara",
         "finish": 5,
@@ -13090,6 +13090,12 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 8,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -14488,6 +14494,12 @@
         "venue": "matsudo",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 1,
+        "kimarite": null
       }
     ]
   },
@@ -14528,6 +14540,12 @@
         "date": "2026-11-23",
         "venue": "hiroshima",
         "finish": 1,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 2,
         "kimarite": null
       }
     ]
@@ -21612,6 +21630,12 @@
         "venue": "kokura",
         "finish": 5,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 5,
+        "kimarite": null
       }
     ]
   },
@@ -22146,12 +22170,6 @@
     "name": "小川",
     "recent": [
       {
-        "date": "2026-11-26",
-        "venue": "kurume",
-        "finish": 5,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-27",
         "venue": "hiratsuka",
         "finish": 5,
@@ -22203,6 +22221,12 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 8,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 7,
         "kimarite": null
       }
     ]
@@ -22345,12 +22369,6 @@
     "name": "川田",
     "recent": [
       {
-        "date": "2026-11-13",
-        "venue": "matsudo",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-14",
         "venue": "matsudo",
         "finish": 7,
@@ -22402,6 +22420,12 @@
         "date": "2026-12-03",
         "venue": "kawasaki",
         "finish": 7,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -23361,6 +23385,12 @@
         "date": "2026-12-03",
         "venue": "shizuoka",
         "finish": 6,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 5,
         "kimarite": null
       }
     ]
@@ -24559,6 +24589,12 @@
         "date": "2026-12-03",
         "venue": "shizuoka",
         "finish": 4,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 5,
         "kimarite": null
       }
     ]
@@ -27646,12 +27682,6 @@
     "recent": [
       {
         "date": "2026-11-22",
-        "venue": "toyohashi",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
-        "date": "2026-11-22",
         "venue": "nagoya",
         "finish": 5,
         "kimarite": null
@@ -27702,6 +27732,12 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 9,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 7,
         "kimarite": null
       }
     ]
@@ -27969,6 +28005,12 @@
         "date": "2026-10-08",
         "venue": "hiratsuka",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 4,
         "kimarite": null
       }
     ]
@@ -28745,6 +28787,12 @@
         "date": "2026-11-24",
         "venue": "nara",
         "finish": 3,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 1,
         "kimarite": null
       }
     ]
@@ -30995,12 +31043,6 @@
     "name": "三宅",
     "recent": [
       {
-        "date": "2026-11-06",
-        "venue": "omiya",
-        "finish": 6,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-08",
         "venue": "yahiko",
         "finish": 6,
@@ -31052,6 +31094,12 @@
         "date": "2026-12-02",
         "venue": "shizuoka",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -35136,6 +35184,12 @@
         "venue": "beppu",
         "finish": 1,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 1,
+        "kimarite": null
       }
     ]
   },
@@ -38159,12 +38213,6 @@
     "name": "菅田",
     "recent": [
       {
-        "date": "2026-10-17",
-        "venue": "takeo",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
         "date": "2026-10-18",
         "venue": "takeo",
         "finish": 5,
@@ -38216,6 +38264,12 @@
         "date": "2026-12-03",
         "venue": "kawasaki",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 4,
         "kimarite": null
       }
     ]
@@ -38379,6 +38433,12 @@
         "date": "2026-12-03",
         "venue": "beppu",
         "finish": 1,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 3,
         "kimarite": null
       }
     ]
@@ -39277,6 +39337,12 @@
         "venue": "nara",
         "finish": 1,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 1,
+        "kimarite": null
       }
     ]
   },
@@ -39346,6 +39412,12 @@
         "date": "2026-12-01",
         "venue": "tamano",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 4,
         "kimarite": null
       }
     ]
@@ -44564,12 +44636,6 @@
     "name": "山根",
     "recent": [
       {
-        "date": "2026-11-12",
-        "venue": "tachikawa",
-        "finish": 8,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-14",
         "venue": "tachikawa",
         "finish": 9,
@@ -44621,6 +44687,12 @@
         "date": "2026-12-03",
         "venue": "beppu",
         "finish": 4,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 9,
         "kimarite": null
       }
     ]
@@ -45689,12 +45761,6 @@
     "name": "長谷川",
     "recent": [
       {
-        "date": "2026-11-10",
-        "venue": "utsunomiya",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-11",
         "venue": "yokkaichi",
         "finish": 5,
@@ -45744,6 +45810,12 @@
       },
       {
         "date": "2026-12-03",
+        "venue": "shizuoka",
+        "finish": 7,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
         "venue": "shizuoka",
         "finish": 7,
         "kimarite": null
@@ -46028,12 +46100,6 @@
     "name": "神田",
     "recent": [
       {
-        "date": "2026-10-11",
-        "venue": "kokura",
-        "finish": 7,
-        "kimarite": null
-      },
-      {
         "date": "2026-11-02",
         "venue": "kurume",
         "finish": 5,
@@ -46085,6 +46151,12 @@
         "date": "2026-11-29",
         "venue": "hiratsuka",
         "finish": 4,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -47863,6 +47935,12 @@
         "venue": "nagoya",
         "finish": 1,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 1,
+        "kimarite": null
       }
     ]
   },
@@ -49273,6 +49351,12 @@
         "date": "2026-11-05",
         "venue": "omiya",
         "finish": 2,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 3,
         "kimarite": null
       }
     ]
@@ -52275,6 +52359,12 @@
         "date": "2026-11-13",
         "venue": "sasebo",
         "finish": 1,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 3,
         "kimarite": null
       }
     ]
@@ -56550,6 +56640,12 @@
         "venue": "kurume",
         "finish": 5,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 7,
+        "kimarite": null
       }
     ]
   },
@@ -59273,6 +59369,12 @@
         "venue": "beppu",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 1,
+        "kimarite": null
       }
     ]
   },
@@ -59534,6 +59636,12 @@
         "date": "2026-12-02",
         "venue": "shizuoka",
         "finish": 3,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 2,
         "kimarite": null
       }
     ]
@@ -60653,6 +60761,12 @@
         "venue": "beppu",
         "finish": 5,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 4,
+        "kimarite": null
       }
     ]
   },
@@ -61475,6 +61589,12 @@
       },
       {
         "date": "2026-12-02",
+        "venue": "shizuoka",
+        "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
         "venue": "shizuoka",
         "finish": 5,
         "kimarite": null
@@ -64325,12 +64445,6 @@
     "name": "筒井",
     "recent": [
       {
-        "date": "2026-10-14",
-        "venue": "beppu",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
         "date": "2026-10-30",
         "venue": "utsunomiya",
         "finish": 4,
@@ -64382,6 +64496,12 @@
         "date": "2026-12-03",
         "venue": "odawara",
         "finish": 4,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -64698,6 +64818,12 @@
         "date": "2026-11-27",
         "venue": "matsusaka",
         "finish": 3,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 2,
         "kimarite": null
       }
     ]
@@ -67964,6 +68090,12 @@
         "venue": "kawasaki",
         "finish": 1,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 1,
+        "kimarite": null
       }
     ]
   },
@@ -68067,6 +68199,12 @@
         "date": "2026-11-28",
         "venue": "matsusaka",
         "finish": 2,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 3,
         "kimarite": null
       }
     ]
@@ -71576,12 +71714,6 @@
     "name": "アニー",
     "recent": [
       {
-        "date": "2026-10-16",
-        "venue": "toyohashi",
-        "finish": 6,
-        "kimarite": null
-      },
-      {
         "date": "2026-10-17",
         "venue": "toyohashi",
         "finish": 4,
@@ -71631,6 +71763,12 @@
       },
       {
         "date": "2026-12-03",
+        "venue": "shizuoka",
+        "finish": 4,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
         "venue": "shizuoka",
         "finish": 4,
         "kimarite": null
@@ -74714,12 +74852,6 @@
     "name": "西本",
     "recent": [
       {
-        "date": "2026-10-17",
-        "venue": "kochi",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
         "date": "2026-10-18",
         "venue": "kochi",
         "finish": 4,
@@ -74771,6 +74903,12 @@
         "date": "2026-12-02",
         "venue": "shizuoka",
         "finish": 7,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 6,
         "kimarite": null
       }
     ]
@@ -79365,6 +79503,12 @@
         "venue": "toyama",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 2,
+        "kimarite": null
       }
     ]
   },
@@ -81236,6 +81380,12 @@
         "venue": "shizuoka",
         "finish": 1,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 3,
+        "kimarite": null
       }
     ]
   },
@@ -81575,6 +81725,12 @@
         "date": "2026-11-28",
         "venue": "matsusaka",
         "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 7,
         "kimarite": null
       }
     ]
@@ -86356,6 +86512,12 @@
         "date": "2026-11-22",
         "venue": "nagoya",
         "finish": 3,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 1,
         "kimarite": null
       }
     ]
@@ -92555,12 +92717,6 @@
     "name": "吉本",
     "recent": [
       {
-        "date": "2026-10-28",
-        "venue": "odawara",
-        "finish": 4,
-        "kimarite": null
-      },
-      {
         "date": "2026-10-29",
         "venue": "beppu",
         "finish": 4,
@@ -92612,6 +92768,12 @@
         "date": "2026-12-03",
         "venue": "yokkaichi",
         "finish": 7,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 5,
         "kimarite": null
       }
     ]
@@ -93123,6 +93285,12 @@
         "venue": "kumamoto",
         "finish": 7,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 7,
+        "kimarite": null
       }
     ]
   },
@@ -93145,6 +93313,12 @@
         "date": "2026-11-19",
         "venue": "kokura",
         "finish": 1,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "beppu",
+        "finish": 2,
         "kimarite": null
       }
     ]
@@ -93584,6 +93758,12 @@
         "date": "2026-12-03",
         "venue": "shizuoka",
         "finish": 3,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 1,
         "kimarite": null
       }
     ]
@@ -96491,6 +96671,12 @@
         "venue": "fukui",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 2,
+        "kimarite": null
       }
     ]
   },
@@ -96621,6 +96807,12 @@
       },
       {
         "date": "2026-12-03",
+        "venue": "shizuoka",
+        "finish": 5,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
         "venue": "shizuoka",
         "finish": 5,
         "kimarite": null
@@ -97619,6 +97811,12 @@
         "date": "2026-10-30",
         "venue": "yahiko",
         "finish": 2,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 3,
         "kimarite": null
       }
     ]
@@ -103950,6 +104148,12 @@
         "venue": "shizuoka",
         "finish": 1,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 2,
+        "kimarite": null
       }
     ]
   },
@@ -106316,6 +106520,12 @@
         "venue": "shizuoka",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 3,
+        "kimarite": null
       }
     ]
   },
@@ -106384,6 +106594,12 @@
         "date": "2026-12-02",
         "venue": "shizuoka",
         "finish": 1,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 3,
         "kimarite": null
       }
     ]
@@ -109912,6 +110128,12 @@
         "venue": "kawasaki",
         "finish": 2,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 3,
+        "kimarite": null
       }
     ]
   },
@@ -112312,6 +112534,12 @@
         "venue": "tamano",
         "finish": 6,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 4,
+        "kimarite": null
       }
     ]
   },
@@ -113786,6 +114014,12 @@
         "venue": "toyama",
         "finish": 3,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 3,
+        "kimarite": null
       }
     ]
   },
@@ -114540,6 +114774,12 @@
       {
         "date": "2026-11-18",
         "venue": "matsuyama",
+        "finish": 6,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
         "finish": 6,
         "kimarite": null
       }
@@ -115603,6 +115843,12 @@
         "date": "2026-12-02",
         "venue": "shizuoka",
         "finish": 3,
+        "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 2,
         "kimarite": null
       }
     ]
@@ -117092,6 +117338,12 @@
         "venue": "shizuoka",
         "finish": 2,
         "kimarite": null
+      },
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 2,
+        "kimarite": null
       }
     ]
   },
@@ -117190,6 +117442,28 @@
         "date": "2026-12-04",
         "venue": "beppu",
         "finish": 3,
+        "kimarite": null
+      }
+    ]
+  },
+  "赤塚": {
+    "name": "赤塚",
+    "recent": [
+      {
+        "date": "2026-12-04",
+        "venue": "seibuen",
+        "finish": 4,
+        "kimarite": null
+      }
+    ]
+  },
+  "板橋 慎治": {
+    "name": "板橋 慎治",
+    "recent": [
+      {
+        "date": "2026-12-04",
+        "venue": "shizuoka",
+        "finish": 1,
         "kimarite": null
       }
     ]
