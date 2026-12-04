@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 12:57",
+ "updated": "2026-12-04 14:01",
  "failures": [
   {
    "race": "2026-12-04 kochi 4R",
@@ -11,17 +11,26 @@
    }
   },
   {
-   "race": "2026-12-04 beppu 5R",
+   "race": "2026-12-04 beppu 6R",
    "diag": {
     "venue": "beppu",
-    "race_id": "8620261203020005",
+    "race_id": "8620261203020006",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-04 beppu 7R",
+   "diag": {
+    "venue": "beppu",
+    "race_id": "8620261203020007",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4337,
- "with_result": 3473,
+ "with_result": 3474,
  "without_url": 0,
- "pending_eligible": 813
+ "pending_eligible": 814
 }
