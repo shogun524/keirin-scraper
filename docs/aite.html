@@ -58,6 +58,12 @@
   .prev .l b { font-size:1.1rem; font-variant-numeric:tabular-nums; }
   .prev .big b { font-size:1.6rem; }
   .prev .good { color:var(--good); } .prev .bad { color:var(--bad); }
+  .gpre { margin:6px 0 10px; padding:10px; border:2px solid #B8860B; border-radius:10px; background:#FFFBEF; }
+  .gpre > b { font-size:.92rem; } .gpre > small { display:block; color:#6b6b6b; font-size:.72rem; margin:2px 0 8px; }
+  .gbtn { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .gbtn .gp { border:1px solid #B8860B; background:#fff; border-radius:8px; padding:8px 6px; font-weight:700; font-size:.9rem; color:#5a4300; font-family:inherit; }
+  .gbtn .gp.on { background:#B8860B; color:#fff; } .gbtn .gp small { display:block; font-weight:400; font-size:.68rem; line-height:1.4; margin-top:2px; }
+  .gclr { display:inline-block; margin-top:8px; font-size:.75rem; color:#5a4300; text-decoration:underline; cursor:pointer; }
   .capsel { margin:6px 0 10px; font-size:.85rem; } .capsel .cap { margin:0 4px 4px 0; padding:4px 10px; border:1px solid var(--line); border-radius:16px; background:#fff; } .capsel .cap.on { background:#1F4D3A; color:#fff; border-color:#1F4D3A; }
   .tk.are { background:#FFF4E5; } .aretag { color:#C0392B; font-size:.75rem; }
   .prev .vt { margin-top:4px; padding-top:6px; border-top:1px dashed var(--line); } .prev .vt b { font-size:1rem; }
@@ -241,7 +247,14 @@
   // 12/1夜: 合成の目安は選んだ頭ぜんぶを合わせた合成で守る(前は頭ごとに2倍 → 頭を3人選ぶと全体で1.4倍まで下がっていた)。
   // 選んだ頭の3連単をまとめて当たる率の高い順に入れ、入れると目安を切る目は飛ばす。最大20点。
   // 過去約5万レース(穴の3人を頭): 全体で合成3倍・最大20点 → 平均7〜8点・的中25%・回収74%(頭ごとに2倍だと40点・合成1.4倍・的中54%・回収72%)
-  var CAPS = [2, 3, 4, 5], MAXN = 20, COV = 0.78, ARE = 3;
+  var CAPS = [2, 2.5, 3, 4, 5], MAXN = 20, COV = 0.78, ARE = 3;
+  // 12/5: 重賞のおすすめ。全車を頭にして、当たる率の高い順に合成の目安まで(荒れ目の先入れはしない)。
+  // 過去の重賞(G3以上・2025年2715R/2026年2421R、確定オッズ)で確認:
+  //   的中重視 合成2倍・最大20点 → 平均14点・的中38.6%/38.5%・回収73%/74%
+  //   バランス 合成2.5倍・最大10点 → 平均8点・的中29.3%/30.0%・回収79%/81%
+  //   (今までのおまかせ=穴の3人を頭・合成3倍 → 的中26%/27%・回収75%/78%)
+  var PRESETS = {hit: {cap: 2, n: 20, nm: '的中重視', d: '平均14点・的中約38%・回収約74%'}, bal: {cap: 2.5, n: 10, nm: 'バランス', d: '平均8点・的中約30%・回収約80%'}};
+  var PRE = null;
   var CAP = 3; try { var _c = +localStorage.getItem('aite-cap'); if (CAPS.indexOf(_c) >= 0) CAP = _c; } catch(e){}
   function numCmp(a, b){ var x = a.split('-').map(Number), y = b.split('-').map(Number);
     for (var i = 0; i < x.length; i++) if (x[i] != y[i]) return x[i] - y[i]; return 0; }
@@ -259,9 +272,10 @@
     var fits = function(o){ return !(o > 0) || 1/(inv + 1/o) >= CAP; };
     // 本命(1着率1位)を頭に選んでいたら、2・3着が荒れたときの目(20倍以上で当たる率の高い3点)を先に入れる(目安を切らない分だけ)
     var top = R.cars_.slice().sort(function(a,b){ return (R.p1[b]||0)-(R.p1[a]||0); })[0];
-    if (heads.indexOf(top) >= 0) cand.forEach(function(k){ var o = R.O[k];
+    if (!PRE && heads.indexOf(top) >= 0) cand.forEach(function(k){ var o = R.O[k];
       if (are.length < ARE && k.split('-')[0] == top && o >= 20 && fits(o)) { are.push(k); tk.push(k); inv += 1/o; } });
-    for (var i = 0; i < cand.length && tk.length < MAXN; i++) {
+    var mx = PRE ? PRESETS[PRE].n : MAXN;
+    for (var i = 0; i < cand.length && tk.length < mx; i++) {
       var k = cand[i], o = R.O[k], h = k.split('-')[0];
       if (tk.indexOf(k) >= 0) continue;
       if (o > 0) { if (!fits(o)) continue; inv += 1/o; }
@@ -288,6 +302,11 @@
   }
   function drawAuto(){
     var html = '<p class="desc">頭(1着)だけ選んでください。選んだ頭の3連単をまとめて当たる率の高い順に、全体の合成オッズが目安を切らないところまで(最大20点)自動で入れます。頭は何車選んでもOK。</p>';
+    if (/^G/.test(R.gr || '')) {
+      html += '<div class="gpre"><b>重賞(' + esc(R.gr) + ')のおすすめ</b><small>全車を頭にして、当たる率の高い順に自動で入れます(過去の重賞 約5,100レースで確認)</small><div class="gbtn">'
+        + Object.keys(PRESETS).map(function(k){ var p = PRESETS[k]; return '<button type="button" class="gp' + (PRE == k ? ' on' : '') + '" data-pre="' + k + '">' + p.nm + '<small>合成' + p.cap + '倍・最大' + p.n + '点<br>' + p.d + '</small></button>'; }).join('')
+        + '</div>' + (PRE ? '<a class="gclr" data-act="pre0">おすすめをやめて自分で頭を選ぶ</a>' : '') + '</div>';
+    }
     html += '<div class="capsel">合成の目安 ' + CAPS.map(function(c){ return '<button type="button" class="cap' + (c == CAP ? ' on' : '') + '" data-cap="' + c + '">' + c + '倍以上</button>'; }).join('') + '</div>';
     html += '<h3>頭を選ぶ</h3><p class="sub">1着率の高い順</p>';
     R.cars_.slice().sort(function(a,b){ return R.p1[b]-R.p1[a]; }).forEach(function(c){ var on = st.ah.indexOf(c) >= 0;
@@ -324,12 +343,15 @@
     body.querySelectorAll('.row button').forEach(function(b){ b.addEventListener('click', function(){ click(b); }); });
     var at = body.querySelector('#anaTog'); if (at) at.addEventListener('click', function(){ st.ana = !st.ana; draw(); });
     body.querySelectorAll('.capsel .cap').forEach(function(b){ b.addEventListener('click', function(){
-      CAP = +b.dataset.cap; try { localStorage.setItem('aite-cap', CAP); } catch(e){} draw(); }); });
+      CAP = +b.dataset.cap; PRE = null; try { localStorage.setItem('aite-cap', CAP); } catch(e){} draw(); }); });
+    body.querySelectorAll('.gpre .gp').forEach(function(b){ b.addEventListener('click', function(){
+      PRE = b.dataset.pre; CAP = PRESETS[PRE].cap; st.ah = R.cars_.slice(); st.ana = false; draw(); }); });
+    var p0 = body.querySelector('[data-act="pre0"]'); if (p0) p0.addEventListener('click', function(){ PRE = null; st.ah = []; draw(); });
     var h0 = body.querySelector('[data-act="h0"]'); if (h0) h0.addEventListener('click', function(){ st.h = null; st.s = []; st.t = []; draw(); });
     var add = document.getElementById('add');
     if (add) add.addEventListener('click', function(){
       var L = list.races[R.k] || []; r[1].forEach(function(k){ if (L.indexOf(k) < 0) L.push(k); }); list.races[R.k] = L; saveList();
-      reset(); draw(); updBar(); openSheet(); });
+      reset(); PRE = null; draw(); updBar(); openSheet(); });
     updBar();
   }
   function tog(a, c){ var i = a.indexOf(c); if (i>=0) a.splice(i,1); else a.push(c); }
@@ -340,7 +362,7 @@
       else if (b.classList.contains('k2')) { tog(st.s, c); st.t = st.t.filter(function(x){ return st.s.length > 1 || st.s.indexOf(x) < 0; }); }
       else if (b.classList.contains('k3')) tog(st.t, c);
     } else if (mode == 'box') tog(st.b, c);
-    else if (mode == 'auto') tog(st.ah, c);
+    else if (mode == 'auto') { PRE = null; tog(st.ah, c); }
     else if (b.classList.contains('ka')) { st.a = st.a == c ? null : c; if (st.n == st.a) st.n = null; }
     else st.n = st.n == c ? null : c;
     draw();
@@ -417,6 +439,8 @@
     R = D.races.filter(function(r){ return r.k == k; })[0] || D.races[0];
     if (!R) { document.getElementById('body').innerHTML = '<p class="empty">今日のレースがありません</p>'; return; }
     idx(); reset();
+    PRE = null;
+    if (/^G/.test(R.gr || '')) { PRE = 'bal'; CAP = PRESETS.bal.cap; st.ah = R.cars_.slice(); st.ana = false; }   // 重賞はおすすめ(バランス)で開く
     var vs = []; D.races.forEach(function(r){ if (vs.indexOf(r.v) < 0) vs.push(r.v); });
     document.getElementById('venues').innerHTML = vs.map(function(v){ var f = D.races.filter(function(r){ return r.v == v; });
       var now = new Date(), hm = ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2);
