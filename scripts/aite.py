@@ -46,9 +46,19 @@ def _girls(res, info):
 AUTO = {"70": {"f": [["p1", 0, 3], ["t3", 0, 3], ["all"]], "pts": 32.1, "hit": 0.357, "roi": [0.822, 0.812], "R": 507}, "71": {"f": [["p1", 0, 5], ["p1", 1, 4], ["t3", 0, 4]], "pts": 28.3, "hit": 0.315, "roi": [0.768, 0.778], "R": 7670}, "72": {"f": [["p1", 0, 2], ["p1", 0, 4], ["t3", 2, 5]], "pts": 13.7, "hit": 0.338, "roi": [0.788, 0.787], "R": 11811}, "73": {"f": [["p1", 0, 3], ["t3", 0, 3], ["t3", 0, 4]], "pts": 13.3, "hit": 0.429, "roi": [0.764, 0.774], "R": 9559}, "74": {"f": [["t3", 0, 1], ["t3", 0, 2], ["all"]], "pts": 4.9, "hit": 0.396, "roi": [0.772, 0.805], "R": 12542}, "90": {"f": [["p1", 0, 5], ["t3", 0, 5], ["t3", 0, 4]], "pts": 49.8, "hit": 0.342, "roi": [0.874, 0.842], "R": 260}, "91": {"f": [["t3", 0, 3], ["t3", 0, 5], ["t3", 0, 5]], "pts": 36.0, "hit": 0.359, "roi": [0.772, 0.744], "R": 1509}, "92": {"f": [["p1", 0, 2], ["t3", 0, 5], ["t3", 0, 4]], "pts": 18.0, "hit": 0.303, "roi": [0.823, 0.852], "R": 1379}, "93": {"f": [["t3", 0, 5], ["t3", 1, 3], ["t3", 0, 5]], "pts": 24.0, "hit": 0.329, "roi": [0.91, 0.911], "R": 765}, "94": {"f": [["p1", 0, 3], ["p1", 0, 3], ["t3", 0, 4]], "pts": 12.6, "hit": 0.359, "roi": [1.04, 0.989], "R": 647}, "G1": {"f": [["p1", 0, 5], ["t3", 0, 4], ["t3", 1, 3]], "pts": 18.0, "hit": 0.321, "roi": [1.07, 1.049], "R": 131}, "G2": {"f": [["t3", 0, 2], ["p1", 0, 5], ["p1", 3, 6]], "pts": 19.7, "hit": 0.313, "roi": [0.952, 0.953], "R": 409}, "G3": {"f": [["t3", 0, 1], ["all"], ["t3", 2, 5]], "pts": 14.6, "hit": 0.32, "roi": [1.299, 1.119], "R": 603}, "G4": {"f": [["t3", 0, 3], ["p1", 1, 4], ["t3", 1, 3]], "pts": 6.0, "hit": 0.379, "roi": [0.837, 0.869], "R": 2958}}
 
 
+def _grades():
+    """docs/_race_board.json から (場名, R) → グレード(G1/G2/G3/GP、一般はNone)"""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "_race_board.json"), encoding="utf-8") as f:
+            return {(r.get("venue"), int(r.get("race_no") or 0)): r.get("grade") for r in json.load(f).get("races", [])}
+    except (OSError, ValueError):
+        return {}
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
+    GR = _grades()
     races = []
     for rd in all_race_data:
         info, res = rd.get("race_info") or {}, rd.get("prediction")
@@ -68,6 +78,7 @@ def build_data(all_race_data, today):
             k=race_key(info), v=VENUE_NAMES.get(info["venue"], info["venue"]), vi=vo.get(info["venue"], 0),
             no=int(info["race_no"]), t=info.get("title") or "", dl=info.get("deadline") or "",
             mode="odds" if res.get("fix_mode") == "odds" else "ai", g=1 if _girls(res, info) else 0,
+            gr=GR.get((VENUE_NAMES.get(info["venue"], info["venue"]), int(info["race_no"]))) or "",
             cars=[[r["car"], r.get("name") or "", str(r.get("rank") or "")] for r in sorted(res["rows"], key=lambda r: r["car"])],
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
@@ -248,6 +259,12 @@ PAGE = r"""<!DOCTYPE html>
   .prev .l b { font-size:1.1rem; font-variant-numeric:tabular-nums; }
   .prev .big b { font-size:1.6rem; }
   .prev .good { color:var(--good); } .prev .bad { color:var(--bad); }
+  .gpre { margin:6px 0 10px; padding:10px; border:2px solid #B8860B; border-radius:10px; background:#FFFBEF; }
+  .gpre > b { font-size:.92rem; } .gpre > small { display:block; color:#6b6b6b; font-size:.72rem; margin:2px 0 8px; }
+  .gbtn { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .gbtn .gp { border:1px solid #B8860B; background:#fff; border-radius:8px; padding:8px 6px; font-weight:700; font-size:.9rem; color:#5a4300; font-family:inherit; }
+  .gbtn .gp.on { background:#B8860B; color:#fff; } .gbtn .gp small { display:block; font-weight:400; font-size:.68rem; line-height:1.4; margin-top:2px; }
+  .gclr { display:inline-block; margin-top:8px; font-size:.75rem; color:#5a4300; text-decoration:underline; cursor:pointer; }
   .capsel { margin:6px 0 10px; font-size:.85rem; } .capsel .cap { margin:0 4px 4px 0; padding:4px 10px; border:1px solid var(--line); border-radius:16px; background:#fff; } .capsel .cap.on { background:#1F4D3A; color:#fff; border-color:#1F4D3A; }
   .tk.are { background:#FFF4E5; } .aretag { color:#C0392B; font-size:.75rem; }
   .prev .vt { margin-top:4px; padding-top:6px; border-top:1px dashed var(--line); } .prev .vt b { font-size:1rem; }
@@ -431,7 +448,14 @@ PAGE = r"""<!DOCTYPE html>
   // 12/1夜: 合成の目安は選んだ頭ぜんぶを合わせた合成で守る(前は頭ごとに2倍 → 頭を3人選ぶと全体で1.4倍まで下がっていた)。
   // 選んだ頭の3連単をまとめて当たる率の高い順に入れ、入れると目安を切る目は飛ばす。最大20点。
   // 過去約5万レース(穴の3人を頭): 全体で合成3倍・最大20点 → 平均7〜8点・的中25%・回収74%(頭ごとに2倍だと40点・合成1.4倍・的中54%・回収72%)
-  var CAPS = [2, 3, 4, 5], MAXN = 20, COV = 0.78, ARE = 3;
+  var CAPS = [2, 2.5, 3, 4, 5], MAXN = 20, COV = 0.78, ARE = 3;
+  // 12/5: 重賞のおすすめ。全車を頭にして、当たる率の高い順に合成の目安まで(荒れ目の先入れはしない)。
+  // 過去の重賞(G3以上・2025年2715R/2026年2421R、確定オッズ)で確認:
+  //   的中重視 合成2倍・最大20点 → 平均14点・的中38.6%/38.5%・回収73%/74%
+  //   バランス 合成2.5倍・最大10点 → 平均8点・的中29.3%/30.0%・回収79%/81%
+  //   (今までのおまかせ=穴の3人を頭・合成3倍 → 的中26%/27%・回収75%/78%)
+  var PRESETS = {hit: {cap: 2, n: 20, nm: '的中重視', d: '平均14点・的中約38%・回収約74%'}, bal: {cap: 2.5, n: 10, nm: 'バランス', d: '平均8点・的中約30%・回収約80%'}};
+  var PRE = null;
   var CAP = 3; try { var _c = +localStorage.getItem('aite-cap'); if (CAPS.indexOf(_c) >= 0) CAP = _c; } catch(e){}
   function numCmp(a, b){ var x = a.split('-').map(Number), y = b.split('-').map(Number);
     for (var i = 0; i < x.length; i++) if (x[i] != y[i]) return x[i] - y[i]; return 0; }
@@ -449,9 +473,10 @@ PAGE = r"""<!DOCTYPE html>
     var fits = function(o){ return !(o > 0) || 1/(inv + 1/o) >= CAP; };
     // 本命(1着率1位)を頭に選んでいたら、2・3着が荒れたときの目(20倍以上で当たる率の高い3点)を先に入れる(目安を切らない分だけ)
     var top = R.cars_.slice().sort(function(a,b){ return (R.p1[b]||0)-(R.p1[a]||0); })[0];
-    if (heads.indexOf(top) >= 0) cand.forEach(function(k){ var o = R.O[k];
+    if (!PRE && heads.indexOf(top) >= 0) cand.forEach(function(k){ var o = R.O[k];
       if (are.length < ARE && k.split('-')[0] == top && o >= 20 && fits(o)) { are.push(k); tk.push(k); inv += 1/o; } });
-    for (var i = 0; i < cand.length && tk.length < MAXN; i++) {
+    var mx = PRE ? PRESETS[PRE].n : MAXN;
+    for (var i = 0; i < cand.length && tk.length < mx; i++) {
       var k = cand[i], o = R.O[k], h = k.split('-')[0];
       if (tk.indexOf(k) >= 0) continue;
       if (o > 0) { if (!fits(o)) continue; inv += 1/o; }
@@ -478,6 +503,11 @@ PAGE = r"""<!DOCTYPE html>
   }
   function drawAuto(){
     var html = '<p class="desc">頭(1着)だけ選んでください。選んだ頭の3連単をまとめて当たる率の高い順に、全体の合成オッズが目安を切らないところまで(最大20点)自動で入れます。頭は何車選んでもOK。</p>';
+    if (/^G/.test(R.gr || '')) {
+      html += '<div class="gpre"><b>重賞(' + esc(R.gr) + ')のおすすめ</b><small>全車を頭にして、当たる率の高い順に自動で入れます(過去の重賞 約5,100レースで確認)</small><div class="gbtn">'
+        + Object.keys(PRESETS).map(function(k){ var p = PRESETS[k]; return '<button type="button" class="gp' + (PRE == k ? ' on' : '') + '" data-pre="' + k + '">' + p.nm + '<small>合成' + p.cap + '倍・最大' + p.n + '点<br>' + p.d + '</small></button>'; }).join('')
+        + '</div>' + (PRE ? '<a class="gclr" data-act="pre0">おすすめをやめて自分で頭を選ぶ</a>' : '') + '</div>';
+    }
     html += '<div class="capsel">合成の目安 ' + CAPS.map(function(c){ return '<button type="button" class="cap' + (c == CAP ? ' on' : '') + '" data-cap="' + c + '">' + c + '倍以上</button>'; }).join('') + '</div>';
     html += '<h3>頭を選ぶ</h3><p class="sub">1着率の高い順</p>';
     R.cars_.slice().sort(function(a,b){ return R.p1[b]-R.p1[a]; }).forEach(function(c){ var on = st.ah.indexOf(c) >= 0;
@@ -514,12 +544,15 @@ PAGE = r"""<!DOCTYPE html>
     body.querySelectorAll('.row button').forEach(function(b){ b.addEventListener('click', function(){ click(b); }); });
     var at = body.querySelector('#anaTog'); if (at) at.addEventListener('click', function(){ st.ana = !st.ana; draw(); });
     body.querySelectorAll('.capsel .cap').forEach(function(b){ b.addEventListener('click', function(){
-      CAP = +b.dataset.cap; try { localStorage.setItem('aite-cap', CAP); } catch(e){} draw(); }); });
+      CAP = +b.dataset.cap; PRE = null; try { localStorage.setItem('aite-cap', CAP); } catch(e){} draw(); }); });
+    body.querySelectorAll('.gpre .gp').forEach(function(b){ b.addEventListener('click', function(){
+      PRE = b.dataset.pre; CAP = PRESETS[PRE].cap; st.ah = R.cars_.slice(); st.ana = false; draw(); }); });
+    var p0 = body.querySelector('[data-act="pre0"]'); if (p0) p0.addEventListener('click', function(){ PRE = null; st.ah = []; draw(); });
     var h0 = body.querySelector('[data-act="h0"]'); if (h0) h0.addEventListener('click', function(){ st.h = null; st.s = []; st.t = []; draw(); });
     var add = document.getElementById('add');
     if (add) add.addEventListener('click', function(){
       var L = list.races[R.k] || []; r[1].forEach(function(k){ if (L.indexOf(k) < 0) L.push(k); }); list.races[R.k] = L; saveList();
-      reset(); draw(); updBar(); openSheet(); });
+      reset(); PRE = null; draw(); updBar(); openSheet(); });
     updBar();
   }
   function tog(a, c){ var i = a.indexOf(c); if (i>=0) a.splice(i,1); else a.push(c); }
@@ -530,7 +563,7 @@ PAGE = r"""<!DOCTYPE html>
       else if (b.classList.contains('k2')) { tog(st.s, c); st.t = st.t.filter(function(x){ return st.s.length > 1 || st.s.indexOf(x) < 0; }); }
       else if (b.classList.contains('k3')) tog(st.t, c);
     } else if (mode == 'box') tog(st.b, c);
-    else if (mode == 'auto') tog(st.ah, c);
+    else if (mode == 'auto') { PRE = null; tog(st.ah, c); }
     else if (b.classList.contains('ka')) { st.a = st.a == c ? null : c; if (st.n == st.a) st.n = null; }
     else st.n = st.n == c ? null : c;
     draw();
@@ -607,6 +640,8 @@ PAGE = r"""<!DOCTYPE html>
     R = D.races.filter(function(r){ return r.k == k; })[0] || D.races[0];
     if (!R) { document.getElementById('body').innerHTML = '<p class="empty">今日のレースがありません</p>'; return; }
     idx(); reset();
+    PRE = null;
+    if (/^G/.test(R.gr || '')) { PRE = 'bal'; CAP = PRESETS.bal.cap; st.ah = R.cars_.slice(); st.ana = false; }   // 重賞はおすすめ(バランス)で開く
     var vs = []; D.races.forEach(function(r){ if (vs.indexOf(r.v) < 0) vs.push(r.v); });
     document.getElementById('venues').innerHTML = vs.map(function(v){ var f = D.races.filter(function(r){ return r.v == v; });
       var now = new Date(), hm = ('0'+now.getHours()).slice(-2) + ':' + ('0'+now.getMinutes()).slice(-2);
