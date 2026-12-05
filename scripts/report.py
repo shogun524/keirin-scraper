@@ -12,6 +12,7 @@ import datetime
 import html
 import json
 import math
+import os
 import re
 from zoneinfo import ZoneInfo
 from model import KIMARITE_LABELS, KIMARITE
@@ -3587,7 +3588,7 @@ def _print_card_html(rd):
     mk = {c: m for c, m in zip(order, "◎○▲△×")}
     ms = _mkt_share(result)
     pop = {c: i + 1 for i, c in enumerate(sorted(ms, key=lambda c: -ms[c]))}
-    best, skip = _head_labels(result, shown) if odds_mode else (None, set())
+    best, skip = _head_labels(result, shown, info) if odds_mode else (None, set())
 
     def chip(c, cls="pz-c"):
         bg, fg = car_color(c)
@@ -4501,13 +4502,64 @@ def _res_line(info, bets):
             + (f'<span class="rs-bets">{"　".join(hits)}</span>' if hits else "") + '</p>')
 
 
-def _head_labels(result, shown):
-    """(おすすめの頭, {買わなくていいの車}) 。shown は {車: 1着率%}。1着率10%以上の選手だけ"""
+JST = ZoneInfo("Asia/Tokyo")
+_LOCK_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "_label_lock.json")
+_LOCK = None
+LOCK_MIN = 15   # 12/5: 締切15分前の判定で「おすすめの頭」「買わなくていい」を固定(直前のオッズの動きで変わって買えないため)
+
+
+def _lock_store():
+    global _LOCK
+    if _LOCK is None:
+        try:
+            with open(_LOCK_PATH, encoding="utf-8") as f:
+                _LOCK = json.load(f)
+        except (OSError, ValueError):
+            _LOCK = {}
+        cut = (datetime.date.today() - datetime.timedelta(days=3)).isoformat()
+        _LOCK = {k: v for k, v in _LOCK.items() if k[:10] >= cut}
+    return _LOCK
+
+
+def _head_labels(result, shown, info=None):
+    """(おすすめの頭, {買わなくていいの車}) 。shown は {車: 1着率%}。1着率10%以上の選手だけ。
+    info を渡すと、締切LOCK_MIN分前を過ぎた最初の判定を docs/_label_lock.json に残し、それ以降はその判定を返す"""
+    key = None
+    if info:
+        try:
+            now = datetime.datetime.now(JST)
+            h, m = map(int, str(info.get("deadline") or "").split(":")[:2])
+            dl = now.replace(hour=0, minute=0, second=0, microsecond=0) + datetime.timedelta(hours=h, minutes=m)
+            key = f'{now.date().isoformat()}_{info["venue"]}_{int(info["race_no"])}'
+            st = _lock_store()
+            if key in st:
+                v = st[key]
+                return v.get("best"), set(v.get("skip") or [])
+            if now < dl - datetime.timedelta(minutes=LOCK_MIN):
+                key = None   # まだ固定しない
+        except (ValueError, KeyError, TypeError):
+            key = None
     ev = {c: _head_ev(result, c) for c, v in shown.items() if v >= 10}
     ev = {c: v for c, v in ev.items() if v is not None}
     skip = {c for c, v in ev.items() if v <= 0.70}
     ok = {c: v for c, v in ev.items() if c not in skip}
-    return (max(ok, key=ok.get) if ok else None), skip
+    best = max(ok, key=ok.get) if ok else None
+    if key and ev:
+        st = _lock_store()
+        st[key] = {"best": best, "skip": sorted(skip), "at": datetime.datetime.now(JST).strftime("%H:%M")}
+        try:
+            with open(_LOCK_PATH, "w", encoding="utf-8") as f:
+                json.dump(st, f, ensure_ascii=False)
+        except OSError:
+            pass
+    return best, skip
+
+
+def _label_locked(info):
+    try:
+        return f'{datetime.datetime.now(JST).date().isoformat()}_{info["venue"]}_{int(info["race_no"])}' in _lock_store()
+    except (KeyError, TypeError, ValueError):
+        return False
 
 
 def _head_ev(result, h, cap=3.0, mx=20):
@@ -4597,7 +4649,7 @@ def _jra_card(rd, vi):
     mks = {c: m for c, m in zip(sorted(shown, key=lambda c: -shown[c]), "◎○▲△")}   # 印もこの1着率の順
     # 12/2夜: おすすめの頭 = 1着率10%以上で、頭にした合成3倍の買い目の期待値の平均が一番高い選手(0.70以下=買わなくていい は除く)。
     # 過去約5万レース: 1着率1位を頭にするより回収が高い 2025 77%(1位74%)・2026 76%(1位70%)、約3か月ごと8期間すべてで上回った(差は2〜10%)
-    best_head = _head_labels(result, shown)[0] if odds_mode else None
+    best_head, skip_heads = _head_labels(result, shown, info) if odds_mode else (None, set())
     for r in sorted(rows, key=lambda r: -shown.get(r["car"], 0)):
         c = r["car"]
         bg, fg = car_color(c)
@@ -4616,10 +4668,11 @@ def _jra_card(rd, vi):
         # 期待値(当たる率×オッズ)の平均が0.70以下 = 1着には%どおり来るが、買い目が買われすぎで配当が安い。
         # 過去約5万レース: 頭にして買うと回収 2025 63%・2026 60%(約3か月ごと8期間すべて58〜65%)、それ以外の頭は74〜79%
         # (12/2夕の「買い/見送り」は差が小さく1日では逆に出ることが多いのでやめた)
-        if odds_mode and ai >= 10 and _head_ev(result, c) is not None and _head_ev(result, c) <= 0.70:
-            mm = '<br><span class="bh bh-skip">買わなくていい</span>'
+        _lk = "🔒" if odds_mode and _label_locked(info) else ""
+        if c in skip_heads:
+            mm = f'<br><span class="bh bh-skip">{_lk}買わなくていい</span>'
         elif c == best_head:
-            mm = '<br><span class="bh bh-buy">おすすめの頭</span>'
+            mm = f'<br><span class="bh bh-buy">{_lk}おすすめの頭</span>'
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
         import card_adj
@@ -4739,7 +4792,7 @@ def render_jra_index(all_race_data, date=None, now=None):
     <br><b>参考</b>(11/27〜・検証中・買い推奨ではない。サイトには出さず、成績ページで記録だけ) = 1点2〜3倍未満の目は買わない前提で全券種を総当たりした中の上位。S級ワイド(人気1〜3位−AI2〜3位)、チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)、チャレンジ3連単(3着内率1〜3位→人気1〜4位→人気2〜3位)。何百万通りの中の上位なので偶然の可能性が高く、成績ページの実績で確かめています。</li>
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
-  <li><b>買わなくていい</b> … 1着率10%以上の選手に出ます。その選手を頭にして合成3倍で買うときの買い目が、オッズ的に買われすぎ(当たる率×オッズの平均が0.70以下)の選手。1着には%どおり来ますが、来ても配当が安いので、頭で買うと過去約5万レースで回収60〜63%(それ以外の頭は74〜79%)。</li>
+  <li><b>買わなくていい</b> … 1着率10%以上の選手に出ます。その選手を頭にして合成3倍で買うときの買い目が、オッズ的に買われすぎ(当たる率×オッズの平均が0.70以下)の選手。1着には%どおり来ますが、来ても配当が安いので、頭で買うと過去約5万レースで回収60〜63%(それ以外の頭は74〜79%)。締切15分前の判定で固定し(🔒)、そのあとはオッズが動いても変わりません。</li>
   <li><b>おすすめの頭</b> … 1着率10%以上の選手のうち、頭にして合成3倍で買うときの買い目の期待値(当たる率×オッズ)の平均が一番高い選手。1レースに1人。過去約5万レースで、1着率1位を頭にするより回収率が高く(76〜77% と 70〜74%)、約3か月ごとの8期間すべてで上回りました。100%には届かないので頭選びの目安に。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
   <li><b>★</b> … AIの買い目が「買い」になっているレース。</li>
