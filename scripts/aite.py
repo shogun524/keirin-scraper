@@ -433,6 +433,8 @@ PAGE = r"""<!DOCTYPE html>
   // 過去約5万レース(穴の3人を頭): 全体で合成3倍・最大20点 → 平均7〜8点・的中25%・回収74%(頭ごとに2倍だと40点・合成1.4倍・的中54%・回収72%)
   var CAPS = [2, 3, 4, 5], MAXN = 20, COV = 0.78, ARE = 3;
   var CAP = 3; try { var _c = +localStorage.getItem('aite-cap'); if (CAPS.indexOf(_c) >= 0) CAP = _c; } catch(e){}
+  function numCmp(a, b){ var x = a.split('-').map(Number), y = b.split('-').map(Number);
+    for (var i = 0; i < x.length; i++) if (x[i] != y[i]) return x[i] - y[i]; return 0; }
   function candFor(h){
     var cand = [];
     R.cars_.forEach(function(b){ R.cars_.forEach(function(c){ if (b == h || c == h || b == c) return;
@@ -487,7 +489,7 @@ PAGE = r"""<!DOCTYPE html>
       var cv = 0; x.tk.forEach(function(k){ cv += (R.P[k]||0); });
       html += '<p class="sub">' + x.tk.length + '点・この頭が1着なら当たる見込み ' + Math.round(cv/(R.p1[h]||1e-9)*100) + '%' + (x.are.length ? '(うち荒れ目' + x.are.length + '点: 2・3着が荒れたとき用)' : '') + '</p>';
       html += '<p class="sub">2着に入れた車: ' + x.sec.map(function(z){ return car(z[0],1); }).join(' ') + '　3着に入れた車: ' + x.thd.map(function(z){ return car(z[0],1); }).join(' ') + '</p>';
-      html += '<div class="prev">' + x.tk.slice().sort(function(a,b){ return (R.P[b]||0)-(R.P[a]||0); }).map(function(k){ var c = k.split('-');
+      html += '<div class="prev">' + x.tk.slice().sort(numCmp).map(function(k){ var c = k.split('-');
         return '<div class="tk' + (x.are.indexOf(k) >= 0 ? ' are' : '') + '"><div class="cs">' + car(c[0],1) + '<em>-</em>' + car(c[1],1) + '<em>-</em>' + car(c[2],1) + '</div><div class="p">' + (x.are.indexOf(k) >= 0 ? '<b class="aretag">荒れ目</b> ' : '') + 'この目が当たる率 ' + pct(R.P[k]||0)
           + '<small>' + (R.O[k] ? R.O[k].toFixed(1) + '倍' : 'オッズ待ち') + '</small></div></div>'; }).join('') + '</div>';
       html += '<p class="sub"><b>穴</b>(本線以外で20倍以上・確率のわりにオッズが甘い目。一覧に入れると合成は目安を下回ります)</p>';
@@ -553,7 +555,7 @@ PAGE = r"""<!DOCTYPE html>
     return out;
   }
   function openSheet(){
-    var L = (list.races[R.k] || []).slice().sort(function(a,b){ return (R.O[a]||0)-(R.O[b]||0); });
+    var L = (list.races[R.k] || []).slice().sort(numCmp);   // 12/5: 車番の昇順(1-2-3 → 1-2-4 …)
     list.off = list.off || {}; var off = list.off[R.k] || [];
     var html = '<div class="hd"><h2>買い目の一覧</h2><span>' + esc(R.v) + ' ' + R.no + 'R</span><button type="button" id="close" aria-label="閉じる">×</button></div>';
     if (!L.length) html += '<p class="empty">まだ買い目がありません。頭・BOX・あるなし・おまかせで選んで「一覧に追加」を押してください。</p>';
