@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-06 06:51",
+ "updated": "2026-12-06 08:19",
  "failures": [
   {
-   "race": "2026-12-05 beppu 7R",
+   "race": "2026-12-05 beppu 11R",
    "diag": {
     "venue": "beppu",
-    "race_id": "8620261203030007",
+    "race_id": "8620261203030011",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/beppu/raceresult/86202612030300/",
     "day_html_len": 143113,
@@ -22,15 +22,6 @@
      12
     ],
     "day_text_head": "",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-05 beppu 11R",
-   "diag": {
-    "venue": "beppu",
-    "race_id": "8620261203030011",
-    "primary": "skipped",
     "day_parsed": false
    }
   },
@@ -82,6 +73,19 @@
     7,
     5,
     6
+   ]
+  },
+  {
+   "race": "2026-12-05 maebashi 1R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    3,
+    2,
+    6,
+    4,
+    5,
+    1,
+    7
    ]
   }
  ],
