@@ -57,7 +57,7 @@ jobs:
               git commit -q -m "chore: オッズを取り直してページを更新 ($(TZ=Asia/Tokyo date +'%m-%d %H:%M'))"
               for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }; done
             fi
-            el=$(( $(date +%s) - t0 )); [ $el -lt 300 ] && sleep $(( 300 - el ))
+            el=$(( $(date +%s) - t0 )); [ $el -lt 120 ] && sleep $(( 120 - el ))   # 12/5: 5分→2分おき(直前のオッズを追う)
           done
       - name: 自分を起こし直す(12/2から夜も。cronに頼らず1日中つなぐ)
         if: always()
