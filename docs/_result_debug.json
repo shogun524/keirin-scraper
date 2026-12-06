@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-06 20:43",
+ "updated": "2026-12-06 22:22",
  "failures": [
-  {
-   "race": "2026-12-06 wakayama 7R",
-   "diag": {
-    "venue": "wakayama",
-    "race_id": "5520261205020007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-06 beppu 8R",
    "diag": {
@@ -38,17 +29,17 @@
    }
   },
   {
-   "race": "2026-12-06 gifu 1R",
+   "race": "2026-12-06 gifu 6R",
    "diag": {
     "venue": "gifu",
-    "race_id": "4320261206010001",
+    "race_id": "4320261206010006",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4498,
- "with_result": 3622,
+ "with_result": 3632,
  "without_url": 0,
  "pending_eligible": 859
 }
