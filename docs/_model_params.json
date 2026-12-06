@@ -1,17 +1,11 @@
 {
- "updated": "2026-12-06",
- "n": 2987,
+ "updated": "2026-12-07",
+ "n": 3052,
  "min_races": 120,
  "default": 1.75,
  "active": false,
  "sharpness_first": 1.75,
  "history": [
-  {
-   "date": "2026-11-06",
-   "gamma": 1.75,
-   "n": 1223,
-   "lr": 1.46
-  },
   {
    "date": "2026-11-07",
    "gamma": 1.75,
@@ -191,209 +185,215 @@
    "gamma": 1.75,
    "n": 2987,
    "lr": 1.23
+  },
+  {
+   "date": "2026-12-07",
+   "gamma": 1.75,
+   "n": 3052,
+   "lr": 1.6
   }
  ],
  "fit_raw": 1.7,
- "lr": 1.23,
- "ll_per_race_default": -1.5848,
- "ll_per_race_new": -1.5848,
+ "lr": 1.6,
+ "ll_per_race_default": -1.5865,
+ "ll_per_race_new": -1.5865,
  "buff": {
-  "n": 2735,
+  "n": 2797,
   "min_races": 80,
   "active": true,
-  "beta": 0.266,
+  "beta": 0.27,
   "fit_raw": 0.275,
-  "lr": 161.26,
-  "ll_per_race_default": -1.5992,
-  "ll_per_race_new": -1.5697
+  "lr": 167.95,
+  "ll_per_race_default": -1.6003,
+  "ll_per_race_new": -1.5703
  },
  "groups": {
   "7": {
-   "n": 2711,
+   "n": 2767,
    "min_races": 100,
    "active": true,
    "sharp23_mult": 0.924,
    "line_follow_bonus": 120.0,
    "default_sharp23": 1.3,
    "default_line_follow_bonus": 45.0,
-   "lr": 584.68,
+   "lr": 596.08,
    "fit_raw": [
     1.2,
     120.0
    ],
-   "ll_per_race_default": -3.011,
-   "ll_per_race_new": -2.9031
+   "ll_per_race_default": -3.0083,
+   "ll_per_race_new": -2.9006
   },
   "9": {
-   "n": 276,
+   "n": 285,
    "min_races": 100,
    "active": true,
    "sharp23_mult": 1.077,
    "line_follow_bonus": 85.0,
    "default_sharp23": 1.733,
    "default_line_follow_bonus": 45.0,
-   "lr": 88.74,
+   "lr": 90.92,
    "fit_raw": [
     1.4,
     85.0
    ],
-   "ll_per_race_default": -3.5735,
-   "ll_per_race_new": -3.4128
+   "ll_per_race_default": -3.5639,
+   "ll_per_race_new": -3.4044
   }
  },
  "stage_cal": {
   "7": {
    "s1": {
-    "n": 2711,
+    "n": 2767,
     "min_races": 200,
     "min_venues": 6,
     "active": true,
     "venues": 37,
-    "lr": 361.72,
+    "lr": 376.81,
     "fit_raw": [
-     0.959,
-     0.135,
-     -0.974,
-     -1.104,
-     -0.318,
-     0.385
+     0.966,
+     0.14,
+     -0.983,
+     -1.101,
+     -0.346,
+     0.384
     ],
-    "ll_per_race_default": 1.5719,
-    "loo_gain_per_race": 0.0645,
-    "loo_days_better": 48,
-    "loo_days": 52,
+    "ll_per_race_default": 1.5714,
+    "loo_gain_per_race": 0.0659,
+    "loo_days_better": 49,
+    "loo_days": 53,
     "coef": {
-     "a": 0.962,
-     "捲": 0.136,
-     "差": -0.966,
-     "マ": -1.095,
-     "hinge": -0.328,
-     "pos2": 0.38
+     "a": 0.964,
+     "捲": 0.138,
+     "差": -0.974,
+     "マ": -1.098,
+     "hinge": -0.337,
+     "pos2": 0.382
     },
-    "ll_per_race_new": 1.5052
+    "ll_per_race_new": 1.5033
    },
    "s2": {
-    "n": 2711,
+    "n": 2767,
     "min_races": 200,
     "min_venues": 6,
     "active": true,
     "venues": 37,
-    "lr": 461.07,
+    "lr": 465.72,
     "fit_raw": [
-     0.811,
-     0.128,
-     0.916
+     0.81,
+     0.132,
+     0.908
     ],
-    "ll_per_race_default": 1.4973,
-    "loo_gain_per_race": 0.084,
-    "loo_days_better": 47,
-    "loo_days": 52,
+    "ll_per_race_default": 1.4969,
+    "loo_gain_per_race": 0.0832,
+    "loo_days_better": 48,
+    "loo_days": 53,
     "coef": {
      "slope": 0.811,
-     "same": 0.125,
-     "adj": 0.921
+     "same": 0.129,
+     "adj": 0.915
     },
-    "ll_per_race_new": 1.4122
+    "ll_per_race_new": 1.4127
    },
    "s3": {
-    "n": 2711,
+    "n": 2767,
     "min_races": 200,
     "min_venues": 6,
     "active": true,
     "venues": 37,
-    "lr": 520.2,
+    "lr": 530.86,
     "fit_raw": [
-     0.508,
-     0.445,
-     0.615
+     0.512,
+     0.428,
+     0.636
     ],
-    "ll_per_race_default": 1.5137,
+    "ll_per_race_default": 1.5115,
     "loo_gain_per_race": 0.0949,
-    "loo_days_better": 49,
-    "loo_days": 52,
+    "loo_days_better": 50,
+    "loo_days": 53,
     "coef": {
      "slope": 0.601,
-     "same": 0.446,
-     "adj": 0.608
+     "same": 0.437,
+     "adj": 0.622
     },
-    "ll_per_race_new": 1.4193
+    "ll_per_race_new": 1.4169
    }
   },
   "9": {
    "s1": {
-    "n": 276,
+    "n": 285,
     "min_races": 150,
     "min_venues": 4,
     "active": true,
     "venues": 7,
-    "lr": 19.0,
+    "lr": 19.47,
     "fit_raw": [
-     1.058,
-     0.048,
-     -0.6,
-     -0.452,
-     -0.394,
-     0.175
+     1.026,
+     0.025,
+     -0.629,
+     -0.447,
+     -0.366,
+     0.208
     ],
-    "ll_per_race_default": 1.7114,
+    "ll_per_race_default": 1.7335,
     "loo_gain_per_race": 0.0185,
-    "loo_days_better": 19,
-    "loo_days": 29,
+    "loo_days_better": 18,
+    "loo_days": 30,
     "coef": {
-     "a": 1.029,
+     "a": 1.028,
      "捲": 0.024,
-     "差": -0.3,
-     "マ": -0.226,
-     "hinge": -0.197,
-     "pos2": 0.088
+     "差": -0.464,
+     "マ": -0.337,
+     "hinge": -0.282,
+     "pos2": 0.148
     },
-    "ll_per_race_new": 1.6877
+    "ll_per_race_new": 1.7031
    },
    "s2": {
-    "n": 276,
+    "n": 285,
     "min_races": 150,
     "min_venues": 4,
     "active": true,
     "venues": 7,
-    "lr": 88.58,
+    "lr": 88.18,
     "fit_raw": [
-     0.64,
-     0.302,
-     0.974
+     0.653,
+     0.296,
+     0.96
     ],
-    "ll_per_race_default": 1.6932,
-    "loo_gain_per_race": 0.1533,
+    "ll_per_race_default": 1.6872,
+    "loo_gain_per_race": 0.1478,
     "loo_days_better": 23,
-    "loo_days": 29,
+    "loo_days": 30,
     "coef": {
-     "slope": 0.636,
-     "same": 0.323,
-     "adj": 0.961
+     "slope": 0.644,
+     "same": 0.31,
+     "adj": 0.96
     },
-    "ll_per_race_new": 1.5328
+    "ll_per_race_new": 1.5324
    },
    "s3": {
-    "n": 276,
+    "n": 285,
     "min_races": 150,
     "min_venues": 4,
     "active": true,
     "venues": 7,
-    "lr": 99.21,
+    "lr": 104.06,
     "fit_raw": [
-     0.475,
-     0.542,
-     0.588
+     0.476,
+     0.529,
+     0.619
     ],
-    "ll_per_race_default": 1.8793,
-    "loo_gain_per_race": 0.1713,
-    "loo_days_better": 23,
-    "loo_days": 29,
+    "ll_per_race_default": 1.8762,
+    "loo_gain_per_race": 0.1745,
+    "loo_days_better": 24,
+    "loo_days": 30,
     "coef": {
      "slope": 0.601,
-     "same": 0.561,
-     "adj": 0.556
+     "same": 0.545,
+     "adj": 0.588
     },
-    "ll_per_race_new": 1.7062
+    "ll_per_race_new": 1.7002
    }
   }
  }
