@@ -55,6 +55,41 @@ def _grades():
         return {}
 
 
+def _num(x, nd=1):
+    try:
+        return round(float(x), nd)
+    except (TypeError, ValueError):
+        return None
+
+
+def _ent(r):
+    """新しいページの出走表用: 選手1人分"""
+    li = r.get("line_info") or {}
+    pos = "単騎" if not li or li.get("line_size", 1) == 1 else ("先頭" if li.get("position") == 1 else f'{li.get("position")}番手')
+    rec = r.get("recent") or {}
+    def fins(items):
+        out = []
+        for it in (items or [])[:4]:
+            f = str(it.get("finish", "")); f = f[:-1] if f.endswith("着") else f
+            out.append([str(it.get("kind") or "")[:2], f])
+        return out
+    fin = r.get("finishes") or {}; cr = r.get("course_record") or {}
+    return dict(c=int(r["car"]), pref=str(r.get("pref") or ""), age=_num(r.get("age"), 0), per=_num(r.get("period"), 0), tac=r.get("tactic") or "", pos=pos,
+                gear=_num(r.get("gear"), 2), sc=_num(r.get("score"), 2), mk=r.get("mark") or "", wr=_num(r.get("win_rate")), r3=_num(r.get("rentai3")),
+                b=_num(r.get("b_count"), 0), fin=[int(_num(fin.get(x, 0), 0) or 0) for x in ("f1", "f2", "f3", "fo")],
+                cr=[_num(cr.get("races"), 0), _num(cr.get("wins"), 0)] if cr else None, cm=str(r.get("comment") or "")[:60],
+                now=fins(rec.get("now")), prev=fins(rec.get("prev")), pv=rec.get("prev_venue") or "", prev2=fins(rec.get("prev2")), pv2=rec.get("prev2_venue") or "")
+
+
+def _narabi(rows):
+    """並び(ライン): [[車,車,...], [車], ...]"""
+    lines = {}
+    for r in rows:
+        li = r.get("line_info") or {}
+        lines.setdefault(li.get("line_index", f"s{r['car']}"), []).append((li.get("position", 1), r["car"]))
+    return [[c for _, c in sorted(v)] for v in lines.values()]
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -80,6 +115,7 @@ def build_data(all_race_data, today):
             mode="odds" if res.get("fix_mode") == "odds" else "ai", g=1 if _girls(res, info) else 0,
             gr=GR.get((VENUE_NAMES.get(info["venue"], info["venue"]), int(info["race_no"]))) or "",
             cars=[[r["car"], r.get("name") or "", str(r.get("rank") or "")] for r in sorted(res["rows"], key=lambda r: r["car"])],
+            ent=[_ent(r) for r in sorted(res["rows"], key=lambda r: r["car"])], nr=_narabi(res["rows"]),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
