@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 11:10",
+ "updated": "2026-12-06 12:11",
  "failures": [
   {
    "race": "2026-12-06 toride 4R",
@@ -20,26 +20,17 @@
    }
   },
   {
-   "race": "2026-12-06 toride 7R",
+   "race": "2026-12-06 beppu 3R",
    "diag": {
-    "venue": "toride",
-    "race_id": "2320261205020007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-06 wakayama 1R",
-   "diag": {
-    "venue": "wakayama",
-    "race_id": "5520261205020001",
+    "venue": "beppu",
+    "race_id": "8620261203040003",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 4498,
- "with_result": 3578,
+ "with_result": 3584,
  "without_url": 0,
- "pending_eligible": 856
+ "pending_eligible": 855
 }
