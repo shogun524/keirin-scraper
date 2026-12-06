@@ -886,6 +886,7 @@ def predict_race(racers, line_prediction_text, settings=None, venue_slug=None,
 
     return {
         "ml": bool(ml_p1),
+        "ml_ctx": [line_prediction_text, venue_slug],   # 12/7: win_fix.py(1着率の補正)が機械学習AIを呼ぶ用
         "rows": rows,
         "top": top,
         "second_candidates": second_candidates[:5],

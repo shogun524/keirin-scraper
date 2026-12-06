@@ -364,11 +364,22 @@ def apply(result, racers, odds=None, minutes_to_close=None):
             print(f"[WARN] tri_model: {e}")
             jt = market_joint(odds)
         jt = sharpen(jt, tau)
-        try:   # 出走表の特徴で1着率を補正(11/30, card_adj.py)
-            import card_adj
-            jt = card_adj.adjust_joint(jt, result, racers)
+        # 12/7: 1着率の補正は win_fix.py(オッズ+機械学習AI+脚質・位置・年齢・落車・調子・コメント)。
+        #   2026年後半で おすすめの回収 70.2%→80.3%、的中 25.4%→25.9%。使えないときだけ前の補正(card_adj)
+        jt2 = None
+        try:
+            import win_fix
+            jt2 = win_fix.adjust_joint(jt, result, racers, odds)
         except Exception as e:  # noqa: BLE001
-            print(f"[WARN] card_adj: {e}")
+            print(f"[WARN] win_fix: {e}")
+        if jt2:
+            jt = jt2
+        else:
+            try:   # 出走表の特徴で1着率を補正(11/30, card_adj.py)
+                import card_adj
+                jt = card_adj.adjust_joint(jt, result, racers)
+            except Exception as e:  # noqa: BLE001
+                print(f"[WARN] card_adj: {e}")
         result["tri_joint"] = jt          # フォーメーション作り(report.render_formation_builder)用
         result["tri_odds"] = dict(odds)
         rebuild(result, jt)
