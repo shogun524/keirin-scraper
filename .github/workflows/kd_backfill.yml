@@ -1,0 +1,31 @@
+name: 過去の上りタイム集め(Kドリームス)
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        required: true
+        default: '["202601"]'
+      limit:
+        required: false
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ym: ${{ fromJSON(github.event.inputs.months) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4
+      - run: python tools/kd_backfill.py ${{ matrix.ym }} ${{ github.event.inputs.limit }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload diag /tmp/kd_${{ matrix.ym }}.jsonl.gz --clobber
