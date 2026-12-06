@@ -102,6 +102,18 @@ def _narabi(rows):
     return [[c for _, c in sorted(v)] for v in lines.values()]
 
 
+def _tenkai(res, info):
+    """展開AI(tenkai.py: オッズも予想AIも使わない別のAI)の見通しと説明文"""
+    try:
+        import tenkai
+        ctx = res.get("ml_ctx") or [None, None]
+        lt = ctx[0] or ",".join("-".join(map(str, g)) for g in _narabi(res["rows"]))
+        return tenkai.analyze(sorted(res["rows"], key=lambda r: r["car"]), lt, ctx[1] or info.get("venue"))
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 展開AI: {e}")
+        return None
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -131,7 +143,7 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info),
+            res=_res_of(info), tk=_tenkai(res, info),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
