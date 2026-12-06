@@ -155,6 +155,8 @@ def race_for_settle(url):
 
 
 WIDE = {}   # fetch_odds_map が一緒に集めるワイドのオッズ(下限) {(場, レース番号): {(小, 大): 倍率}}
+TRIO = {}   # 12/6: 3連複 {(場, レース番号): {(小, 中, 大): 倍率}}(同じ1回の取得に入っている)
+QUIN = {}   # 12/6: 2車複 {(場, レース番号): {(小, 大): 倍率}}
 
 
 def fetch_odds_map(races, today, frozen=None):
@@ -180,7 +182,7 @@ def fetch_odds_map(races, today, frozen=None):
                 continue
         try:
             # 12/3: オッズがまだ出ていないレースはエラーが返り、3回やり直し(12秒待ち)×75レースで10分を超えていた → 1回だけ
-            o = nk_api.odds(nkr["race_id"], types=("9", "7"), tries=1)
+            o = nk_api.odds(nkr["race_id"], types=("9", "7", "8", "5"), tries=1)   # 1回の取得に全券種が入っている
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] {nkr['venue']}{info['race_no']}R オッズ失敗: {e}")
             continue
@@ -190,5 +192,11 @@ def fetch_odds_map(races, today, frozen=None):
         w = {tuple(sorted(int(x) for x in k.split("-"))): lo for k, (lo, hi) in (o.get("ワイド") or {}).items() if lo}
         if w:
             WIDE[(info["venue"], int(info["race_no"]))] = w
+        t3 = {tuple(sorted(int(x) for x in k.split("-"))): v for k, v in (o.get("3連複") or {}).items() if v}
+        if t3:
+            TRIO[(info["venue"], int(info["race_no"]))] = t3
+        q2 = {tuple(sorted(int(x) for x in k.split("-"))): v for k, v in (o.get("2車複") or {}).items() if v}
+        if q2:
+            QUIN[(info["venue"], int(info["race_no"]))] = q2
     print(f"[INFO] netkeirin から {len(out)} レース分の3連単オッズを取得(予想の補正用)")
     return out

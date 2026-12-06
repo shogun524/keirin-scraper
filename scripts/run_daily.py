@@ -443,6 +443,21 @@ def main():
                         result["wide_odds"] = _w
                 except Exception as _e:  # noqa: BLE001
                     print(f"[WARN] ワイドのオッズ付けに失敗: {_e}")
+                try:   # 12/6: 3連複・2車複のオッズ(新しいページのオッズ表・計算用)
+                    _k = (race["race_info"]["venue"], race["race_info"]["race_no"])
+                    if race["race_info"].get("source") == "winticket":
+                        result["trio_odds"] = race.get("wt_trio") or {}; result["quin_odds"] = race.get("wt_quin") or {}
+                    else:
+                        import sys as _sys
+                        for _nm, _attr in (("trio_odds", "TRIO"), ("quin_odds", "QUIN")):
+                            _v = {}
+                            for _mn in ("alt_source", "winticket_source"):
+                                _m = _sys.modules.get(_mn)
+                                if _m and getattr(_m, _attr, None):
+                                    _v = getattr(_m, _attr).get(_k) or getattr(_m, _attr).get((_k[0], int(_k[1]))) or _v
+                            result[_nm] = _v
+                except Exception as _e:  # noqa: BLE001
+                    print(f"[WARN] 3連複・2車複のオッズ付けに失敗: {_e}")
                 from formula import is_girls
                 market_fix.ana_plan(result, odds, is_girls(result["rows"], race["race_info"].get("title", "")))
             except Exception as e:

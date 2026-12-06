@@ -81,6 +81,18 @@ def _ent(r):
                 now=fins(rec.get("now")), prev=fins(rec.get("prev")), pv=rec.get("prev_venue") or "", prev2=fins(rec.get("prev2")), pv2=rec.get("prev2_venue") or "")
 
 
+def _res_of(info):
+    """結果(report._RES: 前の回の結果取り込み)→ {"order":[1着,2着,3着], "pay": 3連単の払戻}"""
+    try:
+        import report
+        r = report._RES.get((info["venue"], int(info["race_no"])))
+    except Exception:  # noqa: BLE001
+        r = None
+    if not r or not r.get("combo"):
+        return None
+    return {"order": [int(x) for x in r["combo"].split("-")], "pay": r.get("payout") or r.get("pay")}
+
+
 def _narabi(rows):
     """並び(ライン): [[車,車,...], [車], ...]"""
     lines = {}
@@ -116,6 +128,10 @@ def build_data(all_race_data, today):
             gr=GR.get((VENUE_NAMES.get(info["venue"], info["venue"]), int(info["race_no"]))) or "",
             cars=[[r["car"], r.get("name") or "", str(r.get("rank") or "")] for r in sorted(res["rows"], key=lambda r: r["car"])],
             ent=[_ent(r) for r in sorted(res["rows"], key=lambda r: r["car"])], nr=_narabi(res["rows"]),
+            o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
+            ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
+            ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
+            res=_res_of(info),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
