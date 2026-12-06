@@ -92,6 +92,15 @@ def write(all_race_data, today, docs):
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(docs, "aite.html"), "w", encoding="utf-8") as f:
         f.write(PAGE.replace("__COLORS__", json.dumps({str(k): v for k, v in CAR_COLORS.items()})))
+    # 12/6: ボートと同じ作りの新しいページ(new.html)。aite_data.json を読んで動く
+    try:
+        tpl = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui_page.html"), encoding="utf-8").read()
+        cfg = dict(name="KEIRIN AI", unit="車", old="index.html", rate={"3t": 0.75, "3f": 0.75, "2f": 0.75, "wide": 0.75},
+                   bts=["3t", "3f", "2f", "wide"], colors={str(k): list(v) for k, v in CAR_COLORS.items()})
+        with open(os.path.join(docs, "new.html"), "w", encoding="utf-8") as f:
+            f.write(tpl.replace("/*CFG*/null", json.dumps(cfg, ensure_ascii=False)))
+    except OSError as e:
+        print(f"[WARN] new.html: {e}")
     print(f"[INFO] AI相手選び: {len(data['races'])}レース分の出目確率を書き出しました")
 
 
