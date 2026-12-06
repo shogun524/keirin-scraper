@@ -96,13 +96,72 @@ def features(racers, line_text, venue_slug=None):
     D["mark_any"] = (D["mark"] > 0).astype(int)
     D["race_cls"] = 4 if (D["cls"] == 4).all() else (1 if (D["cls"] <= 1).mean() >= 0.5 else 2)
     D["venue"] = VENUES.index(venue_slug) if venue_slug in VENUES else -1
+    _pre_feats(D, racers)
     return D
+
+
+# 12/6夜: 直前にわかる情報の指数(今場所・前場所・前々場所の着順、調子指数、落車、コメント)。
+#   2025で学習→2026年4月〜で確認: 1着の対数損失 1.4592→1.4499、本命の勝率 45.1%→45.5%、3着内AUC 0.7744→0.7761
+KW = {"c_jiriki": "自力|先行|逃げ|カマシ|仕掛", "c_tanki": "単騎", "c_jizai": "自在|何でも|臨機|流れ", "c_sanban": "３番手|3番手|三番手",
+      "c_mark": "君|さん|へ。|へ$|後ろ|付いて|ついて|番手", "c_good": "良い|いい|良く|上向|好調|軽い|仕上が|戻って|手応え",
+      "c_bad": "悪|重い|疲れ|痛|怪我|ケガ|不安|落車|まだ|いまいち|イマイチ|調整"}
+PRE_NEW = ["now_n", "now_avg", "now_t3", "now_last", "prev_avg", "prev_t3", "prev2_avg", "rec_acc", "form_t3", "form_w"] + list(KW) + \
+          ["form_t3_dev", "form_t3_rk", "now_avg_dev", "now_avg_rk"]
+
+
+def _fins(items):
+    """出走表の今場所などの着順 → 数字のリスト(落車・失格・故障は9、欠場などは除く)、落車・失格の数"""
+    out, acc = [], 0
+    for it in items or []:
+        f = str(it.get("finish", "")).replace("着", "").strip()
+        f = f.translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+        if f.isdigit():
+            out.append(float(f))
+        elif f[:1] in ("落", "失", "故"):
+            out.append(9.0); acc += f[:1] in ("落", "失")
+    return out, acc
+
+
+def _pre_feats(D, racers):
+    import re as _re
+    R = {int(r["car"]): r for r in racers}
+    rows = []
+    for c in D["car"]:
+        r = R.get(int(c)) or {}
+        rec = r.get("recent")
+        f = r.get("finishes") or {}
+        f1, f2, f3, fo = (_num(f.get(x), 0) for x in ("f1", "f2", "f3", "fo"))
+        tot = f1 + f2 + f3 + fo
+        if rec is None:
+            v = dict(now_n=np.nan, now_avg=np.nan, now_t3=np.nan, now_last=np.nan, prev_avg=np.nan, prev_t3=np.nan, prev2_avg=np.nan, rec_acc=np.nan, form_t3=np.nan, form_w=np.nan)
+        else:
+            now, a1 = _fins(rec.get("now")); prev, a2 = _fins(rec.get("prev")); prev2, _ = _fins(rec.get("prev2"))
+            now_t3 = np.mean([x <= 3 for x in now]) if now else np.nan
+            prev_t3 = np.mean([x <= 3 for x in prev]) if prev else np.nan
+            pt = prev_t3 if not np.isnan(prev_t3) else (now_t3 if not np.isnan(now_t3) else 0.0)
+            rec_t3 = ((0 if np.isnan(now_t3) else now_t3) * len(now) + pt * 3) / (len(now) + 3)
+            both = now + prev
+            v = dict(now_n=len(now), now_avg=np.mean(now) if now else np.nan, now_t3=now_t3, now_last=now[-1] if now else np.nan,
+                     prev_avg=np.mean(prev) if prev else np.nan, prev_t3=prev_t3, prev2_avg=np.mean(prev2) if prev2 else np.nan, rec_acc=a1 + a2,
+                     form_t3=rec_t3 - (f1 + f2 + f3) / tot if tot else np.nan,
+                     form_w=sum(x == 1 for x in both) / max(1, len(both)) - f1 / tot if tot else np.nan)
+        cm = str(r.get("comment") or "")
+        for k, pat in KW.items():
+            v[k] = int(bool(_re.search(pat, cm)))
+        rows.append(v)
+    X = pd.DataFrame(rows, index=D.index)
+    for k in X.columns:
+        D[k] = X[k]
+    for c2 in ("form_t3", "now_avg"):
+        D[c2 + "_dev"] = D[c2] - D[c2].mean()
+        D[c2 + "_rk"] = D[c2].rank(ascending=(c2 == "now_avg"), method="min")
 
 
 FEATS = ["score", "cls", "grp", "style", "gear", "age", "term", "k_nige", "k_makuri", "k_sashi", "k_mark", "f1", "f2", "f3", "fo",
          "r1", "r3", "s_cnt", "b_cnt", "mark", "waku", "lpos", "lsize", "n", "score_rank", "score_diff", "score_z", "score_gap_top",
          "line_sum", "line_mean", "line_rank", "n_lines", "lead_score", "front_score", "nige_share", "n_nige_style",
          "line_has_nige", "mark_any", "race_cls", "venue"]
+FEATS_PRE = FEATS + PRE_NEW   # 12/6夜〜 のモデルはこちら
 
 _MODELS = {}
 
@@ -123,13 +182,13 @@ def predict(racers, line_text, venue_slug=None):
     D = features(racers, line_text, venue_slug)
     if D.empty:
         return None, None
-    X = D[FEATS].astype(float)
+    X = D[mw.feature_name()].astype(float)   # モデルが覚えている特徴量の順に(古いモデルでも新しいモデルでも動く)
     sw = mw.predict(X, raw_score=True)
     e = np.exp(sw - sw.max())
     p1 = e / e.sum()
     out3 = None
     if m3 is not None:
-        q = 1 / (1 + np.exp(-m3.predict(X, raw_score=True)))
+        q = 1 / (1 + np.exp(-m3.predict(D[m3.feature_name()].astype(float), raw_score=True)))
         q = np.clip(q * min(3, len(D)) / q.sum(), 0, 0.98)
         out3 = dict(zip(D["car"], q))
     return dict(zip(D["car"], p1)), out3
