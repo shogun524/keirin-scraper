@@ -1,67 +1,6 @@
 {
- "updated": "2026-12-06 08:19",
+ "updated": "2026-12-06 09:41",
  "failures": [
-  {
-   "race": "2026-12-05 beppu 11R",
-   "diag": {
-    "venue": "beppu",
-    "race_id": "8620261203030011",
-    "primary": "skipped",
-    "day_url": "https://keirin.kdreams.jp/beppu/raceresult/86202612030300/",
-    "day_html_len": 143113,
-    "day_races": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     8,
-     9,
-     10,
-     12
-    ],
-    "day_text_head": "",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-05 tamano 2R",
-   "error": "着順が壊れて見えるため記録しない",
-   "cars": [
-    7,
-    1,
-    4,
-    3,
-    2,
-    6
-   ]
-  },
-  {
-   "race": "2026-12-05 seibuen 6R",
-   "diag": {
-    "venue": "seibuen",
-    "race_id": "2620261204020006",
-    "primary": "skipped",
-    "day_url": "https://keirin.kdreams.jp/seibuen/raceresult/26202612040200/",
-    "day_html_len": 137795,
-    "day_races": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     7,
-     8,
-     9,
-     10,
-     11,
-     12
-    ],
-    "day_text_head": "",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-05 matsuyama 1R",
    "error": "結果の車番が出走車番と一致しない",
@@ -87,10 +26,45 @@
     1,
     7
    ]
+  },
+  {
+   "race": "2026-12-05 matsuyama 2R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    2,
+    4,
+    3,
+    1,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "race": "2026-12-05 maebashi 2R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    5,
+    3,
+    2,
+    4,
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "race": "2026-12-05 matsuyama 3R",
+   "diag": {
+    "venue": "matsuyama",
+    "race_id": "7520261203030003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4498,
- "with_result": 3567,
+ "with_result": 3571,
  "without_url": 0,
- "pending_eligible": 852
+ "pending_eligible": 854
 }
