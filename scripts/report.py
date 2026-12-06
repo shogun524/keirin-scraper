@@ -4581,6 +4581,39 @@ def _head_ev(result, h, cap=3.0, mx=20):
     return sum(ev) / len(ev) if ev else None
 
 
+def _alloc_heads(result, shown, cap=3.0, mx=20):
+    """12/6: 1着率10%以上の選手を全部頭にして、当たる率の高い順に合成cap倍を切らないところまで入れる(最大mx点)。
+    → {車: 点数}, 買い目, 的中見込み。オッズが安い頭は自然に点数が0〜少なくなる(「買わなくていい」の代わり)。
+    過去約5万レース(2025/2026): 平均5.5点・的中25%・回収69〜71%。頭を絞る/期待値順にしても的中・回収はほぼ同じだった"""
+    jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
+    if not jt or not od:
+        return None
+    heads = {c for c, v in shown.items() if v >= 10}
+    L = sorted([(k, p) for k, p in jt.items() if k[0] in heads and od.get(k)], key=lambda z: -z[1])
+    inv, tk = 0.0, []
+    for k, p in L:
+        if len(tk) >= mx:
+            break
+        o = od[k]
+        if 1 / (inv + 1 / o) < cap:
+            continue
+        inv += 1 / o
+        tk.append(k)
+    cnt = {c: sum(1 for k in tk if k[0] == c) for c in heads}
+    return cnt, tk, sum(jt[k] for k in tk), (1 / inv if inv else None)
+
+
+def _man_bets(result, n=10):
+    """12/6: 万車狙い。1万円以上つく目(3連単100倍以上)だけを、AIの当たる率の高い順にn点。
+    AIの万車率 = 1万円以上つく目のAI確率の合計(過去約5万レースで実際の万車率とほぼ一致: 66%と出して64〜70%)。
+    万車率40%以上のレースで10点: 的中7%前後・回収77〜81%(それ以外のレースは65〜70%)"""
+    jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
+    if not jt or not od:
+        return None
+    big = sorted([(k, p) for k, p in jt.items() if (od.get(k) or 0) >= 100], key=lambda z: -z[1])
+    return sum(p for _, p in big), [(k, p, od[k]) for k, p in big[:n]]
+
+
 def _ana_line(result):
     """穴を買うならここから(11/29): 3連単が100倍以上(万車)で決まるとしたら、各選手が3着以内に入る率(オッズから)。上位3人。
     2025〜2026年の万車1万4千レースで、表示の率と実際がほぼ一致。1位の選手は57%で3着以内(人気1位52%・AI1位50%より高い)。
@@ -4651,6 +4684,7 @@ def _jra_card(rd, vi):
     # 12/2夜: おすすめの頭 = 1着率10%以上で、頭にした合成3倍の買い目の期待値の平均が一番高い選手(0.70以下=買わなくていい は除く)。
     # 過去約5万レース: 1着率1位を頭にするより回収が高い 2025 77%(1位74%)・2026 76%(1位70%)、約3か月ごと8期間すべてで上回った(差は2〜10%)
     best_head, skip_heads = _head_labels(result, shown, info) if odds_mode else (None, set())
+    alloc = _alloc_heads(result, shown) if odds_mode else None   # 12/6: 「買わなくていい」の代わりに、頭ごとの点数
     for r in sorted(rows, key=lambda r: -shown.get(r["car"], 0)):
         c = r["car"]
         bg, fg = car_color(c)
@@ -4670,10 +4704,9 @@ def _jra_card(rd, vi):
         # 過去約5万レース: 頭にして買うと回収 2025 63%・2026 60%(約3か月ごと8期間すべて58〜65%)、それ以外の頭は74〜79%
         # (12/2夕の「買い/見送り」は差が小さく1日では逆に出ることが多いのでやめた)
         _lk = ""
-        if c in skip_heads:
-            mm = f'<br><span class="bh bh-skip">{_lk}買わなくていい</span>'
-        elif c == best_head:
-            mm = f'<br><span class="bh bh-buy">{_lk}おすすめの頭</span>'
+        if alloc and c in alloc[0]:
+            k_ = alloc[0][c]
+            mm = (f'<br><span class="bh bh-buy">頭で{k_}点</span>' if k_ else '<br><span class="bh bh-skip">合成3倍では買えない</span>')
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
         import card_adj
@@ -4696,6 +4729,17 @@ def _jra_card(rd, vi):
                   + (f'<span class="sep">・</span><b>{"本命" if lv == "hon" else "穴"}</b>' if lv else "") + '</p>')
     else:
         chips += '<p class="manbaken muted">万車率 オッズ待ち</p>'
+    if alloc and alloc[1]:
+        cnt, tk, hp, comp = alloc
+        chips += (f'<p class="manbaken">1着率10%以上を全部頭に・合成3倍: <b>{len(tk)}点</b><span class="sep">・</span>的中見込み <b>{hp * 100:.0f}%</b>'
+                  + (f'<span class="sep">・</span>合成 <b>{comp:.1f}倍</b>' if comp else "") + '<br><small>'
+                  + " ".join("-".join(map(str, k)) for k in tk) + '</small></p>')
+    mb = _man_bets(result) if odds_mode else None
+    if mb and mb[1]:
+        mp, L = mb
+        chips += (f'<details class="manbaken"{" open" if mp >= 0.4 else ""}><summary>万車狙い(AIの万車率 <b class="{"hi" if mp >= 0.4 else ""}">{mp * 100:.0f}%</b>)</summary>'
+                  + '<small>1万円以上つく目をAIの当たる率の高い順に10点: ' + " ".join(f'{"-".join(map(str, k))}<span class="muted">({o:.0f}倍)</span>' for k, p, o in L)
+                  + f'<br>この10点の的中見込み {sum(p for _, p, _ in L) * 100:.1f}%。過去: 万車率40%以上のレースで10点買うと的中7%前後・回収77〜81%(それ以外のレースは65〜70%)。</small></details>')
     chips = _res_line(info, new_bets(info, result)) + chips   # 12/2: 「穴を買うならここから」はやめた(来ない)
     line_txt = rd.get("line_prediction_text") or ""   # 11/28 シンプルに: 頭向き・軸向き・相手の行はやめる
     sub_html = (f'{VENUE_NAMES.get(info["venue"], info["venue"])} <span class="post-time">締切 {info.get("deadline") or ""}</span>'
@@ -4793,7 +4837,8 @@ def render_jra_index(all_race_data, date=None, now=None):
     <br><b>参考</b>(11/27〜・検証中・買い推奨ではない。サイトには出さず、成績ページで記録だけ) = 1点2〜3倍未満の目は買わない前提で全券種を総当たりした中の上位。S級ワイド(人気1〜3位−AI2〜3位)、チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)、チャレンジ3連単(3着内率1〜3位→人気1〜4位→人気2〜3位)。何百万通りの中の上位なので偶然の可能性が高く、成績ページの実績で確かめています。</li>
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
-  <li><b>買わなくていい</b> … 1着率10%以上の選手に出ます。その選手を頭にして合成3倍で買うときの買い目が、オッズ的に買われすぎ(当たる率×オッズの平均が0.70以下)の選手。1着には%どおり来ますが、来ても配当が安いので、頭で買うと過去約5万レースで回収60〜63%(それ以外の頭は74〜79%)。直前のオッズで判定し直します(2分おき)。</li>
+  <li><b>頭でN点 / 合成3倍では買えない</b> … 1着率10%以上の選手を全部頭にして、当たる率の高い順に合成3倍を切らないところまで入れたときの、その選手が頭の点数(12/6から「買わなくていい」の代わり)。オッズが安い頭は点数が0になります(1着に来ても合成3倍の買い目が組めないという意味)。過去約5万レースで平均5.5点・的中25%・回収69〜71%。</li>
+  <li style="display:none"><b>買わなくていい</b> … 1着率10%以上の選手に出ます。その選手を頭にして合成3倍で買うときの買い目が、オッズ的に買われすぎ(当たる率×オッズの平均が0.70以下)の選手。1着には%どおり来ますが、来ても配当が安いので、頭で買うと過去約5万レースで回収60〜63%(それ以外の頭は74〜79%)。直前のオッズで判定し直します(2分おき)。</li>
   <li><b>おすすめの頭</b> … 1着率10%以上の選手のうち、頭にして合成3倍で買うときの買い目の期待値(当たる率×オッズ)の平均が一番高い選手。1レースに1人。過去約5万レースで、1着率1位を頭にするより回収率が高く(76〜77% と 70〜74%)、約3か月ごとの8期間すべてで上回りました。100%には届かないので頭選びの目安に。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
   <li><b>★</b> … AIの買い目が「買い」になっているレース。</li>
