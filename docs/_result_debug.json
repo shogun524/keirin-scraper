@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-06 17:11",
+ "updated": "2026-12-06 18:11",
  "failures": [
-  {
-   "race": "2026-12-06 toride 4R",
-   "diag": {
-    "venue": "toride",
-    "race_id": "2320261205020004",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-06 kochi 6R",
-   "diag": {
-    "venue": "kochi",
-    "race_id": "7420261204030006",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-06 wakayama 7R",
    "diag": {
@@ -45,10 +27,28 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-06 tamano 4R",
+   "diag": {
+    "venue": "tamano",
+    "race_id": "6120261205020004",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-06 tamano 6R",
+   "diag": {
+    "venue": "tamano",
+    "race_id": "6120261205020006",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4498,
- "with_result": 3606,
+ "with_result": 3610,
  "without_url": 0,
- "pending_eligible": 858
+ "pending_eligible": 859
 }
