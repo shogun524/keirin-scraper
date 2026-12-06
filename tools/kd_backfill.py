@@ -10,14 +10,18 @@ ym = sys.argv[1]; lim = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 rows = list(csv.DictReader(open(os.path.join(os.path.dirname(__file__), "kd_list", f"{ym}.csv"))))
 if lim: rows = rows[:lim]
 out = gzip.open(f"/tmp/kd_{ym}.jsonl.gz", "wt", encoding="utf-8"); ok = bad = 0; t0 = time.time()
+DBG = [0]
 def one(r):
     url = f"{scraper.BASE}/{r['slug']}/racedetail/{r['kd']}/"
     for a in range(3):
         try:
             h = scraper._get(url); h = h.text if hasattr(h, "text") else h
             rec = scraper.parse_recent_results(h)
+            if not rec and DBG[0] < 3:
+                DBG[0] += 1; print("DBG", url, len(h), "今場所" in h, "上り" in h, h[:0], scraper._clean_text(h)[:40], flush=True)
             return r["race_id"], rec
         except Exception as e:  # noqa: BLE001
+            if DBG[0] < 3: DBG[0] += 1; print("ERR", url, repr(e)[:300], flush=True)
             time.sleep(2 * (a + 1))
     return r["race_id"], None
 with ThreadPoolExecutor(3) as ex:
