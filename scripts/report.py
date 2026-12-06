@@ -4581,6 +4581,24 @@ def _head_ev(result, h, cap=3.0, mx=20):
     return sum(ev) / len(ev) if ev else None
 
 
+def _fav_risk(result, shown):
+    """12/6夜: 1着率1位が来なさそうかの目印(AIの数字だけ)。→ ("強"|"注意"|None, 1位の車)
+    強: 1位の1着率30%未満、または2位との差5%以内、または「1着率÷2連対率」0.55未満 → 過去約5万レース(2025/2026)で1位の1着率31〜32%(全体49%)・約16%のレース
+    注意: 40%未満、または差10%以内、または÷2連対率0.60未満 → 1着率36%・約22%のレース。それ以外は58%"""
+    if not shown or len(shown) < 2:
+        return None, None
+    o = sorted(shown, key=lambda c: -shown[c]); t = o[0]; top = shown[t] / 100; gap = (shown[t] - shown[o[1]]) / 100
+    conv = 1.0
+    jt = (result or {}).get("tri_joint")
+    if jt:
+        p1 = sum(p for k, p in jt.items() if k[0] == t); p2 = p1 + sum(p for k, p in jt.items() if k[1] == t)
+        conv = p1 / p2 if p2 > 0 else 1.0
+    if top < 0.30 or gap <= 0.05 or conv < 0.55:
+        return "強", t
+    if top < 0.40 or gap <= 0.10 or conv < 0.60:
+        return "注意", t
+    return None, t
+
 def _alloc_heads(result, shown, cap=3.0, mx=20):
     """12/6: 1着率10%以上の選手を全部頭にして、当たる率の高い順に合成cap倍を切らないところまで入れる(最大mx点)。
     → {車: 点数}, 買い目, 的中見込み。オッズが安い頭は自然に点数が0〜少なくなる(「買わなくていい」の代わり)。
@@ -4588,7 +4606,7 @@ def _alloc_heads(result, shown, cap=3.0, mx=20):
     jt, od = (result or {}).get("tri_joint"), (result or {}).get("tri_odds")
     if not jt or not od:
         return None
-    heads = {c for c, v in shown.items() if v >= 10}
+    heads = {c for c, v in shown.items() if v >= 15}   # 12/6夜: 10%→15%。過去約5万レースで頭は平均2.9人→2.2人、的中25%は同じ、回収69〜71%→71%
     L = sorted([(k, p) for k, p in jt.items() if k[0] in heads and od.get(k)], key=lambda z: -z[1])
     inv, tk = 0.0, []
     for k, p in L:
@@ -4685,6 +4703,7 @@ def _jra_card(rd, vi):
     # 過去約5万レース: 1着率1位を頭にするより回収が高い 2025 77%(1位74%)・2026 76%(1位70%)、約3か月ごと8期間すべてで上回った(差は2〜10%)
     best_head, skip_heads = _head_labels(result, shown, info) if odds_mode else (None, set())
     alloc = _alloc_heads(result, shown) if odds_mode else None   # 12/6: 「買わなくていい」の代わりに、頭ごとの点数
+    fav_lv, _ = _fav_risk(result, shown)
     for r in sorted(rows, key=lambda r: -shown.get(r["car"], 0)):
         c = r["car"]
         bg, fg = car_color(c)
@@ -4704,9 +4723,11 @@ def _jra_card(rd, vi):
         # 過去約5万レース: 頭にして買うと回収 2025 63%・2026 60%(約3か月ごと8期間すべて58〜65%)、それ以外の頭は74〜79%
         # (12/2夕の「買い/見送り」は差が小さく1日では逆に出ることが多いのでやめた)
         _lk = ""
+        if c == top and fav_lv:
+            mm += f'<br><span class="bh bh-skip">{"1位だけど来ないかも" if fav_lv == "強" else "1位だけど注意"}</span>'
         if alloc and c in alloc[0]:
             k_ = alloc[0][c]
-            mm = (f'<br><span class="bh bh-buy">頭で{k_}点</span>' if k_ else '<br><span class="bh bh-skip">合成3倍では買えない</span>')
+            mm += (f'<br><span class="bh bh-buy">頭で{k_}点</span>' if k_ else '<br><span class="bh bh-skip">合成3倍では買えない</span>')
         odds = (f'{pop[c]}番人気<br><small class="plc">{ms[c] * 100:.0f}%</small>' if c in pop else '<span class="na">オッズ待ち</span>')
         vt = _value_tag(r["adjusted"] / 100 / ms[c]) if odds_mode and ms.get(c) else ""
         import card_adj
@@ -4729,9 +4750,12 @@ def _jra_card(rd, vi):
                   + (f'<span class="sep">・</span><b>{"本命" if lv == "hon" else "穴"}</b>' if lv else "") + '</p>')
     else:
         chips += '<p class="manbaken muted">万車率 オッズ待ち</p>'
+    if fav_lv:
+        chips += (f'<p class="manbaken"><b class="hi">{"1着率1位(" + str(top) + "番)が来ないかも" if fav_lv == "強" else "1着率1位(" + str(top) + "番)に注意"}</b>'
+                  f'<br><small>{"過去、この目印の1位が1着に来たのは約3割(ふだんは約5割)" if fav_lv == "強" else "過去、この目印の1位が1着に来たのは約36%(ふだんは約5割)"}</small></p>')
     if alloc and alloc[1]:
         cnt, tk, hp, comp = alloc
-        chips += (f'<p class="manbaken">1着率10%以上を全部頭に・合成3倍: <b>{len(tk)}点</b><span class="sep">・</span>的中見込み <b>{hp * 100:.0f}%</b>'
+        chips += (f'<p class="manbaken">1着率15%以上を全部頭に・合成3倍: <b>{len(tk)}点</b><span class="sep">・</span>的中見込み <b>{hp * 100:.0f}%</b>'
                   + (f'<span class="sep">・</span>合成 <b>{comp:.1f}倍</b>' if comp else "") + '<br><small>'
                   + " ".join("-".join(map(str, k)) for k in tk) + '</small></p>')
     mb = _man_bets(result) if odds_mode else None
@@ -4837,7 +4861,8 @@ def render_jra_index(all_race_data, date=None, now=None):
     <br><b>参考</b>(11/27〜・検証中・買い推奨ではない。サイトには出さず、成績ページで記録だけ) = 1点2〜3倍未満の目は買わない前提で全券種を総当たりした中の上位。S級ワイド(人気1〜3位−AI2〜3位)、チャレンジワイド(1番人気−3着内率2〜4位・日中/ナイター)、チャレンジ3連単(3着内率1〜3位→人気1〜4位→人気2〜3位)。何百万通りの中の上位なので偶然の可能性が高く、成績ページの実績で確かめています。</li>
   <li><b>1着率 ・ 3着内</b> … オッズが出ているときはAIとオッズ(ライン・選手コメント込み)を合わせた率、出る前はAIだけの率。過去5万レースで、表示した%と実際の結果がほぼ一致しています。並び順もこの1着率の順。</li>
   <li><b>人気</b> … 3連単オッズから見た1着の人気順と、オッズから見た1着率。</li>
-  <li><b>頭でN点 / 合成3倍では買えない</b> … 1着率10%以上の選手を全部頭にして、当たる率の高い順に合成3倍を切らないところまで入れたときの、その選手が頭の点数(12/6から「買わなくていい」の代わり)。オッズが安い頭は点数が0になります(1着に来ても合成3倍の買い目が組めないという意味)。過去約5万レースで平均5.5点・的中25%・回収69〜71%。</li>
+  <li><b>1着率1位が来ないかも / 注意</b> … AIの数字だけで出す目印。1位の1着率が30%未満・2位との差が5%以内などのときに「来ないかも」(過去約5万レースで1位の1着率31〜32%)、40%未満・差10%以内などで「注意」(36%)。ふだんの1位は約5割。</li>
+  <li><b>頭でN点 / 合成3倍では買えない</b> … 1着率15%以上の選手を全部頭にして、当たる率の高い順に合成3倍を切らないところまで入れたときの、その選手が頭の点数(12/6から「買わなくていい」の代わり)。オッズが安い頭は点数が0になります(1着に来ても合成3倍の買い目が組めないという意味)。頭は10%以上だと多すぎるので15%以上に(過去約5万レースで頭は平均2.9人→2.2人、平均5.5点・的中25%は同じ、回収71%)。</li>
   <li style="display:none"><b>買わなくていい</b> … 1着率10%以上の選手に出ます。その選手を頭にして合成3倍で買うときの買い目が、オッズ的に買われすぎ(当たる率×オッズの平均が0.70以下)の選手。1着には%どおり来ますが、来ても配当が安いので、頭で買うと過去約5万レースで回収60〜63%(それ以外の頭は74〜79%)。直前のオッズで判定し直します(2分おき)。</li>
   <li><b>おすすめの頭</b> … 1着率10%以上の選手のうち、頭にして合成3倍で買うときの買い目の期待値(当たる率×オッズ)の平均が一番高い選手。1レースに1人。過去約5万レースで、1着率1位を頭にするより回収率が高く(76〜77% と 70〜74%)、約3か月ごとの8期間すべてで上回りました。100%には届かないので頭選びの目安に。</li>
   <li><b>万車率・本命/穴</b> … 100倍以上の3連単に入っている支持の割合。級と車立てごとの過去と比べて、下側3割=本命・上側3割=穴。</li>
