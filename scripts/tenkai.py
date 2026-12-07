@@ -77,11 +77,11 @@ def analyze(racers, line_text, venue_slug=None):
     lines = []
     for (lid, cs, row), o in zip(L, one2):
         lines.append(dict(cars=cs, win=round(float(sum(pw.get(c, 0) for c in cs)), 3), one2=round(float(o) if len(cs) >= 2 else 0.0, 3),
-                          lead_style=int(D.loc[D.car == cs[0], "style"].iloc[0]), nige=float(row["front_nige"] or 0)))
+                          lead_style=int(D.loc[D.car == cs[0], "style"].iloc[0]), nige=float(np.nan_to_num(row["front_nige"] if row["front_nige"] is not None else 0.0))))
     lines.sort(key=lambda x: -x["win"])
     txt, tags = _text(D, lines, kim, sc, name)
     sen = sorted([x for x in lines if x["lead_style"] == 0 or x["nige"] >= .25], key=lambda x: -x["nige"])
-    return dict(shu=sen[0]["cars"] if sen else None, nige={str(x["cars"][0]): round(x["nige"], 3) for x in lines},
+    return dict(shu=sen[0]["cars"] if sen else None, nige={str(x["cars"][0]): (round(float(x["nige"]), 3) if x["nige"] == x["nige"] else 0.0) for x in lines},
                 pk={str(c): [round(float(W[i, k]), 4) for k in range(3)] for i, c in enumerate(cars)},
                 kim={k: round(v, 3) for k, v in kim.items()}, sc=[[c, k, round(p, 3)] for c, k, p in sc[:6]],
                 lines=[dict(cars=x["cars"], win=x["win"], one2=x["one2"]) for x in lines], txt=txt, tags=tags)

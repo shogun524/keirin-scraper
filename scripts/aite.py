@@ -115,6 +115,16 @@ def _tenkai(res, info):
         return None
 
 
+def _nonan(x):
+    if isinstance(x, float):
+        return None if x != x or x in (float("inf"), float("-inf")) else x
+    if isinstance(x, dict):
+        return {k: _nonan(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_nonan(v) for v in x]
+    return x
+
+
 _CTX = {}
 
 
@@ -186,7 +196,7 @@ def build_data(all_race_data, today):
 def write(all_race_data, today, docs):
     data = build_data(all_race_data, today)
     with open(os.path.join(docs, "aite_data.json"), "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(_nonan(data), f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)   # 12/7: NaNが混じるとページが読めなくなるので null に
     with open(os.path.join(docs, "aite.html"), "w", encoding="utf-8") as f:
         f.write(PAGE.replace("__COLORS__", json.dumps({str(k): v for k, v in CAR_COLORS.items()})))
     # 12/6: ボートと同じ作りの新しいページ(new.html)。aite_data.json を読んで動く
