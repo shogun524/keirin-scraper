@@ -7,6 +7,7 @@ AI相手選び(11/27)。舟券サイトの「アタマの相手」「AI相手選
 """
 import datetime
 import json
+import re
 import os
 from zoneinfo import ZoneInfo
 
@@ -114,6 +115,36 @@ def _tenkai(res, info):
         return None
 
 
+_CTX = {}
+
+
+def _ctx_data():
+    """1着率のものさし(scripts/k_ctx.json: 選手のふだんの1着率・場ごとの本命・本命の1着率の分布)。tools/k_ctx.py で作る"""
+    if "d" not in _CTX:
+        try:
+            _CTX["d"] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "k_ctx.json"), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _CTX["d"] = {}
+    return _CTX["d"]
+
+
+def _ctx(res, info):
+    C = _ctx_data()
+    if not C:
+        return None
+    rid = {}
+    for r in res["rows"]:
+        try:
+            per = str(int(float(r.get("period"))))
+        except (TypeError, ValueError):
+            per = ""
+        k = re.sub(r"\s", "", str(r.get("name") or "")) + "|" + per
+        v = (C.get("rider") or {}).get(k)
+        if v:
+            rid[int(r["car"])] = v   # [走数, ふだんの1着率, 実際の1着率, 本命になった率]
+    return dict(r=rid, v=(C.get("venue") or {}).get(info.get("venue")))
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -143,11 +174,13 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info), tk=_tenkai(res, info),
+            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
-    return dict(date=today.isoformat(), updated=now.strftime("%H:%M"), races=races, auto=AUTO)
+    C = _ctx_data()
+    return dict(date=today.isoformat(), updated=now.strftime("%H:%M"), races=races, auto=AUTO,
+                cxg=dict(favq=C.get("favq"), r2q=C.get("r2q"), fav_mean=C.get("fav_mean"), fav_win=C.get("fav_win"), asof=C.get("asof")) if C else None)
 
 
 def write(all_race_data, today, docs):
