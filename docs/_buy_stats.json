@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-07",
-  "races": 2864,
+  "races": 2873,
   "summary": {
     "堅い": {
       "syn1.5": {
@@ -117,56 +117,56 @@
     "混戦": {
       "syn1.5": {
         "all": {
-          "races": 301,
-          "hits": 162,
-          "points": 9082,
-          "return": 7217.9,
+          "races": 303,
+          "hits": 163,
+          "points": 9140,
+          "return": 7258.9,
           "hit_pct": 53.8,
-          "roi_pct": 79.5
+          "roi_pct": 79.4
         },
         "live": {
-          "races": 301,
-          "hits": 162,
-          "points": 9082,
-          "return": 7217.9,
+          "races": 303,
+          "hits": 163,
+          "points": 9140,
+          "return": 7258.9,
           "hit_pct": 53.8,
-          "roi_pct": 79.5
+          "roi_pct": 79.4
         }
       },
       "top5": {
         "all": {
-          "races": 301,
+          "races": 303,
           "hits": 63,
-          "points": 1505,
+          "points": 1515,
           "return": 1383.6,
-          "hit_pct": 20.9,
-          "roi_pct": 91.9
+          "hit_pct": 20.8,
+          "roi_pct": 91.3
         },
         "live": {
-          "races": 301,
+          "races": 303,
           "hits": 63,
-          "points": 1505,
+          "points": 1515,
           "return": 1383.6,
-          "hit_pct": 20.9,
-          "roi_pct": 91.9
+          "hit_pct": 20.8,
+          "roi_pct": 91.3
         }
       },
       "top10": {
         "all": {
-          "races": 301,
+          "races": 303,
           "hits": 99,
-          "points": 3010,
+          "points": 3030,
           "return": 2846.3,
-          "hit_pct": 32.9,
-          "roi_pct": 94.6
+          "hit_pct": 32.7,
+          "roi_pct": 93.9
         },
         "live": {
-          "races": 301,
+          "races": 303,
           "hits": 99,
-          "points": 3010,
+          "points": 3030,
           "return": 2846.3,
-          "hit_pct": 32.9,
-          "roi_pct": 94.6
+          "hit_pct": 32.7,
+          "roi_pct": 93.9
         }
       }
     }
