@@ -80,7 +80,10 @@ def analyze(racers, line_text, venue_slug=None):
                           lead_style=int(D.loc[D.car == cs[0], "style"].iloc[0]), nige=float(row["front_nige"] or 0)))
     lines.sort(key=lambda x: -x["win"])
     txt, tags = _text(D, lines, kim, sc, name)
-    return dict(kim={k: round(v, 3) for k, v in kim.items()}, sc=[[c, k, round(p, 3)] for c, k, p in sc[:6]],
+    sen = sorted([x for x in lines if x["lead_style"] == 0 or x["nige"] >= .25], key=lambda x: -x["nige"])
+    return dict(shu=sen[0]["cars"] if sen else None, nige={str(x["cars"][0]): round(x["nige"], 3) for x in lines},
+                pk={str(c): [round(float(W[i, k]), 4) for k in range(3)] for i, c in enumerate(cars)},
+                kim={k: round(v, 3) for k, v in kim.items()}, sc=[[c, k, round(p, 3)] for c, k, p in sc[:6]],
                 lines=[dict(cars=x["cars"], win=x["win"], one2=x["one2"]) for x in lines], txt=txt, tags=tags)
 
 
