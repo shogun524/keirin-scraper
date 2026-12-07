@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 15:24",
+ "updated": "2026-12-07 22:30",
  "failures": [
   {
    "race": "2026-12-07 toride 3R",
@@ -14,17 +14,55 @@
    ]
   },
   {
-   "race": "2026-12-07 wakayama 10R",
+   "race": "2026-12-07 tamano 1R",
    "diag": {
-    "venue": "wakayama",
-    "race_id": "5520261205030010",
+    "venue": "tamano",
+    "race_id": "6120261205030001",
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-07 nara 1R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    1,
+    5,
+    6,
+    7,
+    3,
+    2,
+    4
+   ]
+  },
+  {
+   "race": "2026-12-07 gifu 2R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    4,
+    1,
+    2,
+    6,
+    7,
+    3,
+    5
+   ]
+  },
+  {
+   "race": "2026-12-07 nara 2R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    6,
+    1,
+    4,
+    7,
+    5,
+    3
+   ]
   }
  ],
  "tracked": 4558,
- "with_result": 3655,
+ "with_result": 3682,
  "without_url": 0,
- "pending_eligible": 860
+ "pending_eligible": 870
 }
