@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07 23:31",
+ "updated": "2026-12-08 05:49",
  "failures": [
   {
    "race": "2026-12-07 tamano 1R",
@@ -7,6 +7,21 @@
     "venue": "tamano",
     "race_id": "6120261205030001",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/tamano/raceresult/61202612050300/",
+    "day_html_len": 129784,
+    "day_races": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -62,7 +77,7 @@
    ]
   }
  ],
- "tracked": 4558,
+ "tracked": 4618,
  "with_result": 3684,
  "without_url": 0,
  "pending_eligible": 874

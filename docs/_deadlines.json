@@ -1,131 +1,59 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "races": [
     {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 1,
-      "deadline": "11:00"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 2,
-      "deadline": "11:26"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 3,
-      "deadline": "11:53"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 4,
-      "deadline": "12:20"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 5,
-      "deadline": "12:47"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 6,
-      "deadline": "13:14"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 7,
-      "deadline": "13:41"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 8,
-      "deadline": "14:08"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 9,
-      "deadline": "14:36"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 10,
-      "deadline": "15:04"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 11,
-      "deadline": "15:33"
-    },
-    {
-      "venue": "wakayama",
-      "venue_name": "和歌山",
-      "race_no": 12,
-      "deadline": "16:05"
-    },
-    {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 1,
-      "deadline": "15:48"
+      "deadline": "15:50"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 2,
-      "deadline": "16:12"
+      "deadline": "16:14"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 3,
-      "deadline": "16:36"
+      "deadline": "16:38"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 4,
-      "deadline": "17:00"
+      "deadline": "17:02"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 5,
-      "deadline": "17:24"
+      "deadline": "17:26"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 6,
-      "deadline": "17:48"
+      "deadline": "17:50"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 7,
-      "deadline": "18:12"
+      "deadline": "18:14"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 8,
-      "deadline": "18:36"
+      "deadline": "18:38"
     },
     {
       "venue": "kokura",
       "venue_name": "小倉",
       "race_no": 9,
-      "deadline": "19:02"
+      "deadline": "19:03"
     },
     {
       "venue": "kokura",
@@ -146,112 +74,76 @@
       "deadline": "20:25"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 1,
-      "deadline": "08:45"
+      "deadline": "11:00"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 2,
-      "deadline": "09:05"
+      "deadline": "11:26"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 3,
-      "deadline": "09:26"
+      "deadline": "11:53"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 4,
-      "deadline": "09:47"
+      "deadline": "12:20"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 5,
-      "deadline": "10:08"
+      "deadline": "12:47"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 6,
-      "deadline": "10:29"
+      "deadline": "13:14"
     },
     {
-      "venue": "toride",
-      "venue_name": "取手",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 7,
-      "deadline": "10:50"
+      "deadline": "13:41"
     },
     {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 1,
-      "deadline": "15:58"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 2,
-      "deadline": "16:24"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 3,
-      "deadline": "16:48"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 4,
-      "deadline": "17:12"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 5,
-      "deadline": "17:36"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 6,
-      "deadline": "18:00"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
-      "race_no": 7,
-      "deadline": "18:24"
-    },
-    {
-      "venue": "tamano",
-      "venue_name": "玉野",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 8,
-      "deadline": "18:49"
+      "deadline": "14:08"
     },
     {
-      "venue": "tamano",
-      "venue_name": "玉野",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 9,
-      "deadline": "19:15"
+      "deadline": "14:36"
     },
     {
-      "venue": "tamano",
-      "venue_name": "玉野",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 10,
-      "deadline": "19:42"
+      "deadline": "15:04"
     },
     {
-      "venue": "tamano",
-      "venue_name": "玉野",
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
       "race_no": 11,
-      "deadline": "20:10"
+      "deadline": "15:33"
+    },
+    {
+      "venue": "utsunomiya",
+      "venue_name": "宇都宮",
+      "race_no": 12,
+      "deadline": "16:07"
     },
     {
       "venue": "gifu",
@@ -360,6 +252,114 @@
       "venue_name": "奈良",
       "race_no": 9,
       "deadline": "23:25"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 1,
+      "deadline": "08:45"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 2,
+      "deadline": "09:05"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 3,
+      "deadline": "09:26"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 4,
+      "deadline": "09:47"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 5,
+      "deadline": "10:08"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 6,
+      "deadline": "10:29"
+    },
+    {
+      "venue": "hofu",
+      "venue_name": "防府",
+      "race_no": 7,
+      "deadline": "10:50"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 1,
+      "deadline": "15:59"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 2,
+      "deadline": "16:25"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 3,
+      "deadline": "16:50"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 4,
+      "deadline": "17:14"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 5,
+      "deadline": "17:38"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 6,
+      "deadline": "18:02"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 7,
+      "deadline": "18:26"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 8,
+      "deadline": "18:50"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 9,
+      "deadline": "19:16"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 10,
+      "deadline": "19:42"
+    },
+    {
+      "venue": "matsusaka",
+      "venue_name": "松阪",
+      "race_no": 11,
+      "deadline": "20:10"
     }
   ]
 }
