@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-08 20:21",
+ "updated": "2026-12-08 23:25",
  "failures": [
-  {
-   "race": "2026-12-08 utsunomiya 4R",
-   "diag": {
-    "venue": "utsunomiya",
-    "race_id": "2420261208010004",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-08 kokura 1R",
    "diag": {
@@ -29,17 +20,43 @@
    }
   },
   {
-   "race": "2026-12-08 matsusaka 11R",
+   "race": "2026-12-08 gifu 1R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    2,
+    1,
+    4,
+    6,
+    5,
+    3,
+    7
+   ]
+  },
+  {
+   "race": "2026-12-08 nara 1R",
    "diag": {
-    "venue": "matsusaka",
-    "race_id": "4720261208010011",
+    "venue": "nara",
+    "race_id": "5320261206030001",
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-08 nara 2R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    2,
+    6,
+    4,
+    1,
+    7,
+    3,
+    5
+   ]
   }
  ],
  "tracked": 4618,
- "with_result": 3721,
+ "with_result": 3725,
  "without_url": 0,
- "pending_eligible": 878
+ "pending_eligible": 892
 }
