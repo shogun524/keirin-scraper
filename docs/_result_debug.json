@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 23:25",
+ "updated": "2026-12-09 05:27",
  "failures": [
   {
    "race": "2026-12-08 kokura 1R",
@@ -7,6 +7,21 @@
     "venue": "kokura",
     "race_id": "8120261207020001",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/kokura/raceresult/81202612070200/",
+    "day_html_len": 130861,
+    "day_races": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -38,6 +53,19 @@
     "venue": "nara",
     "race_id": "5320261206030001",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/nara/raceresult/53202612060300/",
+    "day_html_len": 116821,
+    "day_races": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -55,8 +83,8 @@
    ]
   }
  ],
- "tracked": 4618,
+ "tracked": 4681,
  "with_result": 3725,
  "without_url": 0,
- "pending_eligible": 892
+ "pending_eligible": 893
 }
