@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-09 05:27",
+ "updated": "2026-12-09 06:30",
  "failures": [
   {
-   "race": "2026-12-08 kokura 1R",
+   "race": "2026-12-08 kokura 10R",
    "diag": {
     "venue": "kokura",
-    "race_id": "8120261207020001",
+    "race_id": "8120261207020010",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/kokura/raceresult/81202612070200/",
-    "day_html_len": 130861,
+    "day_html_len": 130902,
     "day_races": [
      2,
      3,
@@ -22,15 +22,6 @@
      12
     ],
     "day_text_head": "",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-08 kokura 10R",
-   "diag": {
-    "venue": "kokura",
-    "race_id": "8120261207020010",
-    "primary": "skipped",
     "day_parsed": false
    }
   },
@@ -54,7 +45,7 @@
     "race_id": "5320261206030001",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/nara/raceresult/53202612060300/",
-    "day_html_len": 116821,
+    "day_html_len": 116862,
     "day_races": [
      2,
      3,
@@ -80,6 +71,16 @@
     7,
     3,
     5
+   ]
+  },
+  {
+   "race": "2026-12-08 gifu 3R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    1,
+    4,
+    3,
+    7
    ]
   }
  ],
