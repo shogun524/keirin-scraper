@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 16:20",
+ "updated": "2026-12-08 16:35",
  "failures": [
   {
    "race": "2026-12-08 utsunomiya 4R",
@@ -20,15 +20,6 @@
    }
   },
   {
-   "race": "2026-12-08 utsunomiya 12R",
-   "diag": {
-    "venue": "utsunomiya",
-    "race_id": "2420261208010012",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
    "race": "2026-12-08 kokura 2R",
    "diag": {
     "venue": "kokura",
@@ -36,10 +27,19 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-08 matsusaka 2R",
+   "diag": {
+    "venue": "matsusaka",
+    "race_id": "4720261208010002",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4618,
- "with_result": 3702,
+ "with_result": 3703,
  "without_url": 0,
  "pending_eligible": 878
 }
