@@ -155,6 +155,21 @@ def _ctx(res, info):
     return dict(r=rid, v=(C.get("venue") or {}).get(info.get("venue")))
 
 
+def _ex(rd):
+    """12/10: EXデータ(tools/k_ex.py で作った選手ごとの条件別の着数) → {車番: {...}}"""
+    try:
+        import ml_ai
+        T = ml_ai.ex_table().get("racers") or {}
+        out = {}
+        for r in rd.get("racers") or []:
+            t = T.get(ml_ai.ex_key(r) or "")
+            if t: out[str(r["car"])] = t
+        return out or None
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] EXデータ: {e}")
+        return None
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -184,12 +199,16 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info),
+            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
     C = _ctx_data()
-    return dict(date=today.isoformat(), updated=now.strftime("%H:%M"), races=races, auto=AUTO,
+    try:
+        import ml_ai; exa = ml_ai.ex_table().get("asof")
+    except Exception:  # noqa: BLE001
+        exa = None
+    return dict(date=today.isoformat(), updated=now.strftime("%H:%M"), races=races, auto=AUTO, exa=exa,
                 cxg=dict(favq=C.get("favq"), r2q=C.get("r2q"), fav_mean=C.get("fav_mean"), fav_win=C.get("fav_win"), asof=C.get("asof")) if C else None)
 
 

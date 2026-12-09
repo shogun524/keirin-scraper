@@ -819,7 +819,7 @@ def predict_race(racers, line_prediction_text, settings=None, venue_slug=None,
     if s.get("use_ml", True):
         try:
             import ml_ai
-            ml_p1, ml_p3 = ml_ai.predict(racers, line_prediction_text, venue_slug)
+            ml_p1, ml_p3 = ml_ai.predict(racers, line_prediction_text, venue_slug, race_title)
         except Exception as _e:  # noqa: BLE001
             print(f"[WARN] 機械学習AIを使えませんでした: {_e}")
     if ml_p1:
@@ -886,7 +886,7 @@ def predict_race(racers, line_prediction_text, settings=None, venue_slug=None,
 
     return {
         "ml": bool(ml_p1),
-        "ml_ctx": [line_prediction_text, venue_slug],   # 12/7: win_fix.py(1着率の補正)が機械学習AIを呼ぶ用
+        "ml_ctx": [line_prediction_text, venue_slug, race_title],   # 12/7: win_fix.py(1着率の補正)が機械学習AIを呼ぶ用
         "rows": rows,
         "top": top,
         "second_candidates": second_candidates[:5],

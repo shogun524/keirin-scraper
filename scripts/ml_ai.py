@@ -47,8 +47,8 @@ def _num(x, d=np.nan):
         return d
 
 
-def features(racers, line_text, venue_slug=None):
-    """racers(model.predict_race と同じ形)から特徴量の表(1行1選手)"""
+def features(racers, line_text, venue_slug=None, title=None):
+    """racers(model.predict_race と同じ形)から特徴量の表(1行1選手)。title はレース名(EXデータのレース種別に使う)"""
     import model
     lm = model.parse_line_prediction_text(line_text or "") or {}
     rows = []
@@ -97,7 +97,67 @@ def features(racers, line_text, venue_slug=None):
     D["race_cls"] = 4 if (D["cls"] == 4).all() else (1 if (D["cls"] <= 1).mean() >= 0.5 else 2)
     D["venue"] = VENUES.index(venue_slug) if venue_slug in VENUES else -1
     _pre_feats(D, racers)
+    if any(c.startswith("ex_") for c in (_load("win").feature_name() if _load("win") else [])):   # EXデータはモデルが使うときだけ
+        try:
+            _ex_feats(D, racers, venue_slug, title)
+        except Exception as e:  # noqa: BLE001
+            print("[WARN] EXデータ:", e)
     return D
+
+
+# 12/10: EXデータ(tools/k_ex.py。WINTICKETのEXデータを自前の過去データで作り直したもの)。選手ごとの条件別の着数 → scripts/k_ex.json
+#   AIに入れて2026年4月〜で確認: 1着の対数損失 1.4497→1.4492、3着内AUC 0.7761→0.7754 でほぼ変わらないので、今はサイトの表示だけ
+B333 = {"maebashi", "odawara", "ito", "nara", "toyama", "matsudo", "hofu"}; B500 = {"omiya", "utsunomiya", "kochi"}
+SLOT = {}   # run_daily.py が入れる: {場: その日の1Rの締切(時)}。無いときはデイ扱い
+_EX = {}
+
+
+def ex_table():
+    if "t" not in _EX:
+        p = os.path.join(HERE, "k_ex.json")
+        _EX["t"] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    return _EX["t"]
+
+
+def rtype(t):
+    t = str(t or "")
+    if "準" in t: return "準決勝"
+    if "決勝" in t: return "決勝"
+    if "予" in t: return "予選"
+    if t.startswith("初特") or "初日特選" in t or "特秀" in t or "ドリーム" in t or "特別優秀" in t: return "シード戦"
+    return "敗者戦"
+
+
+def ex_key(r):
+    import re as _re
+    try: return _re.sub(r"\s", "", str(r.get("name") or "")) + "_" + str(int(float(r.get("period"))))
+    except (TypeError, ValueError): return None
+
+
+def _ex_feats(D, racers, venue_slug, title):
+    T = (ex_table().get("racers") or {})
+    if not T:
+        return
+    R = {int(r["car"]): r for r in racers}
+    h = SLOT.get(venue_slug)
+    slot = "デイ" if h is None else ("モーニング" if h < 9.6 else "ミッドナイト" if h >= 20 else "ナイター" if h >= 14 else "デイ")
+    bank = "333" if venue_slug in B333 else "500" if venue_slug in B500 else "400"
+    K = 8.0; rows = []
+    for _, d in D.iterrows():
+        t = T.get(ex_key(R.get(int(d["car"]), {})) or "", {})
+        pos = "単騎" if d["lsize"] <= 1 else ("先頭" if d["lpos"] == 1 else "番手" if d["lpos"] == 2 else "3番手以降")
+        allc = [sum(v[i] for v in (t.get("pos") or {}).values()) for i in range(4)]; n = sum(allc)
+        bw = (allc[0] + 1) / (n + 7); bt = (sum(allc[:3]) + 3) / (n + 7)
+        v = {}
+        for c, val in (("pos", pos), ("rt", rtype(title)), ("bank", bank), ("slot", slot)):
+            x = (t.get(c) or {}).get(val) or [0, 0, 0, 0]; m = sum(x)
+            v[f"ex_{c}_n"] = m; v[f"ex_{c}_wd"] = (x[0] + K * bw) / (m + K) - bw; v[f"ex_{c}_t3d"] = (sum(x[:3]) + K * bt) / (m + K) - bt
+        a = t.get("lead") or [0, 0]; b = t.get("led") or [0, 0]
+        v["ex_chigiri"] = (a[0] + 0.6) / (a[1] + 2); v["ex_chigirare"] = (b[0] + 0.6) / (b[1] + 2)
+        rows.append(v)
+    X = pd.DataFrame(rows, index=D.index)
+    for k in X.columns: D[k] = X[k]
+    for c in ["ex_pos_wd", "ex_pos_t3d"]: D[c + "_rk"] = D[c].rank(ascending=False, method="min")
 
 
 # 12/6夜: 直前にわかる情報の指数(今場所・前場所・前々場所の着順、調子指数、落車、コメント)。
@@ -174,14 +234,16 @@ def _load(name):
     return _MODELS[name]
 
 
-def predict(racers, line_text, venue_slug=None):
+def predict(racers, line_text, venue_slug=None, title=None):
     """→ (1着率 {車番: p}, 3着内率 {車番: p})。モデルが無ければ (None, None)"""
     mw, m3 = _load("win"), _load("top3")
     if mw is None:
         return None, None
-    D = features(racers, line_text, venue_slug)
+    D = features(racers, line_text, venue_slug, title)
     if D.empty:
         return None, None
+    for c in mw.feature_name():
+        if c not in D: D[c] = np.nan
     X = D[mw.feature_name()].astype(float)   # モデルが覚えている特徴量の順に(古いモデルでも新しいモデルでも動く)
     sw = mw.predict(X, raw_score=True)
     e = np.exp(sw - sw.max())

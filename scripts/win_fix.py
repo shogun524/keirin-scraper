@@ -29,11 +29,12 @@ def ratios(result, racers, odds):
     if m is None or not odds:
         return None
     import ml_ai
-    line_text, venue = (result.get("ml_ctx") or ["", None])[:2]
-    D = ml_ai.features(racers, line_text, venue)
+    ctx = (result.get("ml_ctx") or ["", None]) + [None]
+    line_text, venue, title = ctx[0], ctx[1], ctx[2]
+    D = ml_ai.features(racers, line_text, venue, title)
     if D.empty:
         return None
-    p1, p3 = ml_ai.predict(racers, line_text, venue)
+    p1, p3 = ml_ai.predict(racers, line_text, venue, title)
     if not p1:
         return None
     inv = {}

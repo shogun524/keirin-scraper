@@ -389,6 +389,15 @@ def main():
 
     ai_keshi_map = {}
     all_race_data = []
+    try:   # 12/10: EXデータの時間帯(その場のその日の1Rの締切時刻)
+        import ml_ai
+        for race in races:
+            v, dl = race["race_info"]["venue"], race["race_info"].get("deadline") or ""
+            if ":" in dl:
+                h = int(dl.split(":")[0]) + int(dl.split(":")[1]) / 60
+                ml_ai.SLOT[v] = min(ml_ai.SLOT.get(v, 99), h)
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 時間帯: {e}")
     for race in races:
         try:
             result = predict_race(
@@ -482,7 +491,7 @@ def main():
                     row["comment"] = br["comments"].get(str(row["car"]), "")
         info["ai_keshi"] = ai_keshi(result)
         ai_keshi_map[f'{info["venue"]}:{info["race_no"]}'] = info["ai_keshi"]
-        all_race_data.append({"race_info": race["race_info"], "prediction": result, "url": race.get("url")})
+        all_race_data.append({"race_info": race["race_info"], "prediction": result, "url": race.get("url"), "racers": race.get("racers")})
 
     # AI推奨の組(消し目)を保存: 買うべきレース(wt_picks.py)が次の更新で穴目・ルールから外すのに使う
     try:
