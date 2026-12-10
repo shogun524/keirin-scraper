@@ -155,6 +155,26 @@ def _ctx(res, info):
     return dict(r=rid, v=(C.get("venue") or {}).get(info.get("venue")))
 
 
+def _axis(rd, res, j):
+    """12/11: 本命(1着率1位)が軸向きなら1(tools/k_axis.py)。
+    本命の最近の調子(今場所・前場所の3着内率 − ふだんの3着内率)が +0.023 未満 = 調子が上がっていないときは軸向き。
+    2026年7〜11月(約1万レース、AIの再現)で、おすすめの回収率 80.7%→81.7%、的中 43.7%→47.6%(5か月中4か月で同じか上)"""
+    try:
+        import ml_ai
+        p1 = {}
+        for a, b, c, p, _ in j: p1[a] = p1.get(a, 0) + p
+        if not p1: return None
+        f = max(p1, key=p1.get)
+        ctx = (res.get("ml_ctx") or ["", None]) + [None]
+        D = ml_ai.features(rd.get("racers") or [], ctx[0], ctx[1], ctx[2])
+        v = D.loc[D["car"] == f, "form_t3"]
+        if not len(v) or v.iloc[0] != v.iloc[0]: return None
+        return 1 if float(v.iloc[0]) < 0.023 else 0
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 軸向き: {e}")
+        return None
+
+
 def _ex(rd):
     """12/10: EXデータ(tools/k_ex.py で作った選手ごとの条件別の着数) → {車番: {...}}"""
     try:
@@ -199,7 +219,7 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd),
+            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
