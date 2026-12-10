@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10 06:47",
+ "updated": "2026-12-10 10:43",
  "failures": [
   {
-   "race": "2026-12-09 kokura 9R",
+   "race": "2026-12-09 kokura 11R",
    "diag": {
     "venue": "kokura",
-    "race_id": "8120261207030009",
+    "race_id": "8120261207030011",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/kokura/raceresult/81202612070300/",
     "day_html_len": 137188,
@@ -22,15 +22,6 @@
      12
     ],
     "day_text_head": "",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-09 kokura 11R",
-   "diag": {
-    "venue": "kokura",
-    "race_id": "8120261207030011",
-    "primary": "skipped",
     "day_parsed": false
    }
   },
@@ -63,10 +54,19 @@
     1,
     4
    ]
+  },
+  {
+   "race": "2026-12-10 odawara 6R",
+   "diag": {
+    "venue": "odawara",
+    "race_id": "3620261210010006",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4774,
- "with_result": 3782,
+ "with_result": 3793,
  "without_url": 0,
- "pending_eligible": 899
+ "pending_eligible": 900
 }
