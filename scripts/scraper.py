@@ -336,6 +336,11 @@ def _is_gear(t):
     return bool(re.match(r"^[3-4]\.\d{2}$", t))
 
 
+PREFS = {"北海道", "青森", "岩手", "宮城", "秋田", "山形", "福島", "茨城", "栃木", "群馬", "埼玉", "千葉", "東京", "神奈川", "新潟", "富山", "石川", "福井",
+         "山梨", "長野", "岐阜", "静岡", "愛知", "三重", "滋賀", "京都", "大阪", "兵庫", "奈良", "和歌山", "鳥取", "島根", "岡山", "広島", "山口", "徳島",
+         "香川", "愛媛", "高知", "福岡", "佐賀", "長崎", "熊本", "大分", "宮崎", "鹿児島", "沖縄"}
+
+
 def _extract_age_period_rank(t):
     m = re.search(rf"(\d{{1,2}})\s*/\s*(\d{{2,3}})(?:\s*/\s*({_RANK_RE}))?", t, re.IGNORECASE)
     if not m:
@@ -396,7 +401,10 @@ def parse_racer_tokens(full_text):
                 if _is_kanji(t) and not _is_rank(t) and not _is_tactic(t):
                     next_tok = tokens[pos + 1] if pos + 1 < n else None
                     next_ap = _extract_age_period_rank(next_tok) if next_tok else None
-                    if len(t) == 1 and next_ap:
+                    # 12/11: 1文字は「府県名の断片」のときだけ(次の年齢/期別の前の文字とつないで府県名になるとき)。
+                    #   名前が1文字の選手(勝俣 亮 など)が苗字だけになっていたのを直す
+                    mnext = re.match(r"^([^\d/]+)", next_tok) if next_ap else None
+                    if len(t) == 1 and next_ap and name_parts and (t + (mnext.group(1) if mnext else "")) in PREFS:
                         pref_frag += t
                         pos += 1  # 府県名の1文字断片
                     else:
