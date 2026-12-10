@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 22:56",
+ "updated": "2026-12-11 05:50",
  "failures": [
   {
    "race": "2026-12-10 nagoya 9R",
@@ -7,6 +7,21 @@
     "venue": "nagoya",
     "race_id": "4220261210010009",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/nagoya/raceresult/42202612100100/",
+    "day_html_len": 130890,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -16,6 +31,22 @@
     "venue": "matsudo",
     "race_id": "3120261210010001",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/matsudo/raceresult/31202612100100/",
+    "day_html_len": 136865,
+    "day_races": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -25,6 +56,22 @@
     "venue": "sasebo",
     "race_id": "8520261210010012",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/sasebo/raceresult/85202612100100/",
+    "day_html_len": 142055,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -55,8 +102,8 @@
    ]
   }
  ],
- "tracked": 4774,
+ "tracked": 4848,
  "with_result": 3853,
  "without_url": 0,
- "pending_eligible": 917
+ "pending_eligible": 921
 }
