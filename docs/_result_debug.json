@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-12 19:15",
+ "updated": "2026-12-12 20:15",
  "failures": [
-  {
-   "race": "2026-12-12 nagoya 1R",
-   "error": "着順が壊れて見えるため記録しない",
-   "cars": [
-    4,
-    1,
-    7
-   ]
-  },
-  {
-   "race": "2026-12-12 nagoya 2R",
-   "diag": {
-    "venue": "nagoya",
-    "race_id": "4220261210030002",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-12 nagoya 9R",
    "error": "着順が壊れて見えるため記録しない",
@@ -49,10 +31,28 @@
     6,
     4
    ]
+  },
+  {
+   "race": "2026-12-12 matsudo 11R",
+   "diag": {
+    "venue": "matsudo",
+    "race_id": "3120261210030011",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-12 maebashi 11R",
+   "diag": {
+    "venue": "maebashi",
+    "race_id": "2220261211020011",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 4931,
- "with_result": 3955,
+ "with_result": 3959,
  "without_url": 0,
- "pending_eligible": 952
+ "pending_eligible": 953
 }
