@@ -1124190,7 +1124190,7 @@
   },
   "attempts": 0,
   "parser_v": 5,
-  "res_at": "2026-12-13 09:58"
+  "res_at": "2026-12-13 10:07"
  },
  "2026-12-13_tachikawa_2": {
   "date": "2026-12-13",
@@ -1124433,7 +1124433,7 @@
   },
   "attempts": 0,
   "parser_v": 5,
-  "res_at": "2026-12-13 09:58"
+  "res_at": "2026-12-13 10:07"
  },
  "2026-12-13_tachikawa_3": {
   "date": "2026-12-13",
@@ -1124875,9 +1124875,24 @@
     60.7
    ]
   ],
-  "result": null,
-  "attempts": 1,
-  "parser_v": 5
+  "result": {
+   "finish_order": [
+    2,
+    1,
+    4,
+    7
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "winner_kimarite": null
+  },
+  "attempts": 0,
+  "parser_v": 5,
+  "res_at": "2026-12-13 10:07"
  },
  "2026-12-13_tachikawa_5": {
   "date": "2026-12-13",
