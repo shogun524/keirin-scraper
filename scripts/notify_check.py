@@ -83,12 +83,43 @@ def konsen(R):
     return dict(L=out, n10=n10) if out else None
 
 
+def kaya(R):
+    """12/15: 人気が怪しい(ui_page.html の kayaOf と同じ判定)。A 人気1位か◎がラインの先頭で番手の人気3%以下、B ◎なのに人気3位以下"""
+    J = R.get("j") or []
+    q, S, n = {}, 0.0, 0
+    for x in J:
+        if len(x) > 4 and x[4] and x[4] > 0:
+            q[x[0]] = q.get(x[0], 0) + 1 / x[4]; S += 1 / x[4]; n += 1
+    if not S or n < len(J) * 0.6:
+        return None
+    q = {k: v / S for k, v in q.items()}
+    rk = sorted(q, key=q.get, reverse=True); fav = rk[0]
+    names = {c[0]: c[1] for c in (R.get("cars") or [])}
+    out = []
+    for e in R.get("ent") or []:
+        c = e["c"]; is_fav = c == fav; is_hon = e.get("mk") == "◎"
+        if not (is_fav or is_hon):
+            continue
+        ln = next((L for L in (R.get("nr") or []) if c in L), [c])
+        r = rk.index(c) + 1 if c in rk else 9
+        if len(ln) >= 2 and ln[0] == c and q.get(ln[1], 0) <= 0.03:
+            out.append(f"⚠{c}番 {names.get(c, '')} {'人気1位' if is_fav else '予想印◎'}{'(鉄板)' if q.get(c, 0) >= 0.5 else ''} 人気{q.get(c, 0)*100:.0f}%なのに番手{ln[1]}番の人気{q.get(ln[1], 0)*100:.0f}%(後ろが弱い)")
+        if is_hon and r >= 3:
+            out.append(f"⚠{c}番 {names.get(c, '')} 予想印◎なのに人気{r}位")
+    return out or None
+
+
 def send_alert(race, R, X):
     """混戦の狙い目の通知(ボートと同じトピックに送る)"""
     if not NTFY_URL:
         return False
-    lines = [f"🎯競輪 混戦の狙い目(1着人気10%以上が{X['n10']}人)"]
-    for z in X["L"]:
+    lines = []
+    K = kaya(R)
+    if K:
+        lines.append("⚠競輪 人気が怪しい"); lines += K
+    if X:
+        lines.append(f"🎯競輪 混戦の狙い目(1着人気10%以上が{X['n10']}人)")
+    for z in (X or {}).get("L", []):
         lines.append(f"{z['c']}番 {z['nm']} 人気{z['q']*100:.0f}% 逃げ・ライン先頭(番手{z['ban']}番)\n2車単 {z['t2']} / 3連単{len(z['t3'])}点 {' '.join(z['t3'])}")
     body = "\n".join(lines)
     title = f"{race['venue_name']} {race['race_no']}R deadline {race['deadline']}"
@@ -186,7 +217,7 @@ def main():
     for r in targets:
         R = A.get(f"{r['venue']}_{int(r['race_no'])}")
         X = konsen(R) if R else None
-        if not X:
+        if not X and not (R and kaya(R)):
             sent_set.add(r["key"]); any_sent = True
             continue
         if send_alert(r, R, X):
