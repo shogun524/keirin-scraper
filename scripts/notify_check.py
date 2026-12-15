@@ -112,6 +112,30 @@ def kaya(R):
     return out or None
 
 
+def kg_ana(R):
+    """12/15: 重賞の穴(ui_page.html の kgAna と同じ判定)。重賞で、ラインの先頭が1着の人気30%以上のとき、その後ろで人気3%以下の選手は3着に残りやすい"""
+    if str(R.get("gr") or "") not in ("G1", "G2", "G3", "GP"):
+        return None
+    J = R.get("j") or []
+    q, S, n = {}, 0.0, 0
+    for x in J:
+        if len(x) > 4 and x[4] and x[4] > 0:
+            q[x[0]] = q.get(x[0], 0) + 1 / x[4]; S += 1 / x[4]; n += 1
+    if not S or n < len(J) * 0.6:
+        return None
+    q = {k: v / S for k, v in q.items()}; fav = max(q, key=q.get)
+    names = {c[0]: c[1] for c in (R.get("cars") or [])}
+    out = []
+    for L in R.get("nr") or []:
+        if len(L) < 2 or q.get(L[0], 0) < 0.30:
+            continue
+        for c in L[1:]:
+            if c == fav or q.get(c, 0) > 0.03:
+                continue
+            out.append(f"🎯{c}番 {names.get(c, '')} 人気{q.get(c, 0)*100:.0f}%: {L[0]}番(人気{q.get(L[0], 0)*100:.0f}%)のラインの{L.index(c)+1}番目。3着の候補")
+    return out or None
+
+
 def send_alert(race, R, X):
     """混戦の狙い目の通知(ボートと同じトピックに送る)"""
     if not NTFY_URL:
@@ -120,6 +144,9 @@ def send_alert(race, R, X):
     K = kaya(R)
     if K:
         lines.append("⚠競輪 人気が怪しい"); lines += K
+    GA = kg_ana(R)
+    if GA:
+        lines.append("🎯競輪 重賞の穴(強い先行の後ろが3着に残る)"); lines += GA
     if X:
         lines.append(f"🎯競輪 混戦の狙い目(1着人気10%以上が{X['n10']}人)")
     for z in (X or {}).get("L", []):
@@ -220,7 +247,7 @@ def main():
     for r in targets:
         R = A.get(f"{r['venue']}_{int(r['race_no'])}")
         X = konsen(R) if R else None
-        if not X and not (R and kaya(R)):
+        if not X and not (R and (kaya(R) or kg_ana(R))):
             sent_set.add(r["key"]); any_sent = True
             continue
         if send_alert(r, R, X):
