@@ -140,6 +140,25 @@ def kg_ana(R):
     return out or None
 
 
+def send_lines(race, R, lines):
+    """判定の文をボートと同じトピックに送る"""
+    if not NTFY_URL:
+        return False
+    title = f"{race['venue']} {race['race_no']}R deadline {race['deadline']}"
+    headers = {"Title": title.encode("ascii", "ignore").decode() or "keirin", "Tags": "bicyclist"}
+    if PAGES_BASE_URL:
+        headers["Click"] = f"{PAGES_BASE_URL.rstrip('/')}/index.html#k={R.get('k')}"
+    body = f"競輪 {race['venue_name']} {race['race_no']}R 締切{race['deadline']}(あと約{race['mins']}分)\n" + "\n".join(lines)
+    req = urllib.request.Request(NTFY_URL, data=body.encode("utf-8"), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            print(f"[INFO] 通知送信: {title} (status={resp.status})")
+        return True
+    except Exception as e:
+        print(f"[WARN] 通知送信に失敗しました: {e}")
+        return False
+
+
 def send_alert(race, R, X):
     """混戦の狙い目の通知(ボートと同じトピックに送る)"""
     if not NTFY_URL:
@@ -242,19 +261,26 @@ def main():
 
     print(f"[INFO] 現在時刻 {now.strftime('%H:%M')} JST / 通知対象レース {len(targets)} 件")
 
-    # 12/15: 締切だけの通知はやめ、「混戦の狙い目」があるレースだけ送る(aite_data.json の判定)
+    # 12/15: 締切だけの通知はやめ、判定(ページと同じ ui_page.html の kAlertLines を node で呼ぶ)が出たレースだけ送る
+    import subprocess
+    here = os.path.dirname(os.path.abspath(__file__))
+    try:
+        out = subprocess.run(["node", os.path.join(here, "k_alerts.js"), os.path.join(here, "ui_page.html"), AITE_PATH], capture_output=True, text=True, timeout=60)
+        AL = json.loads(out.stdout or "{}")
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 判定の呼び出し: {e}"); AL = {}
     try:
         A = {R["k"]: R for R in json.load(open(AITE_PATH, encoding="utf-8")).get("races", [])}
-    except Exception as e:  # noqa: BLE001
-        print(f"[WARN] aite_data.json: {e}"); A = {}
+    except Exception:  # noqa: BLE001
+        A = {}
     any_sent = False
     for r in targets:
-        R = A.get(f"{r['venue']}_{int(r['race_no'])}")
-        X = konsen(R) if R else None
-        if not X and not (R and (kaya(R) or kg_ana(R))):
+        key = f"{r['venue']}_{int(r['race_no'])}"
+        L = AL.get(key)
+        if not L:
             sent_set.add(r["key"]); any_sent = True
             continue
-        if send_alert(r, R, X):
+        if send_lines(r, A.get(key) or {"k": key}, L):
             sent_set.add(r["key"])
             any_sent = True
 
