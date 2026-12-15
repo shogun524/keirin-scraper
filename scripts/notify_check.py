@@ -133,6 +133,10 @@ def kg_ana(R):
             if c == fav or q.get(c, 0) > 0.03:
                 continue
             out.append(f"🎯{c}番 {names.get(c, '')} 人気{q.get(c, 0)*100:.0f}%: {L[0]}番(人気{q.get(L[0], 0)*100:.0f}%)のラインの{L.index(c)+1}番目。3着の候補")
+    # 12/15: 重賞の1着候補 = 人気1位が40%未満のときの人気2位(1着 24.4%／25.1%、人気 22.8%／22.5%)
+    rk = sorted(q, key=q.get, reverse=True)
+    if len(rk) >= 2 and q[rk[0]] < 0.40:
+        out.insert(0, f"🎯1着候補 {rk[1]}番 {names.get(rk[1], '')} 人気2位{q[rk[1]]*100:.0f}%(人気1位が{q[rk[0]]*100:.0f}%と抜けていない)")
     return out or None
 
 
