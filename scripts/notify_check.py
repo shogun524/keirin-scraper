@@ -47,6 +47,64 @@ def minutes_until(deadline_str, now):
     return deadline_minutes - now_minutes
 
 
+AITE_PATH = os.path.join(DOCS_DIR, "aite_data.json")
+
+
+def konsen(R):
+    """12/15: 混戦の狙い目(ui_page.html の kxOf と同じ判定)。1着の人気10%以上が4人以上のレースで、
+    人気1位ではない・自分も人気10%以上・逃げ・3人以上のラインの先頭・予想印◎でも得点1位でもない選手。
+    2025年7月〜2026年11月(約3.8万レース)で 1着 19.2%／19.4%(人気 16.3%)、2車単 狙い目→番手 回収89%／89%"""
+    J = R.get("j") or []
+    q, S, n = {}, 0.0, 0
+    for x in J:
+        if len(x) > 4 and x[4] and x[4] > 0:
+            q[x[0]] = q.get(x[0], 0) + 1 / x[4]; S += 1 / x[4]; n += 1
+    if not S or n < len(J) * 0.6:
+        return None
+    q = {k: v / S for k, v in q.items()}
+    n10 = sum(1 for v in q.values() if v >= 0.10)
+    if n10 < 4:
+        return None
+    fav = max(q, key=q.get)
+    ent = R.get("ent") or []
+    top = max([e.get("sc") or 0 for e in ent] or [0])
+    names = {c[0]: c[1] for c in (R.get("cars") or [])}
+    rk = sorted(q, key=q.get, reverse=True)
+    out = []
+    for e in ent:
+        c = e["c"]
+        ln = next((L for L in (R.get("nr") or []) if c in L), [c])
+        if c == fav or q.get(c, 0) < 0.10 or e.get("tac") != "逃" or len(ln) < 3 or ln[0] != c or e.get("mk") == "◎" or (e.get("sc") or 0) >= top:
+            continue
+        ban = ln[1]
+        pt = [ban] + [x for x in rk if x not in (c, ban)][:3]
+        t3 = [f"{c}-{a}-{b}" for a in pt for b in pt if a != b]
+        out.append(dict(c=c, nm=names.get(c, ""), q=q.get(c, 0), ban=ban, t2=f"{c}-{ban}", t3=t3))
+    return dict(L=out, n10=n10) if out else None
+
+
+def send_alert(race, R, X):
+    """混戦の狙い目の通知(ボートと同じトピックに送る)"""
+    if not NTFY_URL:
+        return False
+    lines = [f"🎯競輪 混戦の狙い目(1着人気10%以上が{X['n10']}人)"]
+    for z in X["L"]:
+        lines.append(f"{z['c']}番 {z['nm']} 人気{z['q']*100:.0f}% 逃げ・ライン先頭(番手{z['ban']}番)\n2車単 {z['t2']} / 3連単{len(z['t3'])}点 {' '.join(z['t3'])}")
+    body = "\n".join(lines)
+    title = f"{race['venue_name']} {race['race_no']}R deadline {race['deadline']}"
+    headers = {"Title": title.encode("ascii", "ignore").decode() or "keirin", "Tags": "bicyclist"}
+    if PAGES_BASE_URL:
+        headers["Click"] = f"{PAGES_BASE_URL.rstrip('/')}/index.html#k={R['k']}"
+    req = urllib.request.Request(NTFY_URL, data=(f"{race['venue_name']} {race['race_no']}R 締切{race['deadline']}(あと約{race['mins']}分)\n" + body).encode("utf-8"), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            print(f"[INFO] 通知送信: {title} (status={resp.status})")
+        return True
+    except Exception as e:
+        print(f"[WARN] 通知送信に失敗しました: {e}")
+        return False
+
+
 def send_notification(race):
     if not NTFY_URL:
         print("[WARN] NTFY_TOPIC が設定されていないため通知をスキップします。")
@@ -119,9 +177,19 @@ def main():
 
     print(f"[INFO] 現在時刻 {now.strftime('%H:%M')} JST / 通知対象レース {len(targets)} 件")
 
+    # 12/15: 締切だけの通知はやめ、「混戦の狙い目」があるレースだけ送る(aite_data.json の判定)
+    try:
+        A = {R["k"]: R for R in json.load(open(AITE_PATH, encoding="utf-8")).get("races", [])}
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] aite_data.json: {e}"); A = {}
     any_sent = False
     for r in targets:
-        if send_notification(r):
+        R = A.get(f"{r['venue']}_{int(r['race_no'])}")
+        X = konsen(R) if R else None
+        if not X:
+            sent_set.add(r["key"]); any_sent = True
+            continue
+        if send_alert(r, R, X):
             sent_set.add(r["key"])
             any_sent = True
 

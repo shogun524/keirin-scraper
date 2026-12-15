@@ -37,9 +37,9 @@ jobs:
         env:
           # ここを他人に推測されにくいランダムな文字列に変更してください
           # （ntfy.shはトピック名を知っていれば誰でも購読・送信できる公開サービスのため）
-          NTFY_TOPIC: "keirin-alert-CHANGE-ME-8f3ac2b1"
+          NTFY_TOPIC: "boatai-a81cd01be9"   # 12/15: ボートと同じトピック(混戦の狙い目だけ送る)
           # GitHub PagesのURL（通知をタップした時に開くリンク用。任意）
-          PAGES_BASE_URL: "https://YOUR_USERNAME.github.io/YOUR_REPO"
+          PAGES_BASE_URL: "https://shogun524.github.io/keirin-scraper"
         run: python notify_check.py
 
       - name: 送信済み記録をコミット
