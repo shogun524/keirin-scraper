@@ -23,6 +23,19 @@ import nk_api  # noqa: E402
 MARK_INT = {"◎": 1, "○": 2, "〇": 2, "▲": 3, "△": 4, "×": 5, "注": 5}
 
 
+def _grade_from_name(name):
+    """12/15: 開催名からグレードを読む(netkeirin はグレードを持っていないため)。「(GⅢ)」「ＧⅠ」「G2」「KEIRINグランプリ」など。見つからなければ None"""
+    import re, unicodedata
+    t = unicodedata.normalize("NFKC", str(name or "")).upper()
+    t = re.sub(r"G\s*(III|II|I)(?![A-Z])", lambda m: "G" + str(len(m.group(1))), t)
+    if "グランプリ" in t and "KEIRIN" in t: return "GP"
+    m = re.search(r"G\s*([123])(?![0-9])", t)
+    if m: return "G" + m.group(1)
+    if re.search(r"F\s*1(?![0-9])", t): return "F1"
+    if re.search(r"F\s*2(?![0-9])", t): return "F2"
+    return None
+
+
 def winticket_ok():
     """winticket が読めるか(読めるなら今までどおり winticket を使う)"""
     import requests
@@ -122,7 +135,7 @@ def todays_races(today):
             O = {"trifecta": [], "quinellaPlace": []}
         R = to_R(race, nkr)
         slug = info["venue"]
-        c = dict(venue=nkr["venue"], name=nkr.get("name") or "", grade=None, slug=slug, cup=nkr["race_id"][:10])
+        c = dict(venue=nkr["venue"], name=nkr.get("name") or "", grade=_grade_from_name(nkr.get("name") or ""), slug=slug, cup=nkr["race_id"][:10])
         out.append((c, n, f"nk:{nkr['race_id']}:{slug}", R, O))
     print(f"[INFO] 代わりのデータ元(Kドリームス+netkeirin)で {len(out)} レース")
     return out
