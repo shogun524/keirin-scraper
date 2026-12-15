@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 11:09",
+ "updated": "2026-12-16 07:47",
  "failures": [
   {
    "race": "2026-12-12 shizuoka 4R",
@@ -8,7 +8,7 @@
     "race_id": "3820261212010004",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/shizuoka/raceresult/38202612120100/",
-    "day_html_len": 117707,
+    "day_html_len": 117687,
     "day_races": [
      1,
      2,
@@ -45,6 +45,17 @@
     "venue": "tachikawa",
     "race_id": "2820261213010003",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/tachikawa/raceresult/28202612130100/",
+    "day_html_len": 105656,
+    "day_races": [
+     1,
+     2,
+     4,
+     5,
+     6,
+     7
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -59,8 +70,8 @@
    ]
   }
  ],
- "tracked": 5003,
- "with_result": 3981,
+ "tracked": 5075,
+ "with_result": 4027,
  "without_url": 0,
- "pending_eligible": 958
+ "pending_eligible": 976
 }

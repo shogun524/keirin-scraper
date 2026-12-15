@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>松阪競輪 AI予想 2026年12月16日</title>
+<style>
+  :root{
+    --board:#0f2018; --board2:#1a3226; --paper:#faf6ec; --paper2:#f1ead4;
+    --ink:#182420; --ink-soft:#5c6b60; --line:#ddd2ae; --gold:#c69a4e;
+    --pine:#2f6b4f; --brick:#a8402f; --slate:#3a6486;
+    /* 旧変数名のエイリアス（既存CSSルールとの互換性維持のため） */
+    --navy:var(--board); --navy2:var(--board2); --border:var(--line);
+  }
+  *{box-sizing:border-box;}
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif; }
+  .num{ font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+  header{ background:linear-gradient(155deg,var(--board),var(--board2)); color:#fff; padding:20px 18px 0; }
+  header .top-row{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  header h1{ margin:0; font-size:20px; font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif; font-weight:700; letter-spacing:.02em; }
+  header h1 a{ border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px; }
+  header .date{ color:var(--gold); font-size:12.5px; font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif; }
+  header p{ margin:7px 0 0; color:#bcc9bf; font-size:12.5px; }
+  header p.tagline{ color:#a9bcae; }
+  header nav.top-nav{ margin-top:8px; display:flex; flex-wrap:wrap; gap:4px 14px; }
+  header nav.top-nav a{ font-size:12px; color:#cdd9ce; border-bottom:1px solid rgba(255,255,255,.3); }
+  .gate-stripe{ display:flex; height:5px; margin-top:16px; }
+  .gate-stripe span{ flex:1; }
+  a{ color:inherit; text-decoration:none; }
+  footer{ text-align:center; color:var(--ink-soft); font-size:11px; padding:26px 14px 30px; line-height:1.7; }
+.tg{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:9px;margin-left:3px;white-space:nowrap}.tg-ok{background:#E3F1E6;color:#2E7D46}.tg-warn{background:#FFF1D6;color:#9A6400}.tg-ng{background:#FBE3E1;color:#B0433A}.tg-push{background:#E3ECFB;color:#1E5FA8}.aimk{font-weight:900;color:#C8402A;margin-right:2px}.mmv{font-size:11px;color:#777;white-space:nowrap}.fb{margin:8px 0;padding:8px 10px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:13px}.fb-buy{margin:6px 0;padding:6px 8px;background:#F4FAF5;border:1px solid #CFE6D5;border-radius:6px;line-height:1.7}.fm{margin:4px 0}.fm-head{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 40px;font-size:11px;color:#777}.fm-row{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 40px;align-items:center;padding:3px 0;border-bottom:1px dashed #ddd}.fm-c{display:flex;flex-wrap:wrap;gap:2px}.fm-c .car{width:22px;height:22px;line-height:22px;font-size:12px}.fm-a{color:#999;text-align:center}.fm-n{font-size:11px;color:#555;text-align:right}.fb-h{font-weight:800;font-size:13px}.fb-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:3px 0}.fb-row span{width:30px;font-size:12px;color:#555}.fb-b{width:32px;height:32px;border-radius:50%;border:2px solid #ccc;background:#fff;font-weight:800;cursor:pointer}.fb-b.on{background:var(--bg);color:var(--fg);border-color:#333}.fb-out{margin:6px 0;line-height:1.7}.fb-list span{display:inline-block;margin:1px 4px 1px 0;font-size:11.5px;color:#555}.fb-list .good{color:#2E7D46;font-weight:700}.fb-t{font-size:12px;border-collapse:collapse}.fb-t td,.fb-t th{padding:2px 6px;border-bottom:1px solid #eee}.fb-two{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}.fb-two ol{margin:2px 0;padding-left:18px}.sumbox{margin:6px 0;padding:8px 10px;border:2px solid #C8402A33;border-radius:8px;background:#fff;font-size:13px;line-height:1.8}.sumbox .st{font-size:11px;color:#777}.rt-ai{font-size:10.5px;color:#999;white-space:nowrap}.ds-svg{width:100%;max-width:520px;display:block;margin:4px auto}.ds-cap{font-size:12px;color:#666}.ds-btns{display:flex;gap:8px;justify-content:center}.ds-btns button{padding:5px 14px;border:1px solid #ccc;border-radius:16px;background:#fff;font-weight:700}.ds-res{font-size:13px;text-align:center;margin:6px 0;min-height:1.4em}.live-note{font-size:12px;color:#1E5FA8;background:#EEF4FC;border-radius:6px;padding:4px 8px;margin:4px 0}.kguide{font-size:12px;margin:6px 0;padding:6px 10px;border:1px solid #ddd;border-radius:8px;background:#fff}.kguide summary{cursor:pointer;font-weight:700}.kguide ul{margin:4px 0 0;padding-left:18px;line-height:1.7}
+  main{ max-width:720px; margin:0 auto; padding:16px 10px 60px; }
+  .tab-bar{ display:flex; gap:6px; overflow-x:auto; padding:14px 2px 14px; -webkit-overflow-scrolling:touch; }
+  .tab-btn{ flex:0 0 auto; background:var(--paper); border:1px solid var(--line); border-radius:3px; padding:7px 13px;
+            font-size:13px; font-weight:600; cursor:pointer; color:var(--ink); text-align:center; }
+  .tab-btn .tab-deadline{ font-size:10px; font-weight:400; color:var(--ink-soft); }
+  .tab-btn.active .tab-deadline{ color:#cfe0d5; }
+  .tab-btn.active{ background:var(--board); color:#fff; border-color:var(--board); }
+  .race-card{ background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--pick-color,var(--board));
+              border-radius:2px; padding:16px; }
+  .race-head{ display:flex; gap:10px; align-items:baseline; margin-bottom:10px; flex-wrap:wrap; }
+  .race-head .raceno{ font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif; font-weight:700; font-size:17px; color:var(--board); }
+  .race-head .title{ color:var(--ink-soft); font-size:12.5px; }
+  .race-head .deadline{ margin-left:auto; background:var(--paper2); border-radius:3px; padding:2px 9px; font-size:12px; color:var(--ink); font-weight:600; }
+  .banner-high{ background:linear-gradient(120deg,#fbf1de,#f5e5c2); border:1px solid var(--gold); border-radius:3px;
+                padding:9px 11px; font-size:13.5px; margin-bottom:10px; }
+  .banner-normal{ background:var(--paper2); border-radius:3px; padding:9px 11px; font-size:13.5px; margin-bottom:10px; color:var(--ink-soft); }
+  .note{ font-size:12px; color:var(--brick); margin:4px 0; }
+  table.main{ width:100%; border-collapse:collapse; font-size:12px; }
+  table.main th{ background:var(--board); color:#e9ecea; font-weight:500; padding:6px 4px; border-bottom:2px solid var(--gold); }
+  table.main td{ padding:6px 4px; text-align:center; border-bottom:1px solid var(--line); }
+  table.main tbody tr:nth-child(even){ background:rgba(198,154,78,.06); }
+  .dim{ color:var(--ink-soft); font-size:10px; }
+  .car{ display:inline-flex; align-items:center; justify-content:center; width:21px; height:21px; border-radius:50%;
+        font-size:11px; font-weight:700; border:1px solid rgba(0,0,0,.18); }
+  .sub-wrap{ display:flex; gap:16px; margin-top:10px; flex-wrap:wrap; }
+  .sub-wrap h4{ font-size:12px; margin:0 0 4px; color:var(--ink-soft); font-weight:600; }
+  table.sub{ font-size:12px; border-collapse:collapse; }
+  table.sub td{ padding:2px 8px 2px 0; }
+  .chart-block{ margin-top:18px; border-top:1px solid var(--line); padding-top:14px; }
+  .chart-block h4{ font-size:12.5px; color:var(--ink-soft); margin:0 0 10px; text-align:center; font-weight:600; }
+  .kimarite-table th, .kimarite-table td{ text-align:center; }
+  .kimarite-table td{ font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+  .delta-up{ color:var(--brick); font-size:11px; font-weight:700; }
+  .delta-down{ color:var(--slate); font-size:11px; font-weight:700; }
+  .mw-label{ font-size:12px; color:var(--ink-soft); margin:14px 0 8px; font-weight:600; }
+  .mw-label:first-child{ margin-top:0; }
+  .mw-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .mw-chip{ width:34px; height:34px; border-radius:50%; border:2px solid var(--line); background:var(--paper);
+            font-size:14px; font-weight:700; color:var(--ink); cursor:pointer; }
+  .mw-chip.active{ border-color:transparent; box-shadow:0 0 0 2px var(--board); }
+  .tf-chip{ min-width:44px; height:auto; border-radius:8px; border:2px solid var(--line); background:var(--paper);
+            font-size:13px; font-weight:700; color:var(--ink); cursor:pointer; padding:5px 8px; line-height:1.3; }
+  .tf-chip .mw-chip-sub{ display:block; font-size:9px; font-weight:600; opacity:.85; }
+  .mw-bar-row{ display:flex; align-items:center; gap:8px; padding:5px 0; }
+  .mw-bar-row-tap{ cursor:pointer; border-radius:4px; padding:5px 4px; margin:0 -4px; }
+  .mw-bar-row-tap.active{ background:rgba(198,154,78,.16); }
+  .mw-bar-row-tap:not(.active) .mw-bar-fill{ opacity:.55; }
+  .mw-bar-name{ font-size:12px; color:var(--ink); flex:0 0 auto; width:64px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .mw-bar-track{ flex:1; height:9px; background:var(--paper2); border-radius:5px; overflow:hidden; }
+  .mw-bar-fill{ display:block; height:100%; background:linear-gradient(90deg,var(--pine),#4c8a68); border-radius:5px; }
+  .mw-bar-val{ flex:0 0 auto; width:30px; text-align:right; font-size:13px; font-weight:700; color:var(--pine); }
+  .line-info-block{ font-size:12px; border-radius:3px; padding:10px 11px; margin:10px 0; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .line-info-block.ok{ background:#eef4ec; border:1px solid #c7dcc0; }
+  .line-info-block.warn{ background:var(--paper2); color:#8a5a12; border:1px solid #e0cfa0; }
+  .line-group{ display:inline-flex; align-items:center; gap:3px; }
+  .line-arrow{ color:var(--ink-soft); font-size:11px; }
+  .tf-be{ margin-left:8px; font-size:11px; color:#2f6b3a; white-space:nowrap; }
+  .tf-badge{ display:inline-block; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:4px; white-space:nowrap; }
+  .b-hon{ background:#b8322a; color:#fff; } .b-osa{ background:#e8d9b5; color:#5a4310; } .b-ai{ background:#1f4e8c; color:#fff; }
+  .tf-odds{ margin-left:6px; font-size:11px; color:var(--ink-soft); white-space:nowrap; }
+  .buy-box{ border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0 10px; background:rgba(198,154,78,.06); }
+  .buy-title{ font-weight:700; font-size:13px; margin-bottom:4px; } .buy-src{ font-weight:400; font-size:11px; color:var(--ink-soft); }
+  .buy-line{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin:3px 0; font-size:12px; }
+  .buy-line .tf-badge{ margin-left:0; margin-right:4px; }
+  .buy-k{ font-variant-numeric:tabular-nums; border:1px solid var(--line); border-radius:4px; padding:0 5px; background:var(--paper); }
+  .b-rec{ background:#2f6b3a; color:#fff; }
+  .tab-btn.hon{ opacity:.45; }
+  .tab-ana{ display:inline-block; margin-left:2px; background:#6A4FA0; color:#fff; font-size:9px; font-weight:700; padding:0 4px; border-radius:999px; vertical-align:middle; }
+  .tab-hon{ font-size:9px; color:#888; }
+  details.ai-ref{ margin:8px 0; border:1px solid #ddd; border-radius:8px; padding:6px 10px; background:#fff; }
+  details.ai-ref summary{ cursor:pointer; font-size:13px; font-weight:700; color:#666; }
+  .auto-box{ border:2px solid #2f6b3a; border-radius:8px; padding:10px 12px; margin:8px 0 12px; background:rgba(47,107,58,.06); }
+  .auto-title{ font-size:14px; margin-bottom:4px; } .auto-type{ display:inline-block; background:#2f6b3a; color:#fff; font-size:11px; font-weight:700; border-radius:4px; padding:1px 7px; margin-right:6px; }
+  .auto-sum{ font-size:13px; margin-bottom:4px; }
+  .auto-row{ display:flex; align-items:center; gap:10px; padding:4px 2px; border-bottom:1px solid var(--line); }
+  .auto-k{ flex:1; display:flex; gap:4px; }
+  .bd-wrap{ border-top:2px solid var(--line); margin-top:14px; padding-top:10px; }
+  .bd-row{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:6px 0; font-size:12px; }
+  .bd-row select, .bd-row input{ font:inherit; font-size:13px; padding:3px 4px; border:1px solid var(--line); border-radius:4px; background:var(--paper); color:inherit; }
+  .bd-row input[type=number]{ width:58px; }
+  .bd-head{ min-width:30px; height:28px; border:2px solid var(--line); border-radius:6px; background:transparent; font-weight:700; cursor:pointer; color:inherit; }
+  .bd-hint{ color:var(--ink-soft); font-size:11px; }
+  .bd-sum{ font-size:13px; margin:8px 0 4px; line-height:1.6; }
+  .bd-good{ color:#2f6b3a; }
+  .bd-hist{ font-size:11px; color:var(--ink-soft); }
+  .bd-copy{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; font-size:12px; }
+  .bd-copy button{ font:inherit; font-size:12px; padding:4px 10px; border:1px solid var(--line); border-radius:4px; background:var(--paper); cursor:pointer; color:inherit; }
+  .bd-keys{ color:var(--ink-soft); word-break:break-all; }
+  .buy-note{ font-size:11px; color:var(--ink-soft); margin-top:4px; line-height:1.5; }
+  .tf-list{ display:flex; flex-direction:column; gap:2px; }
+  .tf-row{ display:flex; align-items:center; gap:10px; padding:6px 4px; border-bottom:1px solid var(--line); }
+  .tf-row:first-child{ background:rgba(198,154,78,.10); border-radius:3px; }
+  .tf-rank{ flex:0 0 auto; width:18px; text-align:center; font-size:12px; font-weight:700; color:var(--ink-soft); }
+  .tf-combo{ flex:1; display:flex; align-items:center; gap:5px; }
+  .tf-arrow{ color:var(--ink-soft); font-size:12px; }
+  .tf-prob{ flex:0 0 auto; font-size:13px; font-weight:700; color:var(--brick); min-width:52px; text-align:right; }
+  .subtab-bar{ display:flex; gap:6px; margin:12px 0 10px; border-bottom:1px solid var(--line); }
+  .subtab-btn{ background:none; border:none; border-bottom:2px solid transparent; padding:7px 4px; margin-bottom:-1px;
+               font-size:13px; font-weight:600; color:var(--ink-soft); cursor:pointer; }
+  .subtab-btn.active{ color:var(--board); border-bottom-color:var(--gold); }
+  .subtab-panel{ }
+  .value-alert-badge{ background:#fdecc8; border:1px solid var(--gold); color:#8a5a12; border-radius:3px;
+                       padding:2px 8px; font-size:11px; font-weight:700; }
+  .dev-scenarios{ display:flex; flex-direction:column; gap:8px; }
+  .dev-scenario-block{ background:var(--paper2); border-radius:4px; padding:7px 10px; }
+  .dev-scenario-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .dev-scenario-label{ font-size:12px; color:var(--ink); font-weight:600; }
+  .dev-scenario-pct{ font-size:13px; font-weight:700; color:#b8763f; }
+  .dev-picks{ margin-top:5px; font-size:11.5px; color:var(--ink-soft); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .dev-pick{ display:inline-flex; align-items:center; gap:3px; font-weight:700; color:var(--ink); }
+  .hole-line{ font-size:13px; font-weight:600; color:var(--ink); display:flex; align-items:center; gap:6px; margin-bottom:10px; }
+  .hole-tag{ font-size:10px; font-weight:700; color:#8a5a12; background:#fdecc8; border-radius:3px; padding:1px 6px; }
+  .dev-anim-note{ font-size:10.5px; color:var(--ink-soft); line-height:1.5; margin:-4px 0 9px; }
+  .dev-play-btn{ background:var(--board); color:#fff; border:none; border-radius:4px; padding:7px 16px;
+                 font-size:12.5px; font-weight:700; cursor:pointer; margin-bottom:10px; }
+  .dev-track-wrap{ background:#cfd6c6; border-radius:8px; padding:6px; margin-bottom:14px; }
+  .dev-track-svg{ width:100%; height:auto; display:block; }
+  .dev-track-road{ fill:#9a9d97; stroke:#7d8077; stroke-width:1; }
+  .dev-track-field{ fill:url(#devGrassStripes); }
+  .dev-lane-guide{ fill:none; stroke-width:1.1; opacity:.55; }
+  .dev-lane-guide-inner{ stroke:#c0392b; }
+  .dev-lane-guide-outer{ stroke:#2d5fa8; }
+  .dev-finish-line-svg{ stroke:#fff; stroke-width:3; }
+  .dev-track-caption{ font-size:10px; font-weight:700; text-anchor:middle; fill:var(--ink-soft); }
+  .dev-track-caption-goal{ fill:#8a5a12; }
+  .dev-track-corner-label{ font-size:7px; font-weight:700; text-anchor:middle; fill:#5c6b60; opacity:.75; }
+  .dev-track-field-label{ font-size:8px; font-weight:700; text-anchor:middle; fill:rgba(255,255,255,.55); letter-spacing:1px; }
+  .dev-track-arrow{ font-size:11px; font-weight:700; text-anchor:middle; fill:rgba(255,255,255,.6); }
+  .dev-car-icon{ transition:none; }
+  .dev-bike-wheel{ fill:#2a2a2a; }
+  .dev-bike-frame{ stroke:#2a2a2a; stroke-width:1.4; stroke-linecap:round; }
+  .dev-bike-rider{ stroke:rgba(0,0,0,.3); stroke-width:.6; }
+  .dev-car-label{ font-size:7.5px; font-weight:800; text-anchor:middle; pointer-events:none; dominant-baseline:central; }
+  .dev-line-connector{ fill:none; stroke:#fff; stroke-width:2.5; stroke-linecap:round; opacity:.5; }
+  @media (max-width:420px){
+    table.main{ font-size:10.5px; }
+    table.main th, table.main td{ padding:4px 3px; }
+  }
+</style>
+<meta name="jx-skin" content="1"><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"><style>
+  body { background: #F6F1E4 !important; color: #2A2118; font-family: "Noto Sans JP", sans-serif; }
+  .jx-top { background: #1F4D3A; color: #fff; padding: 18px 20px 14px; margin: 0 0 12px; }
+  .jx-top .jx-in { max-width: 900px; margin: 0 auto; }
+  .jx-top h1 { margin: 0 0 4px; font: 800 1.45rem/1.3 "Shippori Mincho", serif; letter-spacing: .02em; color: #fff; }
+  .jx-top h1 a { color: #fff; text-decoration: none; }
+  .jx-top .jx-meta { margin: 0 0 8px; font-size: .78rem; color: #CFE3D8; line-height: 1.5; }
+  .jx-top .jx-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .jx-top .jx-links a { color: #fff; font-size: .78rem; text-decoration: none; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.12); }
+  .jx-top .jx-links a.jx-home { background: #F0D896; color: #1F3B2C; font-weight: 700; }
+  h1, h2 { font-family: "Shippori Mincho", serif; }
+</style></head>
+<body>
+<header class="jx-top"><div class="jx-in"><h1>松阪競輪</h1><p class="jx-meta">2026年12月16日</p><nav class="jx-links"><a class="jx-home" href="../index.html">← 今日の予想</a><a href="../print.html">印刷用</a><a href="../results.html">成績</a><a href="../drops.html">オッズ急落</a></nav></div></header>
+<main>
+  <div class="tab-bar"><button class="tab-btn" data-deadline="11:00" data-race-no="1" onclick="showTab('race1', this)">1R<br><span class='tab-deadline'>11:00</span></button><button class="tab-btn" data-deadline="11:24" data-race-no="2" onclick="showTab('race2', this)">2R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>11:24</span></button><button class="tab-btn" data-deadline="11:48" data-race-no="3" onclick="showTab('race3', this)">3R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>11:48</span></button><button class="tab-btn hon" data-deadline="12:13" data-race-no="4" onclick="showTab('race4', this)">4R<br><span class='tab-deadline'>12:13</span><br><span class='tab-hon'>本命</span></button><button class="tab-btn hon" data-deadline="12:39" data-race-no="5" onclick="showTab('race5', this)">5R<br><span class='tab-deadline'>12:39</span><br><span class='tab-hon'>本命</span></button><button class="tab-btn hon" data-deadline="13:05" data-race-no="6" onclick="showTab('race6', this)">6R<br><span class='tab-deadline'>13:05</span><br><span class='tab-hon'>本命</span></button><button class="tab-btn" data-deadline="13:31" data-race-no="7" onclick="showTab('race7', this)">7R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>13:31</span></button><button class="tab-btn" data-deadline="13:57" data-race-no="8" onclick="showTab('race8', this)">8R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>13:57</span></button><button class="tab-btn" data-deadline="14:23" data-race-no="9" onclick="showTab('race9', this)">9R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>14:23</span></button><button class="tab-btn" data-deadline="14:50" data-race-no="10" onclick="showTab('race10', this)">10R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>14:50</span></button><button class="tab-btn" data-deadline="15:18" data-race-no="11" onclick="showTab('race11', this)">11R<span class='tab-ana'>穴</span><br><span class='tab-deadline'>15:18</span></button><button class="tab-btn" data-deadline="15:47" data-race-no="12" onclick="showTab('race12', this)">12R<br><span class='tab-deadline'>15:47</span></button></div>
+  
+    <div id="race1" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164701"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": 0.2573, "1-2-4": 0.334, "1-2-5": 0.2491, "1-2-6": 0.3545, "1-3-2": 0.2045, "1-3-4": 0.2949, "1-3-5": 0.2605, "1-3-6": 0.3154, "1-4-2": 0.153, "1-4-3": 0.1667, "1-4-5": 0.1585, "1-4-6": 0.3145, "1-5-2": 0.1408, "1-5-3": 0.2051, "1-5-4": 0.2313, "1-5-6": 0.2517, "1-6-2": 0.2382, "1-6-3": 0.2519, "1-6-4": 0.3791, "1-6-5": 0.2436, "2-1-3": 0.0742, "2-1-4": 0.1413, "2-1-5": 0.0659, "2-1-6": 0.1618, "2-3-1": 0.0835, "2-3-4": 0.0006, "2-3-5": 0.0264, "2-3-6": 0.0211, "2-4-1": 0.1016, "2-4-3": -0.0485, "2-4-5": -0.0567, "2-4-6": 0.0392, "2-5-1": 0.0211, "2-5-3": -0.0278, "2-5-4": -0.0618, "2-5-6": -0.0413, "2-6-1": 0.1866, "2-6-3": 0.0366, "2-6-4": 0.1037, "2-6-5": 0.0284, "3-1-2": -0.0025, "3-1-4": 0.0784, "3-1-5": 0.0631, "3-1-6": 0.0988, "3-2-1": 0.0597, "3-2-4": -0.0232, "3-2-5": 0.0121, "3-2-6": -0.0027, "3-4-1": 0.0365, "3-4-2": -0.1272, "3-4-5": -0.0616, "3-4-6": -0.0259, "3-5-1": 0.1018, "3-5-2": -0.0114, "3-5-4": 0.0189, "3-5-6": 0.0394, "3-6-1": 0.1203, "3-6-2": -0.0434, "3-6-4": 0.0374, "3-6-5": 0.0222, "4-1-2": 0.0202, "4-1-3": 0.0339, "4-1-5": 0.0257, "4-1-6": 0.1817, "4-2-1": 0.1615, "4-2-3": 0.0019, "4-2-5": -0.0064, "4-2-6": 0.0991, "4-3-1": 0.1203, "4-3-2": -0.0531, "4-3-5": 0.003, "4-3-6": 0.0579, "4-5-1": 0.0581, "4-5-2": -0.1152, "4-5-3": -0.0509, "4-5-6": -0.0043, "4-6-1": 0.2678, "4-6-2": 0.0439, "4-6-3": 0.0576, "4-6-5": 0.0494, "5-1-2": -0.1215, "5-1-3": -0.0476, "5-1-4": -0.0406, "5-1-6": -0.0201, "5-2-1": -0.0581, "5-2-3": -0.0974, "5-2-4": -0.141, "5-2-6": -0.1205, "5-3-1": -0.0595, "5-3-2": -0.1727, "5-3-4": -0.1424, "5-3-6": -0.1219, "5-4-1": -0.081, "5-4-2": -0.2447, "5-4-3": -0.1708, "5-4-6": -0.1434, "5-6-1": 0.0038, "5-6-2": -0.1599, "5-6-3": -0.0861, "5-6-4": -0.0791, "6-1-2": 0.2077, "6-1-3": 0.2214, "6-1-4": 0.3487, "6-1-5": 0.2132, "6-2-1": 0.3488, "6-2-3": 0.1892, "6-2-4": 0.266, "6-2-5": 0.181, "6-3-1": 0.3064, "6-3-2": 0.1331, "6-3-4": 0.2235, "6-3-5": 0.1892, "6-4-1": 0.4823, "6-4-2": 0.2522, "6-4-3": 0.2659, "6-4-5": 0.2577, "6-5-1": 0.2452, "6-5-2": 0.0719, "6-5-3": 0.1362, "6-5-4": 0.1623}};</script><span class="live-id" data-nkid="202612164701"></span>
+      <div class="race-card" style="--pick-color:#d8322a;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">1R</span>
+          <span class="title">Ａ級一般</span>
+          <span class="deadline">締切 11:00</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>3番 岩元 叶馬</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>3</b>(81%)</span>　<span class="role-1">軸向き：<b>5</b>(62%)</span>　<span class="role-2">相手：4 6</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span style="background:#C8402A;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">F 並び1点・過去136〜140%</span> <b>6-4-1</b><br><span class="dim">万車率 <b style="color:inherit">25%</b> ・ 配当の目安 4,140円(2,050〜7,990円) ・ 中穴率 44%</span><br><details style="display:inline"><summary class="dim">消し目 19組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>3-5-4</s> <s>3-5-2</s> <s>3-5-6</s> <s>3-6-4</s> <s>3-4-5</s> <s>5-3-4</s> <s>5-3-2</s> <s>3-5-1</s> <s>3-6-1</s> <s>3-4-6</s> <s>5-3-6</s> <s>3-4-1</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の3・4・5を頭に、来る確率の高い順に合成2倍まで(最大20点)・8点・当たる確率38.7%・合成2.1倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-n">2点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>3-5-4</b> 9.1倍 <span class="dim">(9.5%)</span> ／ <b>3-5-2</b> 12.7倍 <span class="dim">(6.5%)</span> ／ <b>3-5-6</b> 20.2倍 <span class="dim">(4.2%)</span> ／ <b>3-6-4</b> 20.5倍 <span class="dim">(4.1%)</span> ／ <b>3-4-5</b> 19.9倍 <span class="dim">(3.8%)</span> ／ <b>5-3-4</b> 19.3倍 <span class="dim">(3.6%)</span> ／ <b>5-3-2</b> 19.3倍 <span class="dim">(3.5%)</span> ／ <b>3-5-1</b> 25.8倍 <span class="dim">(3.4%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span></div>
+        
+        
+    <div id="race1_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>岩元 叶馬<span class="tg tg-ok">普通</span><br><span class="dim">A1・先頭・捲り</span></td>
+          <td class="lv1" data-car="3"><b>49.7%</b><br><span class="rt-ai">AI 42%</span></td>
+          <td class="lv3" data-car="3">81%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>内村 泰三<br><span class="dim">A2・2番手・差し</span></td>
+          <td class="lv1" data-car="5"><b>18.2%</b><br><span class="rt-ai">AI 22%</span></td>
+          <td class="lv3" data-car="5">62%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>川田 忍<br><span class="dim">A2・先頭・差し</span></td>
+          <td class="lv1" data-car="6"><b>10.0%</b><br><span class="rt-ai">AI 14%</span></td>
+          <td class="lv3" data-car="6">42%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>高峰 賢治<br><span class="dim">A2・2番手・マーク</span></td>
+          <td class="lv1" data-car="4"><b>10.3%</b><br><span class="rt-ai">AI 10%</span></td>
+          <td class="lv3" data-car="4">54%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>佐伯 辰哉<br><span class="dim">A1・先頭・逃げ</span></td>
+          <td class="lv1" data-car="2"><b>5.8%</b><br><span class="rt-ai">AI 9%</span></td>
+          <td class="lv3" data-car="2">30%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>瀧野 勝太<br><span class="dim">A2・3番手・差し</span></td>
+          <td class="lv1" data-car="1"><b>6.0%</b><br><span class="rt-ai">AI 2%</span></td>
+          <td class="lv3" data-car="1">32%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race2" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164702"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": 0.0538, "1-2-4": -0.089, "1-2-5": 0.0482, "1-2-6": 0.0262, "1-2-7": -0.0519, "1-3-2": -0.0079, "1-3-4": 0.0442, "1-3-5": 0.1308, "1-3-6": 0.1088, "1-3-7": 0.0813, "1-4-2": -0.2039, "1-4-3": -0.0091, "1-4-5": -0.0652, "1-4-6": -0.0872, "1-4-7": -0.1148, "1-5-2": -0.003, "1-5-3": 0.1412, "1-5-4": -0.0015, "1-5-6": 0.1137, "1-5-7": 0.0355, "1-6-2": 0.0314, "1-6-3": 0.1756, "1-6-4": 0.0328, "1-6-5": 0.17, "1-6-7": 0.0699, "1-7-2": -0.097, "1-7-3": 0.0978, "1-7-4": -0.045, "1-7-5": 0.0417, "1-7-6": 0.0197, "2-1-3": 0.1368, "2-1-4": -0.006, "2-1-5": 0.1216, "2-1-6": 0.1092, "2-1-7": 0.0311, "2-3-1": 0.1769, "2-3-4": 0.1838, "2-3-5": 0.2103, "2-3-6": 0.2485, "2-3-7": 0.2209, "2-4-1": -0.02, "2-4-3": 0.1297, "2-4-5": 0.0134, "2-4-6": 0.0516, "2-4-7": 0.024, "2-5-1": 0.1881, "2-5-3": 0.2367, "2-5-4": 0.094, "2-5-6": 0.2092, "2-5-7": 0.131, "2-6-1": 0.2161, "2-6-3": 0.3153, "2-6-4": 0.1725, "2-6-5": 0.2495, "2-6-7": 0.2096, "2-7-1": 0.0871, "2-7-3": 0.2369, "2-7-4": 0.0941, "2-7-5": 0.1206, "2-7-6": 0.1587, "3-1-2": 0.2103, "3-1-4": 0.272, "3-1-5": 0.3394, "3-1-7": 0.3091, "3-2-1": 0.312, "3-2-4": 0.3286, "3-2-5": 0.3455, "3-2-6": 0.3837, "3-2-7": 0.3657, "3-4-1": 0.1827, "3-4-2": 0.1376, "3-4-5": 0.2161, "3-4-6": 0.2543, "3-4-7": 0.2869, "3-5-1": 0.4059, "3-5-2": 0.3102, "3-5-4": 0.3719, "3-5-6": 0.4269, "3-5-7": 0.4089, "3-6-2": 0.3883, "3-7-1": 0.2891, "3-7-2": 0.244, "3-7-4": 0.3562, "3-7-5": 0.3225, "4-1-2": -0.1503, "4-1-3": 0.0541, "4-1-5": -0.0212, "4-1-6": -0.0336, "4-1-7": -0.0516, "4-2-1": -0.0494, "4-2-3": 0.1099, "4-2-5": -0.016, "4-2-6": 0.0222, "4-2-7": 0.0042, "4-3-1": 0.0181, "4-3-2": -0.027, "4-3-5": 0.0515, "4-3-6": 0.0897, "4-3-7": 0.1223, "4-5-1": 0.0454, "4-5-2": -0.0502, "4-5-3": 0.1542, "4-5-7": 0.0485, "4-6-1": 0.0748, "4-7-1": -0.0172, "4-7-2": -0.0623, "4-7-3": 0.1927, "4-7-5": 0.0162, "4-7-6": 0.0544, "5-1-2": 0.2389, "5-1-3": 0.3831, "5-1-4": 0.2403, "5-1-6": 0.3555, "5-1-7": 0.2774, "5-2-1": 0.2506, "5-2-3": 0.2896, "5-2-4": 0.1468, "5-2-6": 0.2621, "5-2-7": 0.1839, "5-3-1": 0.3331, "5-3-2": 0.2279, "5-3-4": 0.28, "5-3-6": 0.3446, "5-3-7": 0.317, "5-4-1": 0.1373, "5-4-2": 0.0321, "5-4-3": 0.2269, "5-4-6": 0.1487, "5-4-7": 0.1212, "5-6-1": 0.3724, "5-6-2": 0.2671, "5-6-3": 0.4114, "5-6-4": 0.2686, "5-6-7": 0.3057, "5-7-1": 0.2441, "5-7-2": 0.1389, "5-7-3": 0.3337, "5-7-4": 0.191, "5-7-6": 0.2556, "6-1-2": -0.8026, "6-1-4": -0.8011, "6-1-7": -0.7641, "6-2-1": -0.7009, "6-2-3": -0.6017, "6-2-4": -0.7445, "6-2-5": -0.6674, "6-2-7": -0.7074, "6-3-1": -0.6188, "6-3-4": -0.6118, "6-3-7": -0.5747, "6-4-1": -0.8128, "6-4-3": -0.663, "6-5-1": -0.6071, "6-5-2": -0.7027, "6-5-7": -0.6642, "6-7-1": -0.7064, "6-7-2": -0.7515, "6-7-4": -0.6994, "6-7-5": -0.673, "7-1-2": -0.1952, "7-1-3": 0.0092, "7-1-4": -0.1336, "7-1-5": -0.0661, "7-1-6": -0.0785, "7-2-1": -0.0941, "7-2-3": 0.0652, "7-2-4": -0.0775, "7-2-5": -0.0607, "7-2-6": -0.0225, "7-3-1": -0.0273, "7-3-2": -0.0724, "7-3-4": 0.0398, "7-3-5": 0.0061, "7-3-6": 0.0443, "7-4-1": -0.0631, "7-4-2": -0.1081, "7-4-3": 0.1531, "7-4-5": -0.0296, "7-4-6": 0.0086, "7-5-1": 0.0004, "7-5-2": -0.0952, "7-5-3": 0.1092, "7-5-4": -0.0336, "7-6-1": 0.0293, "7-6-2": -0.0157, "7-6-4": 0.0459, "7-6-5": 0.0628}};</script><span class="live-id" data-nkid="202612164702"></span>
+      <div class="race-card" style="--pick-color:#e07a1f;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">2R</span>
+          <span class="title">Ａ級一般</span>
+          <span class="deadline">締切 11:24</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>4番 高鍋 邦彰</b><span class="tg tg-ng">危険！</span> <span class="st">過去 ◎の勝率11%・3着内41%</span></div><div>推し <b>7番 福田 要</b><span class="tg tg-push">推し</span> <span class="st">過去 勝率38%・3着内73%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>7</b>(63%)</span>　<span class="role-1">軸向き：<b>1</b>(66%)</span>　<span class="role-2">相手：2 5 4</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span class="dim">回収率100%超えの形に当たらないレース(見送り推奨)</span><br><details><summary class="dim">参考の買い目(過去の回収率72〜85%・勝ち筋ではない)</summary><span style="background:#7A8494;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">参考</span> <span class="dim">1番目のライン並び通り(過去84%)</span> <b>7-4-3</b></details><br><span class="dim">万車率 <b style="color:inherit">35%</b> ・ 配当の目安 7,400円(4,340〜11,100円) ・ 中穴率 63%</span><br><details style="display:inline"><summary class="dim">消し目 16組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>2-1-7</s> <s>7-1-2</s> <s>1-2-5</s> <s>7-4-1</s> <s>1-7-5</s> <s>1-5-2</s> <s>2-7-1</s> <s>1-2-7</s> <s>7-1-5</s> <s>7-4-3</s> <s>4-7-3</s> <s>4-7-1</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・2・4・5・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・16点・当たる確率39.9%・合成2.0倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">3点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>2-1-7</b> 21.2倍 <span class="dim">(4.2%)</span> ／ <b>7-1-2</b> 17.6倍 <span class="dim">(4.1%)</span> ／ <b>1-2-5</b> 27.3倍 <span class="dim">(3.3%)</span> ／ <b>7-4-1</b> 24.6倍 <span class="dim">(3.3%)</span> ／ <b>1-7-5</b> 31.7倍 <span class="dim">(2.7%)</span> ／ <b>1-5-2</b> 32.2倍 <span class="dim">(2.6%)</span> ／ <b>2-7-1</b> 37.0倍 <span class="dim">(2.4%)</span> ／ <b>1-2-7</b> 32.7倍 <span class="dim">(2.4%)</span> ／ <b>7-1-5</b> 33.3倍 <span class="dim">(2.3%)</span> ／ <b>7-4-3</b> 42.5倍 <span class="dim">(2.2%)</span> ／ <b>2-1-5</b> 44.4倍 <span class="dim">(2.0%)</span> ／ <b>1-5-7</b> 43.4倍 <span class="dim">(1.9%)</span> ／ <b>7-1-4</b> 38.4倍 <span class="dim">(1.8%)</span> ／ <b>1-7-2</b> 43.4倍 <span class="dim">(1.7%)</span> ／ <b>7-4-5</b> 46.5倍 <span class="dim">(1.7%)</span> ／ <b>4-7-1</b> 54.0倍 <span class="dim">(1.4%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#e07a1f;color:#ffffff">7</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span></div>
+        
+        
+    <div id="race2_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>高鍋 邦彰<span class="tg tg-ng">危険！</span><br><span class="dim">A2・2番手・捲り</span></td>
+          <td class="lv1" data-car="4"><b>10.4%</b><br><span class="rt-ai">AI 36%</span></td>
+          <td class="lv3" data-car="4">41%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>福田 要<span class="tg tg-push">推し</span><br><span class="dim">A2・先頭・差し</span></td>
+          <td class="lv1" data-car="7"><b>26.8%</b><br><span class="rt-ai">AI 30%</span></td>
+          <td class="lv3" data-car="7">63%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>牛田 樹希斗<br><span class="dim">A2・先頭・捲り</span></td>
+          <td class="lv1" data-car="2"><b>21.1%</b><br><span class="rt-ai">AI 13%</span></td>
+          <td class="lv3" data-car="2">52%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>深澤 伸介<br><span class="dim">A2・2番手・差し</span></td>
+          <td class="lv1" data-car="1"><b>24.6%</b><br><span class="rt-ai">AI 10%</span></td>
+          <td class="lv3" data-car="1">66%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>吉田 夢希斗<br><span class="dim">A2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="5"><b>11.6%</b><br><span class="rt-ai">AI 9%</span></td>
+          <td class="lv3" data-car="5">45%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>興呂木 雄治<br><span class="dim">A2・3番手・マーク</span></td>
+          <td class="lv1" data-car="3"><b>5.1%</b><br><span class="rt-ai">AI 1%</span></td>
+          <td class="lv3" data-car="3">23%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>武市 和人<br><span class="dim">A2・先頭・差し</span></td>
+          <td class="lv1" data-car="6"><b>0.4%</b><br><span class="rt-ai">AI 0%</span></td>
+          <td class="lv3" data-car="6">9%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race3" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164703"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": 0.2138, "1-2-4": 0.2254, "1-2-5": 0.302, "1-2-6": 0.3402, "1-2-7": 0.314, "1-3-2": 0.2129, "1-3-4": 0.1403, "1-3-5": 0.1158, "1-3-6": 0.154, "1-3-7": 0.1783, "1-4-2": 0.183, "1-4-3": 0.0988, "1-4-5": 0.0859, "1-4-6": 0.124, "1-4-7": 0.1484, "1-5-2": 0.2632, "1-5-3": 0.0779, "1-5-4": 0.0894, "1-5-6": 0.2042, "1-5-7": 0.178, "1-6-2": 0.3681, "1-6-3": 0.1827, "1-6-4": 0.1943, "1-6-5": 0.2709, "1-6-7": 0.2829, "1-7-2": 0.3652, "1-7-3": 0.2305, "1-7-4": 0.242, "1-7-5": 0.2681, "1-7-6": 0.3063, "2-1-3": 0.2203, "2-1-4": 0.2319, "2-1-5": 0.3181, "2-1-7": 0.3109, "2-3-1": 0.2079, "2-3-4": 0.2462, "2-3-5": 0.2818, "2-3-6": 0.32, "2-3-7": 0.2241, "2-4-1": 0.1698, "2-4-3": 0.1965, "2-4-5": 0.2437, "2-4-6": 0.2819, "2-4-7": 0.1859, "2-5-1": 0.1812, "2-5-3": 0.1573, "2-5-4": 0.1689, "2-5-6": 0.3438, "2-5-7": 0.1973, "2-6-1": 0.2859, "2-6-3": 0.2621, "2-6-4": 0.2736, "2-6-5": 0.4104, "2-6-7": 0.3021, "2-7-3": 0.1772, "2-7-4": 0.1888, "2-7-5": 0.275, "2-7-6": 0.3131, "3-1-2": 0.092, "3-1-4": 0.0289, "3-1-5": -0.0052, "3-1-6": 0.033, "3-1-7": 0.0478, "3-2-1": 0.0805, "3-2-4": 0.1283, "3-2-5": 0.1448, "3-2-6": 0.183, "3-2-7": 0.0966, "3-4-1": 0.0618, "3-4-2": 0.1727, "3-4-5": 0.0756, "3-4-6": 0.1137, "3-4-7": 0.078, "3-5-1": -0.0567, "3-5-2": 0.1048, "3-5-4": -0.0088, "3-5-6": 0.0458, "3-5-7": -0.0405, "3-6-1": 0.0485, "3-6-2": 0.21, "3-6-4": 0.0964, "3-6-5": 0.1128, "3-6-7": 0.0647, "3-7-1": -0.0034, "3-7-2": 0.0569, "3-7-4": -0.0061, "3-7-5": -0.0402, "3-7-6": -0.002, "4-1-2": -0.0644, "4-1-3": -0.139, "4-1-5": -0.1616, "4-1-6": -0.1234, "4-1-7": -0.1086, "4-2-1": -0.0842, "4-2-3": -0.0479, "4-2-5": -0.0198, "4-2-6": 0.0184, "4-2-7": -0.068, "4-3-1": -0.1707, "4-3-2": -0.0598, "4-3-5": -0.1569, "4-3-6": -0.1187, "4-3-7": -0.1545, "4-5-1": -0.2199, "4-5-2": -0.0584, "4-5-3": -0.1836, "4-5-6": -0.1174, "4-5-7": -0.2037, "4-6-1": -0.115, "4-6-3": -0.0788, "4-6-5": -0.0507, "4-6-7": -0.0989, "4-7-1": -0.1667, "4-7-2": -0.1064, "4-7-3": -0.181, "4-7-5": -0.2035, "4-7-6": -0.1654, "5-1-2": 0.1247, "5-1-3": -0.0702, "5-1-4": -0.0586, "5-1-6": 0.0658, "5-1-7": 0.0204, "5-2-1": 0.0266, "5-2-3": 0.0028, "5-2-4": 0.0143, "5-2-6": 0.1893, "5-2-7": 0.0428, "5-3-1": -0.0838, "5-3-2": 0.0873, "5-3-4": -0.0455, "5-3-6": 0.0283, "5-3-7": -0.0676, "5-4-1": -0.1205, "5-4-2": 0.0506, "5-4-3": -0.0938, "5-4-6": -0.0084, "5-4-7": -0.1043, "5-6-1": 0.0572, "5-6-2": 0.2788, "5-6-3": 0.0334, "5-6-4": 0.0449, "5-6-7": 0.0734, "5-7-1": -0.0385, "5-7-2": 0.082, "5-7-3": -0.1129, "5-7-4": -0.1013, "5-7-6": 0.0231, "6-1-3": 0.2638, "6-1-4": 0.2754, "6-1-5": 0.3616, "6-1-7": 0.3544, "6-2-1": 0.3605, "6-2-3": 0.3366, "6-2-5": 0.4849, "6-2-7": 0.3766, "6-3-1": 0.2505, "6-3-2": 0.4215, "6-3-4": 0.2888, "6-3-5": 0.3244, "6-3-7": 0.2667, "6-4-1": 0.2134, "6-4-3": 0.2401, "6-4-5": 0.2873, "6-4-7": 0.2296, "6-5-1": 0.3923, "6-5-2": 0.6201, "6-5-3": 0.3684, "6-5-4": 0.38, "6-5-7": 0.4085, "6-7-1": 0.2954, "6-7-2": 0.4159, "6-7-3": 0.221, "6-7-4": 0.2326, "6-7-5": 0.3188, "7-1-2": 0.0473, "7-1-3": -0.0874, "7-1-4": -0.0758, "7-1-5": -0.0498, "7-1-6": -0.0116, "7-2-1": 0.0428, "7-2-3": -0.0412, "7-2-4": -0.0296, "7-2-5": 0.047, "7-2-6": 0.0852, "7-3-1": -0.0848, "7-3-2": -0.034, "7-3-4": -0.1066, "7-3-5": -0.1311, "7-3-6": -0.093, "7-4-1": -0.1216, "7-4-2": -0.0709, "7-4-3": -0.1551, "7-4-5": -0.168, "7-4-6": -0.1298, "7-5-1": -0.0927, "7-5-2": 0.0086, "7-5-3": -0.1767, "7-5-4": -0.1652, "7-5-6": -0.0504, "7-6-1": 0.0121, "7-6-2": 0.1134, "7-6-3": -0.0719, "7-6-4": -0.0604, "7-6-5": 0.0162}};</script><span class="live-id" data-nkid="202612164703"></span>
+      <div class="race-card" style="--pick-color:#d8322a;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">3R</span>
+          <span class="title">Ａ級準決勝</span>
+          <span class="deadline">締切 11:48</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>3番 岡部 陸斗</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>3</b>(60%)</span>　<span class="role-1">相手：1 4 7 5</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span style="background:#6A4FA0;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">K6 穴1点・過去105〜106%</span> <b>6-5-2</b><br><span class="dim">万車率 <b style="color:inherit">38%</b> ・ 配当の目安 6,230円(3,760〜12,460円) ・ 中穴率 58%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>6-5-2</s> <s>1-7-4</s> <s>3-4-1</s> <s>3-1-4</s> <s>3-1-7</s> <s>5-6-2</s> <s>3-4-7</s> <s>3-4-5</s> <s>1-3-4</s> <s>3-1-5</s> <s>3-7-4</s> <s>4-3-5</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・3・5・6を頭に、来る確率の高い順に合成2倍まで(最大20点)・11点・当たる確率47.6%・合成2.1倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-n">1点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>6-5-2</b> 20.7倍 <span class="dim">(7.7%)</span> ／ <b>1-7-4</b> 17.3倍 <span class="dim">(6.2%)</span> ／ <b>3-4-1</b> 15.8倍 <span class="dim">(5.7%)</span> ／ <b>3-1-4</b> 16.9倍 <span class="dim">(5.1%)</span> ／ <b>3-1-7</b> 18.4倍 <span class="dim">(4.7%)</span> ／ <b>5-6-2</b> 25.2倍 <span class="dim">(4.3%)</span> ／ <b>3-4-7</b> 20.9倍 <span class="dim">(4.2%)</span> ／ <b>3-4-5</b> 23.7倍 <span class="dim">(3.7%)</span> ／ <b>1-3-4</b> 39.1倍 <span class="dim">(2.2%)</span> ／ <b>3-1-5</b> 37.6倍 <span class="dim">(2.0%)</span> ／ <b>1-3-7</b> 47.4倍 <span class="dim">(1.9%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="line-arrow">→</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="line-arrow">→</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span></div>
+        
+        
+    <div id="race3_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>岡部 陸斗<span class="tg tg-ok">普通</span><br><span class="dim">A1・先頭・逃げ</span></td>
+          <td class="lv1" data-car="3"><b>38.4%</b><br><span class="rt-ai">AI 46%</span></td>
+          <td class="lv3" data-car="3">60%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>藤井 優希<br><span class="dim">A1・先頭・逃げ</span></td>
+          <td class="lv1" data-car="1"><b>20.6%</b><br><span class="rt-ai">AI 23%</span></td>
+          <td class="lv3" data-car="1">54%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>寺沼 将彦<br><span class="dim">A1・2番手・差し</span></td>
+          <td class="lv1" data-car="4"><b>9.2%</b><br><span class="rt-ai">AI 13%</span></td>
+          <td class="lv3" data-car="4">49%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>村上 卓茂<br><span class="dim">A2・2番手・差し</span></td>
+          <td class="lv1" data-car="5"><b>10.5%</b><br><span class="rt-ai">AI 6%</span></td>
+          <td class="lv3" data-car="5">39%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>和田 誠寿<br><span class="dim">A1・2番手・差し</span></td>
+          <td class="lv1" data-car="7"><b>7.9%</b><br><span class="rt-ai">AI 6%</span></td>
+          <td class="lv3" data-car="7">44%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>藤田 真<br><span class="dim">A1・先頭・逃げ</span></td>
+          <td class="lv1" data-car="6"><b>10.5%</b><br><span class="rt-ai">AI 5%</span></td>
+          <td class="lv3" data-car="6">28%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>猪俣 康一<br><span class="dim">A1・3番手・マーク</span></td>
+          <td class="lv1" data-car="2"><b>2.7%</b><br><span class="rt-ai">AI 1%</span></td>
+          <td class="lv3" data-car="2">27%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race4" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164704"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.7661, "1-2-4": -0.7036, "1-2-6": -0.686, "1-2-7": -0.7432, "1-3-2": -0.7298, "1-3-4": -0.7491, "1-3-5": -0.7353, "1-3-6": -0.7315, "1-3-7": -0.7887, "1-4-2": -0.85, "1-4-3": -0.9318, "1-4-5": -0.8555, "1-4-7": -0.8583, "1-5-2": -0.7049, "1-5-3": -0.8373, "1-5-4": -0.7748, "1-5-6": -0.7572, "1-5-7": -0.8144, "1-6-3": -0.7304, "1-6-4": -0.6678, "1-6-5": -0.654, "1-7-2": -0.8779, "1-7-3": -0.9597, "1-7-4": -0.8466, "1-7-5": -0.8834, "1-7-6": -0.8797, "2-1-3": 0.1927, "2-1-4": 0.2457, "2-1-5": 0.3292, "2-1-7": 0.206, "2-3-1": 0.258, "2-3-4": 0.1175, "2-3-5": 0.2515, "2-3-6": 0.1952, "2-3-7": 0.0778, "2-4-1": 0.2056, "2-4-3": 0.0122, "2-4-5": 0.1486, "2-4-6": 0.0923, "2-4-7": 0.0255, "2-5-1": 0.3823, "2-5-3": 0.2394, "2-5-4": 0.2418, "2-5-6": 0.3195, "2-5-7": 0.2022, "2-6-1": 0.3392, "2-6-3": 0.1964, "2-6-4": 0.1987, "2-6-5": 0.3328, "2-6-7": 0.1591, "2-7-1": 0.1744, "2-7-3": -0.019, "2-7-4": 0.034, "2-7-5": 0.1175, "2-7-6": 0.0611, "3-1-2": 0.3219, "3-1-4": 0.293, "3-1-5": 0.3164, "3-1-7": 0.2534, "3-2-1": 0.3508, "3-2-4": 0.2103, "3-2-5": 0.3348, "3-2-6": 0.288, "3-2-7": 0.1707, "3-4-1": 0.2529, "3-4-2": 0.1413, "3-4-5": 0.1358, "3-4-6": 0.1395, "3-4-7": 0.0728, "3-5-1": 0.2796, "3-5-2": 0.2691, "3-5-4": 0.1391, "3-5-6": 0.2168, "3-5-7": 0.0995, "3-6-1": 0.3866, "3-6-2": 0.3255, "3-6-4": 0.2461, "3-6-5": 0.32, "3-6-7": 0.2065, "3-7-1": 0.2192, "3-7-2": 0.1076, "3-7-4": 0.0787, "3-7-5": 0.1021, "3-7-6": 0.1058, "4-1-2": 0.0765, "4-1-3": -0.0053, "4-1-5": 0.071, "4-1-6": 0.0747, "4-1-7": 0.0681, "4-2-1": 0.1829, "4-2-3": -0.0202, "4-2-5": 0.1067, "4-2-6": 0.0599, "4-2-7": 0.0028, "4-3-1": 0.1373, "4-3-2": 0.0161, "4-3-5": 0.0106, "4-3-6": 0.0144, "4-3-7": -0.0428, "4-5-1": 0.1117, "4-5-2": 0.041, "4-5-3": -0.0913, "4-5-6": -0.0112, "4-5-7": -0.0684, "4-6-1": 0.2187, "4-6-2": 0.0975, "4-6-3": 0.0157, "4-6-5": 0.092, "4-6-7": 0.0386, "4-7-1": 0.078, "4-7-2": -0.0938, "4-7-3": -0.1756, "4-7-5": -0.0993, "4-7-6": -0.0956, "5-1-2": 0.0252, "5-1-3": -0.1167, "5-1-4": -0.0638, "5-1-6": -0.0366, "5-1-7": -0.1034, "5-2-1": 0.0381, "5-2-3": -0.1048, "5-2-4": -0.1024, "5-2-6": -0.0247, "5-2-7": -0.142, "5-3-1": -0.0514, "5-3-2": -0.0524, "5-3-6": -0.1142, "5-3-7": -0.2316, "5-4-1": -0.1037, "5-4-2": -0.1552, "5-4-3": -0.2972, "5-4-6": -0.2171, "5-4-7": -0.2839, "5-6-1": 0.0298, "5-6-2": 0.0289, "5-6-3": -0.1131, "5-6-7": -0.1503, "5-7-1": -0.1328, "5-7-2": -0.1843, "5-7-3": -0.3263, "5-7-4": -0.2733, "6-1-4": 0.1173, "6-1-5": 0.1407, "6-1-7": 0.0777, "6-2-3": 0.0323, "6-2-5": 0.1592, "6-2-7": -0.0049, "6-3-1": 0.1297, "6-3-4": -0.0108, "6-3-5": 0.0631, "6-3-7": -0.0504, "6-4-1": 0.0774, "6-4-3": -0.116, "6-4-5": -0.0397, "6-4-7": -0.1027, "6-5-1": 0.104, "6-5-2": 0.0935, "6-5-3": -0.0389, "6-5-7": -0.0761, "6-7-2": -0.0621, "6-7-3": -0.1439, "6-7-4": -0.091, "6-7-5": -0.0676, "7-1-2": 0.1259, "7-1-3": 0.0441, "7-1-4": 0.1572, "7-1-5": 0.1204, "7-1-6": 0.1242, "7-2-1": 0.2291, "7-2-3": 0.0261, "7-2-4": 0.0886, "7-2-5": 0.1529, "7-2-6": 0.1061, "7-3-1": 0.181, "7-3-2": 0.0597, "7-3-4": 0.0405, "7-3-5": 0.0542, "7-3-6": 0.058, "7-4-1": 0.2676, "7-4-2": 0.0895, "7-4-3": 0.0077, "7-4-5": 0.084, "7-4-6": 0.0878, "7-5-1": 0.16, "7-5-2": 0.0894, "7-5-3": -0.043, "7-5-4": 0.0195, "7-5-6": 0.0371, "7-6-1": 0.2682, "7-6-2": 0.147, "7-6-3": 0.0652, "7-6-4": 0.1277, "7-6-5": 0.1415}};</script><span class="live-id" data-nkid="202612164704"></span>
+      <div class="race-card" style="--pick-color:#e07a1f;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">4R</span>
+          <span class="title">Ａ級準決勝</span>
+          <span class="deadline">締切 12:13</span>
+          
+        </div>
+        <div class="banner-high">7号車 伊藤 京介 が本命（予測1着率 74.9%）</div>
+        <div class="sumbox"><div>◎ <b>7番 伊藤 京介</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>7</b>(95%)</span>　<span class="role-1">軸向き：<b>4</b>(88%)</span>　<span class="role-2">相手：1</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span class="dim">回収率100%超えの形に当たらないレース(見送り推奨)</span><br><details><summary class="dim">参考の買い目(過去の回収率72〜85%・勝ち筋ではない)</summary><span style="background:#7A8494;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">参考</span> <span class="dim">1番目のライン並び通り(過去84%)</span> <b>7-4-1</b></details><br><span class="dim">万車率 <b style="color:inherit">20%</b> ・ 配当の目安 950円(900〜3,450円) ・ 中穴率 26%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>7-4-1</s> <s>4-7-1</s> <s>7-4-2</s> <s>7-4-5</s> <s>7-4-3</s> <s>7-2-4</s> <s>7-2-5</s> <s>7-1-4</s> <s>4-7-2</s> <s>4-7-3</s> <s>4-1-7</s> <s>4-7-5</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の4・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・2点・当たる確率43.2%・合成2.4倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>7-4-1</b> 3.2倍 <span class="dim">(33.9%)</span> ／ <b>4-7-1</b> 9.0倍 <span class="dim">(9.3%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#e07a1f;color:#ffffff">7</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="line-group"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span></div>
+        
+        
+    <div id="race4_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="background:#fff4de;">
+          <td><span class="aimk">◎</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>伊藤 京介<span class="tg tg-ok">普通</span><br><span class="dim">A2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="7"><b>74.9%</b><br><span class="rt-ai">AI 82%</span></td>
+          <td class="lv3" data-car="7">95%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>西浦 仙哉<br><span class="dim">A1・2番手・捲り</span><br><span class="delta-up" style="font-size:10px;">調子↑</span></td>
+          <td class="lv1" data-car="4"><b>18.5%</b><br><span class="rt-ai">AI 10%</span></td>
+          <td class="lv3" data-car="4">88%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>小田 恭介<br><span class="dim">A1・先頭・捲り</span></td>
+          <td class="lv1" data-car="3"><b>1.6%</b><br><span class="rt-ai">AI 4%</span></td>
+          <td class="lv3" data-car="3">15%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>山崎 駿哉<br><span class="dim">A2・先頭・逃げ</span><br><span class="delta-up" style="font-size:10px;">調子↑</span></td>
+          <td class="lv1" data-car="2"><b>2.7%</b><br><span class="rt-ai">AI 2%</span></td>
+          <td class="lv3" data-car="2">26%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>佐竹 和也<br><span class="dim">A1・2番手・差し</span></td>
+          <td class="lv1" data-car="5"><b>1.3%</b><br><span class="rt-ai">AI 1%</span></td>
+          <td class="lv3" data-car="5">19%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>西 徹<br><span class="dim">A2・3番手・差し</span></td>
+          <td class="lv1" data-car="1"><b>0.8%</b><br><span class="rt-ai">AI 0%</span></td>
+          <td class="lv3" data-car="1">52%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>西谷 岳文<br><span class="dim">A2・先頭・差し</span></td>
+          <td class="lv1" data-car="6"><b>0.2%</b><br><span class="rt-ai">AI 0%</span></td>
+          <td class="lv3" data-car="6">5%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race5" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164705"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.2698, "1-2-4": -0.2268, "1-2-5": -0.279, "1-2-6": -0.1808, "1-2-7": -0.3224, "1-3-2": -0.2044, "1-3-4": -0.2166, "1-3-5": -0.1677, "1-3-6": -0.0695, "1-3-7": -0.2617, "1-4-2": -0.1617, "1-4-3": -0.2169, "1-4-5": -0.2261, "1-4-6": -0.1279, "1-4-7": -0.2695, "1-5-2": -0.2792, "1-5-3": -0.2333, "1-5-4": -0.2915, "1-5-6": -0.1443, "1-5-7": -0.3365, "1-6-3": -0.0982, "1-6-4": -0.1563, "1-6-5": -0.1073, "1-6-7": -0.2013, "1-7-2": -0.3492, "1-7-3": -0.3538, "1-7-4": -0.3614, "1-7-5": -0.363, "1-7-6": -0.2648, "2-1-3": -0.2029, "2-1-4": -0.1503, "2-1-5": -0.2121, "2-1-7": -0.2651, "2-3-1": -0.137, "2-3-4": -0.0631, "2-3-5": -0.0743, "2-3-6": 0.0239, "2-3-7": -0.2284, "2-4-1": -0.1009, "2-4-3": -0.0795, "2-4-5": -0.0887, "2-4-6": 0.0095, "2-4-7": -0.1922, "2-5-1": -0.2119, "2-5-3": -0.1399, "2-5-4": -0.1379, "2-5-6": -0.0509, "2-5-7": -0.3032, "2-6-1": -0.0767, "2-6-3": -0.0048, "2-6-4": -0.0028, "2-6-5": -0.014, "2-6-7": -0.1681, "2-7-3": -0.3009, "2-7-4": -0.2483, "2-7-5": -0.3101, "2-7-6": -0.2119, "3-1-2": 0.1472, "3-1-4": 0.135, "3-1-5": 0.1935, "3-1-6": 0.2917, "3-1-7": 0.0804, "3-2-1": 0.1477, "3-2-4": 0.212, "3-2-5": 0.22, "3-2-6": 0.3182, "3-2-7": 0.0563, "3-4-1": 0.2006, "3-4-2": 0.2772, "3-4-5": 0.2729, "3-4-6": 0.3711, "3-4-7": 0.1092, "3-5-1": 0.2836, "3-5-2": 0.3097, "3-5-4": 0.2974, "3-5-6": 0.5109, "3-5-7": 0.1922, "3-6-4": 0.2652, "3-6-5": 0.3743, "3-6-7": 0.16, "3-7-1": 0.0678, "3-7-2": 0.0433, "3-7-4": 0.031, "3-7-5": 0.0896, "3-7-6": 0.1878, "4-1-2": 0.2519, "4-1-3": 0.1871, "4-1-5": 0.1779, "4-1-6": 0.2761, "4-1-7": 0.1249, "4-2-1": 0.3422, "4-2-3": 0.3636, "4-2-5": 0.3544, "4-2-6": 0.4526, "4-2-7": 0.2509, "4-3-1": 0.253, "4-3-2": 0.3392, "4-3-5": 0.3157, "4-3-6": 0.4139, "4-3-7": 0.1616, "4-5-1": 0.1782, "4-5-2": 0.2644, "4-5-3": 0.2501, "4-5-6": 0.3391, "4-5-7": 0.0868, "4-6-1": 0.3133, "4-6-2": 0.3995, "4-6-3": 0.3853, "4-6-5": 0.3761, "4-6-7": 0.222, "4-7-1": 0.1096, "4-7-2": 0.1453, "4-7-3": 0.0804, "4-7-5": 0.0712, "4-7-6": 0.1694, "5-1-2": -0.4034, "5-1-3": -0.3479, "5-1-4": -0.4156, "5-1-6": -0.2589, "5-1-7": -0.4702, "5-2-1": -0.4029, "5-2-3": -0.3214, "5-2-4": -0.3386, "5-2-6": -0.2324, "5-2-7": -0.4943, "5-3-1": -0.2981, "5-3-2": -0.2721, "5-3-4": -0.2844, "5-3-6": -0.0771, "5-3-7": -0.3895, "5-4-1": -0.35, "5-4-2": -0.2734, "5-4-3": -0.2685, "5-4-6": -0.1795, "5-4-7": -0.4414, "5-6-1": -0.2992, "5-6-2": -0.2731, "5-6-3": -0.1671, "5-6-4": -0.2854, "5-6-7": -0.3906, "5-7-1": -0.4783, "5-7-2": -0.5028, "5-7-3": -0.4474, "5-7-4": -0.5151, "5-7-6": -0.3584, "6-1-3": -0.7634, "6-1-4": -0.8311, "6-1-7": -0.8857, "6-2-3": -0.7369, "6-3-1": -0.775, "6-3-4": -0.7612, "6-3-5": -0.6521, "6-3-7": -0.8664, "6-4-1": -0.7655, "6-4-3": -0.684, "6-5-1": -0.8498, "6-5-3": -0.7177, "6-5-7": -0.9412, "6-7-1": -0.8901, "6-7-4": -0.9269, "6-7-5": -0.8683, "7-1-2": 0.1149, "7-1-3": 0.1102, "7-1-4": 0.1026, "7-1-5": 0.101, "7-1-6": 0.1992, "7-2-1": 0.0291, "7-2-3": -0.0097, "7-2-4": 0.0333, "7-2-5": -0.0189, "7-2-6": 0.0793, "7-3-1": 0.0839, "7-3-2": 0.0498, "7-3-4": 0.0375, "7-3-5": 0.0865, "7-3-6": 0.1847, "7-4-1": 0.0733, "7-4-2": 0.0897, "7-4-3": 0.0345, "7-4-5": 0.0253, "7-4-6": 0.1235, "7-5-1": 0.0135, "7-5-2": -0.0206, "7-5-3": 0.0253, "7-5-4": -0.0328, "7-5-6": 0.1143, "7-6-1": 0.1524, "7-6-2": 0.1183, "7-6-3": 0.1642, "7-6-4": 0.106, "7-6-5": 0.155}};</script><span class="live-id" data-nkid="202612164705"></span>
+      <div class="race-card" style="--pick-color:#e07a1f;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">5R</span>
+          <span class="title">Ａ級準決勝</span>
+          <span class="deadline">締切 12:39</span>
+          
+        </div>
+        <div class="banner-high">7号車 尾野 翔一 が本命（予測1着率 87.8%）</div>
+        <div class="sumbox"><div>◎ <b>7番 尾野 翔一</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>7</b>(94%)</span>　<span class="role-1">軸向き：<b>4</b>(57%)</span>　<span class="role-2">相手：1 5</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span style="background:#C8402A;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">F・C 並び1点・過去136〜140%</span> <b>3-5-6</b><br><span class="dim">万車率 <b style="color:inherit">20%</b> ・ 配当の目安 1,930円(1,120〜3,280円) ・ 中穴率 28%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>7-1-4</s> <s>7-1-5</s> <s>7-4-1</s> <s>7-4-5</s> <s>7-1-3</s> <s>7-4-3</s> <s>7-4-2</s> <s>7-5-3</s> <s>7-3-5</s> <s>7-5-4</s> <s>7-3-2</s> <s>7-2-4</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の7を頭に、来る確率の高い順に合成2倍まで(最大20点)・5点・当たる確率46.2%・合成2.0倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>7-1-4</b> 6.8倍 <span class="dim">(14.4%)</span> ／ <b>7-1-5</b> 10.2倍 <span class="dim">(9.2%)</span> ／ <b>7-4-1</b> 10.3倍 <span class="dim">(8.8%)</span> ／ <b>7-4-5</b> 11.2倍 <span class="dim">(7.6%)</span> ／ <b>7-1-3</b> 15.1倍 <span class="dim">(6.0%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#e07a1f;color:#ffffff">7</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="line-group"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="line-arrow">→</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span></div>
+        
+        
+    <div id="race5_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="background:#fff4de;">
+          <td><span class="aimk">◎</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>尾野 翔一<span class="tg tg-ok">普通</span><br><span class="dim">A1・先頭・捲り</span></td>
+          <td class="lv1" data-car="7"><b>87.8%</b><br><span class="rt-ai">AI 88%</span></td>
+          <td class="lv3" data-car="7">94%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>志佐 明<br><span class="dim">A1・先頭・捲り</span></td>
+          <td class="lv1" data-car="4"><b>4.8%</b><br><span class="rt-ai">AI 4%</span></td>
+          <td class="lv3" data-car="4">57%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>伊藤 歩登<br><span class="dim">A2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="3"><b>2.6%</b><br><span class="rt-ai">AI 3%</span></td>
+          <td class="lv3" data-car="3">32%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>小原 亮哉<br><span class="dim">A1・2番手・マーク</span></td>
+          <td class="lv1" data-car="1"><b>2.4%</b><br><span class="rt-ai">AI 2%</span></td>
+          <td class="lv3" data-car="1">53%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>玉手 翔<br><span class="dim">A1・2番手・差し</span></td>
+          <td class="lv1" data-car="5"><b>1.5%</b><br><span class="rt-ai">AI 2%</span></td>
+          <td class="lv3" data-car="5">40%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>大橋 徹<br><span class="dim">A1・2番手・差し</span></td>
+          <td class="lv1" data-car="2"><b>0.7%</b><br><span class="rt-ai">AI 1%</span></td>
+          <td class="lv3" data-car="2">17%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>田中 秀治<br><span class="dim">A2・3番手・マーク</span></td>
+          <td class="lv1" data-car="6"><b>0.1%</b><br><span class="rt-ai">AI 0%</span></td>
+          <td class="lv3" data-car="6">5%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race6" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164706"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": 0.1166, "1-2-4": 0.162, "1-2-7": 0.1351, "1-3-2": 0.1131, "1-3-4": 0.1819, "1-3-5": 0.1993, "1-3-7": 0.1044, "1-4-2": 0.2269, "1-4-3": 0.2503, "1-4-5": 0.313, "1-4-7": 0.2182, "1-5-2": 0.1885, "1-5-3": 0.1613, "1-5-4": 0.2067, "1-5-7": 0.2304, "1-7-2": 0.1992, "1-7-3": 0.172, "1-7-4": 0.2174, "1-7-5": 0.3421, "2-1-3": -0.0905, "2-1-4": -0.0452, "2-1-5": 0.0132, "2-1-7": -0.0816, "2-3-1": -0.145, "2-3-4": -0.0395, "2-3-5": -0.0823, "2-3-7": -0.1771, "2-4-1": -0.0321, "2-4-3": 0.0281, "2-4-7": -0.0642, "2-5-1": -0.0028, "2-5-4": 0.0015, "2-5-7": -0.0349, "2-7-3": -0.1896, "2-7-4": -0.1442, "2-7-5": -0.0859, "3-1-2": 0.0279, "3-1-4": 0.1062, "3-1-5": 0.1045, "3-1-7": 0.0096, "3-2-1": -0.0231, "3-2-4": 0.092, "3-2-5": 0.0396, "3-2-7": -0.0552, "3-4-1": 0.1044, "3-4-2": 0.1411, "3-4-5": 0.1671, "3-4-7": 0.0723, "3-5-1": 0.0896, "3-5-2": 0.0758, "3-5-4": 0.1541, "3-5-7": 0.0575, "3-7-1": -0.0574, "3-7-2": -0.0713, "3-7-4": 0.0071, "3-7-5": 0.0053, "4-1-2": 0.0042, "4-1-3": 0.0372, "4-1-5": 0.0808, "4-1-7": -0.0141, "4-2-3": 0.0221, "4-2-5": 0.0151, "4-2-7": -0.0797, "4-3-1": 0.0729, "4-3-2": 0.1096, "4-3-5": 0.1356, "4-3-7": 0.0408, "4-5-1": 0.0651, "4-5-3": 0.0843, "4-5-7": 0.033, "4-7-1": -0.0811, "4-7-2": -0.0949, "4-7-3": -0.0619, "4-7-5": -0.0183, "5-1-2": 0.0066, "5-1-3": -0.0206, "5-1-4": 0.0248, "5-1-7": 0.0484, "5-2-1": 0.0319, "5-2-3": -0.0186, "5-2-4": 0.0267, "5-2-7": -0.0002, "5-3-1": 0.0025, "5-3-4": 0.0478, "5-3-7": -0.0296, "5-4-1": 0.1155, "5-4-2": 0.0921, "5-4-3": 0.1155, "5-4-7": 0.0834, "5-7-1": -0.0186, "5-7-2": -0.0925, "5-7-3": -0.1197, "5-7-4": -0.0743, "7-1-2": -0.0849, "7-1-3": -0.112, "7-1-4": -0.0667, "7-1-5": 0.0518, "7-2-1": -0.1099, "7-2-3": -0.1605, "7-2-4": -0.1152, "7-2-5": -0.0472, "7-3-1": -0.1407, "7-3-2": -0.1641, "7-3-4": -0.0954, "7-3-5": -0.078, "7-4-1": -0.0269, "7-4-2": -0.0503, "7-4-3": -0.0269, "7-4-5": 0.0359, "7-5-1": -0.0147, "7-5-2": -0.0887, "7-5-3": -0.1158, "7-5-4": -0.0705}};</script><span class="live-id" data-nkid="202612164706"></span>
+      <div class="race-card" style="--pick-color:#e07a1f;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">6R</span>
+          <span class="title">Ｓ級一般</span>
+          <span class="deadline">締切 13:05</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>7番 天田 裕輝</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>7</b>(77%) <b>1</b>(67%)</span>　<span class="role-1">相手：5 4 3</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><b>買い目(3連単)</b> <span class="dim">見送り(回収率の高い形に当たらない)</span><br><span class="dim">万車率 <b style="color:inherit">24%</b> ・ 配当の目安 5,270円(3,120〜7,670円) ・ 中穴率 55%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>7-1-5</s> <s>7-5-1</s> <s>1-7-5</s> <s>7-1-4</s> <s>1-7-3</s> <s>1-7-4</s> <s>7-4-1</s> <s>1-7-2</s> <s>7-1-3</s> <s>7-1-2</s> <s>3-4-1</s> <s>5-7-1</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・3・4・5・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・11点・当たる確率44.7%・合成2.0倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">2点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>7-1-5</b> 9.1倍 <span class="dim">(11.2%)</span> ／ <b>7-5-1</b> 14.8倍 <span class="dim">(6.0%)</span> ／ <b>1-7-5</b> 21.6倍 <span class="dim">(5.7%)</span> ／ <b>7-1-4</b> 22.8倍 <span class="dim">(3.4%)</span> ／ <b>1-7-3</b> 29.1倍 <span class="dim">(3.3%)</span> ／ <b>1-7-4</b> 33.7倍 <span class="dim">(2.9%)</span> ／ <b>7-4-1</b> 31.2倍 <span class="dim">(2.5%)</span> ／ <b>1-7-2</b> 38.3倍 <span class="dim">(2.5%)</span> ／ <b>7-1-3</b> 29.1倍 <span class="dim">(2.5%)</span> ／ <b>7-1-2</b> 30.1倍 <span class="dim">(2.4%)</span> ／ <b>7-5-3</b> 31.2倍 <span class="dim">(2.2%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="line-arrow">→</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="line-arrow">→</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span></div>
+        
+        
+    <div id="race6_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>天田 裕輝<span class="tg tg-ok">普通</span><br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="7"><b>41.8%</b><br><span class="rt-ai">AI 37%</span></td>
+          <td class="lv3" data-car="7">77%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>浮島 知稀<br><span class="dim">S2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="1"><b>21.9%</b><br><span class="rt-ai">AI 35%</span></td>
+          <td class="lv3" data-car="1">67%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>稲垣 裕之<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="3"><b>12.9%</b><br><span class="rt-ai">AI 11%</span></td>
+          <td class="lv3" data-car="3">38%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>北川 大五郎<br><span class="dim">S2・先頭・差し</span></td>
+          <td class="lv1" data-car="4"><b>10.8%</b><br><span class="rt-ai">AI 7%</span></td>
+          <td class="lv3" data-car="4">41%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>望月 永悟<br><span class="dim">S2・3番手・マーク</span></td>
+          <td class="lv1" data-car="5"><b>10.1%</b><br><span class="rt-ai">AI 5%</span></td>
+          <td class="lv3" data-car="5">55%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>野村 典嗣<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="2"><b>2.4%</b><br><span class="rt-ai">AI 5%</span></td>
+          <td class="lv3" data-car="2">22%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race7" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164707"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.0048, "1-2-4": 0.0291, "1-2-5": 0.1019, "1-2-6": 0.0274, "1-2-7": 0.047, "1-3-2": -0.073, "1-3-4": -0.1333, "1-3-5": -0.0605, "1-3-6": -0.0338, "1-3-7": -0.0648, "1-4-2": -0.0437, "1-4-3": -0.1379, "1-4-5": -0.0312, "1-4-6": -0.1057, "1-4-7": -0.086, "1-5-2": 0.0735, "1-5-3": -0.0206, "1-5-4": 0.0133, "1-5-6": 0.0116, "1-5-7": 0.0313, "1-6-2": 0.0256, "1-6-3": 0.0326, "1-6-4": -0.0346, "1-6-5": 0.0382, "1-6-7": 0.0339, "1-7-2": 0.0667, "1-7-3": 0.0231, "1-7-4": 0.0065, "1-7-5": 0.0793, "1-7-6": 0.0554, "2-1-3": 0.2163, "2-1-4": 0.2598, "2-1-5": 0.3326, "2-1-7": 0.2586, "2-3-1": 0.1615, "2-3-4": 0.2129, "2-3-6": 0.2522, "2-4-1": 0.2918, "2-4-3": 0.2997, "2-4-5": 0.4729, "2-4-6": 0.332, "2-4-7": 0.2914, "2-5-1": 0.2391, "2-5-3": 0.247, "2-5-4": 0.3411, "2-5-6": 0.2793, "2-5-7": 0.2387, "2-6-3": 0.3186, "2-6-4": 0.3115, "2-6-5": 0.3844, "2-7-1": 0.2025, "2-7-3": 0.1599, "2-7-4": 0.2033, "2-7-5": 0.2762, "2-7-6": 0.1921, "3-1-2": -0.1248, "3-1-4": -0.185, "3-1-5": -0.1122, "3-1-6": -0.076, "3-1-7": -0.1261, "3-2-1": -0.1113, "3-2-4": -0.0695, "3-2-5": 0.0033, "3-2-6": -0.011, "3-2-7": -0.1117, "3-4-1": -0.2424, "3-4-2": -0.1403, "3-4-5": -0.1277, "3-4-6": -0.1421, "3-4-7": -0.2427, "3-5-1": -0.1275, "3-5-2": -0.0254, "3-5-4": -0.0857, "3-5-6": -0.0272, "3-6-1": -0.0799, "3-6-2": -0.0284, "3-6-4": -0.0887, "3-6-5": -0.0158, "3-6-7": -0.0803, "3-7-1": -0.1816, "3-7-2": -0.1807, "3-7-4": -0.2409, "3-7-5": -0.1681, "3-7-6": -0.1319, "4-1-2": 0.0666, "4-1-3": -0.0371, "4-1-5": 0.0792, "4-1-6": -0.0049, "4-1-7": 0.0051, "4-2-1": 0.0655, "4-2-3": 0.0734, "4-2-5": 0.2403, "4-2-6": 0.1056, "4-2-7": 0.0651, "4-3-1": -0.0899, "4-3-2": 0.0218, "4-3-5": 0.0344, "4-3-6": 0.0008, "4-3-7": -0.0903, "4-5-1": -0.0119, "4-5-2": 0.1503, "4-5-3": -0.004, "4-5-6": 0.0282, "4-5-7": -0.0123, "4-6-1": 0.0088, "4-6-2": 0.1204, "4-6-5": 0.133, "4-6-7": 0.0084, "4-7-1": -0.0491, "4-7-2": 0.012, "4-7-3": -0.0917, "4-7-5": 0.0246, "4-7-6": -0.0595, "5-1-2": 0.3423, "5-1-3": 0.2385, "5-1-4": 0.282, "5-1-6": 0.2708, "5-1-7": 0.2808, "5-2-1": 0.2771, "5-2-3": 0.285, "5-2-4": 0.3791, "5-2-6": 0.3173, "5-2-7": 0.2767, "5-3-1": 0.1834, "5-3-4": 0.2347, "5-3-6": 0.2741, "5-3-7": 0.183, "5-4-1": 0.1464, "5-4-2": 0.3086, "5-4-3": 0.1543, "5-4-6": 0.1866, "5-4-7": 0.146, "5-6-1": 0.282, "5-6-2": 0.3936, "5-6-3": 0.3404, "5-6-7": 0.2816, "5-7-1": 0.2244, "5-7-2": 0.2855, "5-7-3": 0.1817, "5-7-4": 0.2252, "5-7-6": 0.214, "6-1-2": 0.139, "6-1-3": 0.1556, "6-1-4": 0.0787, "6-1-5": 0.1516, "6-1-7": 0.1377, "6-2-1": 0.1524, "6-2-3": 0.2204, "6-2-4": 0.1941, "6-2-5": 0.267, "6-2-7": 0.152, "6-3-1": 0.1912, "6-3-2": 0.2427, "6-3-4": 0.1824, "6-3-7": 0.1908, "6-4-1": 0.0214, "6-4-2": 0.1234, "6-4-3": 0.0894, "6-4-7": 0.021, "6-5-1": 0.1362, "6-5-7": 0.1358, "6-7-4": 0.0228, "7-1-2": -0.0003, "7-1-3": -0.0439, "7-1-4": -0.0606, "7-1-5": 0.0123, "7-1-6": -0.0116, "7-2-1": 0.0299, "7-2-3": -0.0223, "7-2-4": 0.0115, "7-2-5": 0.0844, "7-2-6": 0.0099, "7-3-1": -0.0813, "7-3-2": -0.09, "7-3-4": -0.1503, "7-3-5": -0.0774, "7-3-6": -0.0508, "7-4-1": -0.1013, "7-4-2": -0.0594, "7-4-3": -0.1536, "7-4-5": -0.0468, "7-4-6": -0.1213, "7-5-1": 0.0138, "7-5-2": 0.0557, "7-5-3": -0.0385, "7-5-4": -0.0046, "7-5-6": -0.0062, "7-6-1": 0.0173, "7-6-3": 0.0156}};</script><span class="live-id" data-nkid="202612164707"></span>
+      <div class="race-card" style="--pick-color:#ffffff;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">7R</span>
+          <span class="title">Ｓ級一般</span>
+          <span class="deadline">締切 13:31</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>1番 小西 晴己</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>1</b>(74%)</span>　<span class="role-1">軸向き：<b>4</b>(67%)</span>　<span class="role-2">相手：7 2</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span style="background:#C8402A;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">C 並び1点・過去122%</span> <b>2-4-5</b><br><span class="dim">万車率 <b style="color:inherit">39%</b> ・ 配当の目安 8,080円(4,040〜12,580円) ・ 中穴率 63%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>1-7-4</s> <s>1-7-3</s> <s>4-1-7</s> <s>1-4-7</s> <s>1-4-5</s> <s>4-1-2</s> <s>1-4-2</s> <s>4-1-5</s> <s>1-7-2</s> <s>1-7-5</s> <s>1-2-4</s> <s>4-5-1</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・4・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・15点・当たる確率44.2%・合成2.1倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-n">1点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>1-7-4</b> 15.9倍 <span class="dim">(6.4%)</span> ／ <b>1-7-3</b> 23.5倍 <span class="dim">(4.1%)</span> ／ <b>4-1-7</b> 23.5倍 <span class="dim">(4.0%)</span> ／ <b>1-4-7</b> 24.0倍 <span class="dim">(3.5%)</span> ／ <b>1-4-5</b> 26.3倍 <span class="dim">(3.4%)</span> ／ <b>4-1-2</b> 29.8倍 <span class="dim">(3.2%)</span> ／ <b>1-4-2</b> 28.3倍 <span class="dim">(3.1%)</span> ／ <b>4-1-5</b> 34.3倍 <span class="dim">(2.8%)</span> ／ <b>1-7-2</b> 37.7倍 <span class="dim">(2.5%)</span> ／ <b>1-7-5</b> 40.4倍 <span class="dim">(2.3%)</span> ／ <b>4-1-3</b> 37.7倍 <span class="dim">(2.2%)</span> ／ <b>1-4-3</b> 40.4倍 <span class="dim">(1.8%)</span> ／ <b>4-2-5</b> 59.6倍 <span class="dim">(1.7%)</span> ／ <b>1-2-4</b> 51.4倍 <span class="dim">(1.6%)</span> ／ <b>7-1-4</b> 47.1倍 <span class="dim">(1.6%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="line-arrow">→</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="line-arrow">→</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span></div>
+        
+        
+    <div id="race7_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>小西 晴己<span class="tg tg-ok">普通</span><br><span class="dim">S2・先頭・捲り</span></td>
+          <td class="lv1" data-car="1"><b>39.7%</b><br><span class="rt-ai">AI 34%</span></td>
+          <td class="lv3" data-car="1">74%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>佐伯 翔<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="4"><b>27.7%</b><br><span class="rt-ai">AI 18%</span></td>
+          <td class="lv3" data-car="4">67%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>今藤 康裕<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="7"><b>10.6%</b><br><span class="rt-ai">AI 14%</span></td>
+          <td class="lv3" data-car="7">47%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>柿沼 信也<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="3"><b>4.2%</b><br><span class="rt-ai">AI 11%</span></td>
+          <td class="lv3" data-car="3">29%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>植原 琢也<br><span class="dim">S2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="6"><b>3.1%</b><br><span class="rt-ai">AI 10%</span></td>
+          <td class="lv3" data-car="6">14%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>奥村 諭志<br><span class="dim">S2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="2"><b>7.8%</b><br><span class="rt-ai">AI 7%</span></td>
+          <td class="lv3" data-car="2">37%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>房州 輝也<br><span class="dim">S2・3番手・差し</span></td>
+          <td class="lv1" data-car="5"><b>6.9%</b><br><span class="rt-ai">AI 5%</span></td>
+          <td class="lv3" data-car="5">32%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race8" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164708"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.0015, "1-2-4": 0.0938, "1-2-5": -0.0301, "1-2-6": 0.0876, "1-2-7": 0.1797, "1-3-2": -0.0537, "1-3-4": 0.0371, "1-3-5": -0.0362, "1-3-6": 0.0815, "1-3-7": 0.1231, "1-4-2": 0.0374, "1-4-3": 0.033, "1-4-5": 0.0044, "1-4-6": 0.1221, "1-4-7": 0.2647, "1-5-2": -0.1472, "1-5-3": -0.101, "1-5-4": -0.0563, "1-5-6": -0.012, "1-5-7": 0.0296, "1-6-3": 0.068, "1-6-4": 0.1127, "1-6-5": 0.0393, "1-7-2": 0.037, "1-7-3": 0.0326, "1-7-4": 0.1784, "1-7-5": 0.004, "1-7-6": 0.1217, "2-1-3": -0.0641, "2-1-4": 0.0215, "2-1-5": -0.0928, "2-1-6": 0.0249, "2-1-7": 0.1074, "2-3-1": -0.0097, "2-3-4": 0.0153, "2-3-5": 0.0021, "2-3-6": 0.1198, "2-4-1": 0.0869, "2-4-3": 0.0262, "2-4-5": -0.0024, "2-4-6": 0.1153, "2-4-7": 0.1978, "2-5-1": -0.1033, "2-5-3": -0.0629, "2-5-4": -0.0783, "2-5-6": 0.0262, "2-5-7": 0.0076, "2-6-1": 0.0644, "2-6-3": 0.1049, "2-6-4": 0.0894, "2-6-5": 0.0762, "2-7-1": 0.1475, "2-7-3": 0.0868, "2-7-4": 0.1725, "2-7-5": 0.0582, "2-7-6": 0.1759, "3-1-2": -0.0048, "3-1-4": 0.0765, "3-1-5": 0.0223, "3-1-6": 0.14, "3-1-7": 0.1624, "3-2-1": 0.1019, "3-2-4": 0.1268, "3-2-5": 0.1232, "3-2-6": 0.2409, "3-2-7": 0.2127, "3-4-1": 0.1414, "3-4-2": 0.0851, "3-4-5": 0.1122, "3-4-6": 0.2299, "3-4-7": 0.2523, "3-5-1": 0.0935, "3-5-2": 0.0879, "3-5-4": 0.1185, "3-5-6": 0.2894, "3-5-7": 0.2044, "3-6-1": 0.1037, "3-6-2": 0.098, "3-6-4": 0.1287, "3-6-5": 0.1756, "3-7-1": 0.2044, "3-7-2": 0.1481, "3-7-4": 0.2294, "3-7-5": 0.1752, "3-7-6": 0.2929, "4-1-2": 0.2524, "4-1-3": 0.2479, "4-1-5": 0.2193, "4-1-6": 0.337, "4-1-7": 0.4859, "4-2-1": 0.2681, "4-2-3": 0.1978, "4-2-5": 0.1692, "4-2-6": 0.2869, "4-2-7": 0.379, "4-3-1": 0.211, "4-3-2": 0.1451, "4-3-5": 0.1626, "4-3-6": 0.2803, "4-3-7": 0.3219, "4-5-1": 0.1176, "4-5-2": 0.0517, "4-5-3": 0.0978, "4-5-6": 0.1869, "4-5-7": 0.2284, "4-6-1": 0.287, "4-6-3": 0.2673, "4-6-5": 0.2386, "4-6-7": 0.3979, "4-7-1": 0.3527, "4-7-2": 0.2363, "4-7-3": 0.2319, "4-7-5": 0.2033, "4-7-6": 0.321, "5-1-2": -0.3381, "5-1-3": -0.2824, "5-1-4": -0.2568, "5-1-6": -0.1933, "5-1-7": -0.1709, "5-2-1": -0.2316, "5-2-3": -0.1816, "5-2-4": -0.2066, "5-2-6": -0.0925, "5-2-7": -0.1207, "5-3-1": -0.2523, "5-3-2": -0.258, "5-3-4": -0.2273, "5-3-6": -0.0626, "5-3-7": -0.1414, "5-4-1": -0.1919, "5-4-2": -0.2482, "5-4-3": -0.1924, "5-4-6": -0.1034, "5-4-7": -0.081, "5-6-1": -0.2298, "5-6-2": -0.2355, "5-6-3": -0.1292, "5-6-4": -0.2048, "5-6-7": -0.1189, "5-7-1": -0.1291, "5-7-2": -0.1854, "5-7-3": -0.1297, "5-7-4": -0.1042, "5-7-6": -0.0406, "6-1-4": 0.2617, "6-1-5": 0.2076, "6-1-7": 0.3476, "6-2-1": 0.2858, "6-2-3": 0.3358, "6-2-4": 0.3107, "6-2-5": 0.3071, "6-3-1": 0.2134, "6-3-4": 0.2384, "6-3-5": 0.2854, "6-3-7": 0.3243, "6-4-1": 0.3271, "6-4-3": 0.3266, "6-5-1": 0.1198, "6-5-2": 0.1141, "6-5-3": 0.2204, "6-5-7": 0.2307, "6-7-4": 0.4126, "7-1-2": 0.2105, "7-1-3": 0.2061, "7-1-4": 0.3519, "7-1-5": 0.1775, "7-1-6": 0.2952, "7-2-1": 0.3932, "7-2-3": 0.323, "7-2-4": 0.4182, "7-2-5": 0.2943, "7-2-6": 0.412, "7-3-1": 0.3386, "7-3-2": 0.2727, "7-3-4": 0.3635, "7-3-6": 0.4079, "7-4-1": 0.4173, "7-4-2": 0.3009, "7-4-3": 0.2965, "7-4-5": 0.2678, "7-4-6": 0.3855, "7-5-1": 0.2449, "7-5-2": 0.179, "7-5-3": 0.2252, "7-5-4": 0.2699, "7-5-6": 0.3142, "7-6-1": 0.4121, "7-6-2": 0.3462, "7-6-3": 0.3923, "7-6-4": 0.437}};</script><span class="live-id" data-nkid="202612164708"></span>
+      <div class="race-card" style="--pick-color:#d8322a;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">8R</span>
+          <span class="title">Ｓ級選抜</span>
+          <span class="deadline">締切 13:57</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>3番 格清 洋介</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>5</b>(62%) <b>3</b>(53%)</span>　<span class="role-1">軸向き：<b>4</b>(61%)</span>　<span class="role-2">相手：1</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span style="background:#C8402A;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">C 並び1点・過去122%</span> <b>4-1-7</b><br><span class="dim">万車率 <b style="color:#C8402A">43%</b> ・ 配当の目安 7,790円(5,060〜12,660円) ・ 中穴率 68%</span><br><details style="display:inline"><summary class="dim">消し目 14組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>3-5-6</s> <s>4-5-3</s> <s>3-5-4</s> <s>5-3-6</s> <s>3-5-1</s> <s>3-5-2</s> <s>4-1-7</s> <s>5-4-3</s> <s>5-3-4</s> <s>3-4-5</s> <s>5-4-6</s> <s>4-2-1</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の3・4・5を頭に、来る確率の高い順に合成2倍まで(最大20点)・18点・当たる確率44.8%・合成2.0倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">2点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>3-5-6</b> 28.1倍 <span class="dim">(4.4%)</span> ／ <b>4-5-3</b> 26.6倍 <span class="dim">(3.7%)</span> ／ <b>3-5-4</b> 27.3倍 <span class="dim">(3.7%)</span> ／ <b>5-3-6</b> 25.9倍 <span class="dim">(3.3%)</span> ／ <b>3-5-1</b> 29.8倍 <span class="dim">(3.2%)</span> ／ <b>3-5-2</b> 33.7倍 <span class="dim">(2.8%)</span> ／ <b>4-1-7</b> 50.6倍 <span class="dim">(2.7%)</span> ／ <b>5-4-3</b> 28.1倍 <span class="dim">(2.6%)</span> ／ <b>5-3-4</b> 28.9倍 <span class="dim">(2.4%)</span> ／ <b>3-4-5</b> 40.5倍 <span class="dim">(2.3%)</span> ／ <b>5-3-1</b> 29.8倍 <span class="dim">(2.2%)</span> ／ <b>3-4-1</b> 44.0倍 <span class="dim">(2.1%)</span> ／ <b>4-2-1</b> 56.2倍 <span class="dim">(1.8%)</span> ／ <b>5-3-2</b> 37.5倍 <span class="dim">(1.7%)</span> ／ <b>4-5-6</b> 56.2倍 <span class="dim">(1.7%)</span> ／ <b>4-5-7</b> 63.3倍 <span class="dim">(1.5%)</span> ／ <b>4-1-5</b> 63.3倍 <span class="dim">(1.5%)</span> ／ <b>5-4-1</b> 48.2倍 <span class="dim">(1.3%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="line-arrow">→</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="line-arrow">→</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span></div>
+        
+        
+    <div id="race8_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>格清 洋介<span class="tg tg-ok">普通</span><br><span class="dim">S2・先頭・捲り</span></td>
+          <td class="lv1" data-car="3"><b>26.5%</b><br><span class="rt-ai">AI 36%</span></td>
+          <td class="lv3" data-car="3">53%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>中田 健太<br><span class="dim">S2・2番手・マーク</span></td>
+          <td class="lv1" data-car="5"><b>23.3%</b><br><span class="rt-ai">AI 33%</span></td>
+          <td class="lv3" data-car="5">62%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>松岡 貴久<br><span class="dim">S1・先頭・差し</span></td>
+          <td class="lv1" data-car="4"><b>22.7%</b><br><span class="rt-ai">AI 13%</span></td>
+          <td class="lv3" data-car="4">61%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>山口 貴嗣<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="1"><b>9.7%</b><br><span class="rt-ai">AI 11%</span></td>
+          <td class="lv3" data-car="1">46%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>荒澤 貴史<br><span class="dim">S2・先頭・マーク</span></td>
+          <td class="lv1" data-car="2"><b>5.6%</b><br><span class="rt-ai">AI 4%</span></td>
+          <td class="lv3" data-car="2">26%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>内田 英介<br><span class="dim">S2・3番手・差し</span></td>
+          <td class="lv1" data-car="6"><b>2.3%</b><br><span class="rt-ai">AI 3%</span></td>
+          <td class="lv3" data-car="6">24%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>佐々木 翔一<br><span class="dim">S2・3番手・差し</span></td>
+          <td class="lv1" data-car="7"><b>10.0%</b><br><span class="rt-ai">AI 1%</span></td>
+          <td class="lv3" data-car="7">28%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race9" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164709"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.0241, "1-2-4": -0.0778, "1-2-5": 0.0129, "1-2-6": -0.0452, "1-2-7": -0.048, "1-3-2": -0.0615, "1-3-4": -0.0519, "1-3-5": 0.0388, "1-3-6": -0.0193, "1-3-7": 0.0284, "1-4-2": -0.0762, "1-4-3": -0.013, "1-4-5": 0.024, "1-4-6": -0.0341, "1-4-7": -0.0369, "1-5-2": -0.0487, "1-5-3": 0.0146, "1-5-4": -0.0391, "1-5-6": -0.0065, "1-5-7": -0.0093, "1-6-2": -0.0409, "1-6-3": 0.0224, "1-6-4": -0.0313, "1-6-5": 0.0594, "1-7-2": -0.1503, "1-7-3": -0.0364, "1-7-4": -0.1407, "1-7-5": -0.05, "1-7-6": -0.1081, "2-1-3": 0.1162, "2-1-4": 0.0625, "2-1-5": 0.1436, "2-1-6": 0.0951, "2-1-7": 0.0923, "2-3-1": 0.1822, "2-3-4": 0.1585, "2-3-5": 0.1891, "2-3-6": 0.1911, "2-3-7": 0.2389, "2-4-1": 0.1674, "2-4-3": 0.1974, "2-4-5": 0.1743, "2-4-6": 0.1763, "2-4-7": 0.1735, "2-5-1": 0.2017, "2-5-3": 0.1812, "2-5-4": 0.1274, "2-5-6": 0.1601, "2-5-7": 0.1573, "2-6-1": 0.2028, "2-6-3": 0.2328, "2-6-4": 0.1791, "2-6-5": 0.2096, "2-6-7": 0.2089, "2-7-1": 0.0934, "2-7-3": 0.174, "2-7-4": 0.0697, "2-7-5": 0.1003, "2-7-6": 0.1023, "3-1-2": -0.1006, "3-1-4": -0.091, "3-1-5": -0.0099, "3-1-6": -0.0584, "3-1-7": -0.0011, "3-2-1": 0.0028, "3-2-4": -0.0209, "3-2-5": 0.0097, "3-2-6": 0.0117, "3-2-7": 0.0691, "3-4-1": 0.0139, "3-4-2": -0.0193, "3-4-5": 0.0208, "3-4-6": 0.0228, "3-4-7": 0.0802, "3-5-1": 0.048, "3-5-2": -0.0358, "3-5-4": -0.0263, "3-5-6": 0.0063, "3-5-7": 0.0637, "3-6-1": 0.0493, "3-6-2": 0.016, "3-6-4": 0.0256, "3-6-5": 0.0562, "3-6-7": 0.1156, "3-7-1": 0.0899, "3-7-2": 0.0566, "3-7-4": 0.0662, "3-7-5": 0.0968, "3-7-6": 0.0988, "4-1-2": -0.0394, "4-1-3": 0.0239, "4-1-5": 0.0513, "4-1-6": 0.0028, "4-1-7": -0.0, "4-2-1": 0.064, "4-2-3": 0.094, "4-2-5": 0.0708, "4-2-6": 0.0729, "4-2-7": 0.0701, "4-3-1": 0.0899, "4-3-2": 0.0566, "4-3-5": 0.0967, "4-3-6": 0.0988, "4-3-7": 0.1466, "4-5-1": 0.1098, "4-5-2": 0.026, "4-5-3": 0.0892, "4-5-6": 0.0681, "4-5-7": 0.0653, "4-6-1": 0.1103, "4-6-2": 0.077, "4-6-5": 0.1171, "4-6-7": 0.1163, "4-7-1": 0.0011, "4-7-2": -0.0322, "4-7-3": 0.0816, "4-7-5": 0.0079, "4-7-6": 0.01, "5-1-2": 0.0858, "5-1-3": 0.1491, "5-1-4": 0.0954, "5-1-6": 0.128, "5-1-7": 0.1252, "5-2-1": 0.0995, "5-2-3": 0.0694, "5-2-4": 0.0157, "5-2-6": 0.0483, "5-2-7": 0.0455, "5-3-1": 0.1252, "5-3-2": 0.0318, "5-3-4": 0.0414, "5-3-6": 0.074, "5-3-7": 0.1217, "5-4-1": 0.1111, "5-4-2": 0.0176, "5-4-3": 0.0809, "5-4-6": 0.0598, "5-4-7": 0.057, "5-6-1": 0.1471, "5-6-2": 0.0537, "5-6-3": 0.117, "5-6-4": 0.0632, "5-6-7": 0.093, "5-7-1": 0.0368, "5-7-2": -0.0566, "5-7-3": 0.0572, "5-7-4": -0.047, "5-7-6": -0.0144, "6-1-4": 0.259, "6-1-7": 0.2888, "6-2-1": 0.3528, "6-2-3": 0.3828, "6-2-4": 0.329, "6-2-5": 0.3596, "6-2-7": 0.3589, "6-3-1": 0.3787, "6-3-2": 0.3454, "6-3-4": 0.355, "6-3-5": 0.3856, "6-3-7": 0.4354, "6-4-1": 0.3637, "6-4-2": 0.3304, "6-4-3": 0.3937, "6-4-5": 0.3705, "6-4-7": 0.3698, "6-5-1": 0.3993, "6-5-3": 0.3787, "6-5-7": 0.3548, "6-7-2": 0.2565, "6-7-4": 0.2661, "7-1-2": -0.2706, "7-1-3": -0.1472, "7-1-4": -0.261, "7-1-5": -0.1799, "7-1-6": -0.2284, "7-2-1": -0.1672, "7-2-3": -0.0771, "7-2-4": -0.1909, "7-2-5": -0.1604, "7-2-6": -0.1583, "7-3-1": -0.0973, "7-3-2": -0.1306, "7-3-4": -0.121, "7-3-5": -0.0905, "7-3-6": -0.0884, "7-4-1": -0.1561, "7-4-2": -0.1894, "7-4-3": -0.066, "7-4-5": -0.1493, "7-4-6": -0.1472, "7-5-1": -0.1217, "7-5-2": -0.2055, "7-5-3": -0.0821, "7-5-4": -0.1959, "7-5-6": -0.1633, "7-6-1": -0.1209, "7-6-2": -0.1541, "7-6-3": -0.0307, "7-6-4": -0.1446, "7-6-5": -0.114}};</script><span class="live-id" data-nkid="202612164709"></span>
+      <div class="race-card" style="--pick-color:#e8c221;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">9R</span>
+          <span class="title">Ｓ級選抜</span>
+          <span class="deadline">締切 14:23</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>5番 塚本 瑠羽</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>5</b>(56%)</span>　<span class="role-1">軸向き：<b>2</b>(55%)</span>　<span class="role-2">相手：7 3 1</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><b>買い目(3連単)</b> <span class="dim">見送り(回収率の高い形に当たらない)</span><br><span class="dim">万車率 <b style="color:#C8402A">46%</b> ・ 配当の目安 9,150円(6,990〜13,210円) ・ 中穴率 89%</span><br><details style="display:inline"><summary class="dim">消し目 12組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>5-1-2</s> <s>5-7-2</s> <s>3-7-2</s> <s>7-3-2</s> <s>1-5-2</s> <s>5-7-3</s> <s>3-2-7</s> <s>5-1-7</s> <s>3-7-5</s> <s>5-1-4</s> <s>7-2-1</s> <s>7-3-5</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・2・3・5・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・20点・当たる確率35.2%・合成2.6倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>5-1-2</b> 27.6倍 <span class="dim">(4.0%)</span> ／ <b>5-7-2</b> 32.1倍 <span class="dim">(2.8%)</span> ／ <b>3-7-2</b> 44.0倍 <span class="dim">(2.2%)</span> ／ <b>7-3-2</b> 39.6倍 <span class="dim">(2.1%)</span> ／ <b>1-5-2</b> 42.4倍 <span class="dim">(2.0%)</span> ／ <b>5-7-3</b> 51.7倍 <span class="dim">(1.8%)</span> ／ <b>3-2-7</b> 54.0倍 <span class="dim">(1.8%)</span> ／ <b>5-1-7</b> 56.6倍 <span class="dim">(1.7%)</span> ／ <b>3-7-5</b> 59.4倍 <span class="dim">(1.6%)</span> ／ <b>5-1-4</b> 59.4倍 <span class="dim">(1.6%)</span> ／ <b>2-3-7</b> 69.9倍 <span class="dim">(1.5%)</span> ／ <b>2-5-3</b> 69.9倍 <span class="dim">(1.4%)</span> ／ <b>5-3-7</b> 66.0倍 <span class="dim">(1.4%)</span> ／ <b>3-7-1</b> 66.0倍 <span class="dim">(1.4%)</span> ／ <b>7-3-5</b> 56.6倍 <span class="dim">(1.4%)</span> ／ <b>3-5-7</b> 66.0倍 <span class="dim">(1.4%)</span> ／ <b>7-2-1</b> 54.0倍 <span class="dim">(1.3%)</span> ／ <b>5-3-2</b> 66.0倍 <span class="dim">(1.3%)</span> ／ <b>3-7-4</b> 69.9倍 <span class="dim">(1.3%)</span> ／ <b>5-2-4</b> 66.0倍 <span class="dim">(1.3%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="line-arrow">→</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="line-group"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span></div>
+        
+        
+    <div id="race9_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>塚本 瑠羽<span class="tg tg-ok">普通</span><br><span class="dim">S2・先頭・捲り</span></td>
+          <td class="lv1" data-car="5"><b>25.2%</b><br><span class="rt-ai">AI 30%</span></td>
+          <td class="lv3" data-car="5">56%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>原 大智<br><span class="dim">S2・先頭・捲り</span></td>
+          <td class="lv1" data-car="3"><b>18.1%</b><br><span class="rt-ai">AI 15%</span></td>
+          <td class="lv3" data-car="3">47%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>志村 龍己<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="1"><b>10.7%</b><br><span class="rt-ai">AI 15%</span></td>
+          <td class="lv3" data-car="1">41%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>坂口 晃輔<br><span class="dim">S1・先頭・差し</span></td>
+          <td class="lv1" data-car="2"><b>16.2%</b><br><span class="rt-ai">AI 14%</span></td>
+          <td class="lv3" data-car="2">55%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>佐藤 和也<br><span class="dim">S1・2番手・差し</span></td>
+          <td class="lv1" data-car="7"><b>18.5%</b><br><span class="rt-ai">AI 12%</span></td>
+          <td class="lv3" data-car="7">55%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>田中 誠<br><span class="dim">S1・先頭・差し</span></td>
+          <td class="lv1" data-car="4"><b>8.3%</b><br><span class="rt-ai">AI 10%</span></td>
+          <td class="lv3" data-car="4">34%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>山口 貴弘<br><span class="dim">S2・先頭・マーク</span></td>
+          <td class="lv1" data-car="6"><b>3.0%</b><br><span class="rt-ai">AI 4%</span></td>
+          <td class="lv3" data-car="6">12%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race10" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164710"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.018, "1-2-4": 0.0614, "1-2-5": -0.0147, "1-2-6": -0.01, "1-2-7": -0.043, "1-3-2": -0.1118, "1-3-4": 0.0343, "1-3-5": 0.0087, "1-3-6": -0.0371, "1-3-7": -0.0702, "1-4-2": 0.0597, "1-4-3": 0.1264, "1-4-5": 0.1297, "1-4-6": 0.1344, "1-4-7": 0.1013, "1-5-2": -0.0498, "1-5-3": 0.0674, "1-5-4": 0.0963, "1-5-6": 0.0249, "1-5-7": -0.0081, "1-6-2": 0.0028, "1-6-3": 0.0695, "1-6-4": 0.1489, "1-6-5": 0.0728, "1-7-2": -0.0325, "1-7-3": 0.0342, "1-7-4": 0.1136, "1-7-5": 0.0375, "1-7-6": 0.0422, "2-1-3": -0.0102, "2-1-4": 0.0596, "2-1-5": -0.0069, "2-1-6": -0.0022, "2-1-7": -0.0352, "2-3-1": -0.0701, "2-3-4": -0.0583, "2-3-5": -0.0237, "2-3-6": -0.0695, "2-3-7": -0.1026, "2-4-1": 0.0022, "2-4-3": -0.0559, "2-4-5": -0.0526, "2-4-6": -0.0479, "2-4-7": -0.0809, "2-5-1": -0.0088, "2-5-3": 0.0343, "2-5-4": 0.003, "2-5-6": -0.0083, "2-5-7": -0.0413, "2-6-1": 0.0448, "2-6-3": 0.0373, "2-6-4": 0.0566, "2-6-5": 0.0407, "2-6-7": 0.0123, "2-7-1": 0.0094, "2-7-3": 0.0019, "2-7-4": 0.0211, "2-7-5": 0.0052, "2-7-6": 0.0099, "3-1-2": -0.1769, "3-1-4": -0.0404, "3-1-5": -0.0468, "3-1-6": -0.1022, "3-1-7": -0.1352, "3-2-1": -0.143, "3-2-4": -0.1312, "3-2-5": -0.087, "3-2-6": -0.1424, "3-2-7": -0.1755, "3-4-1": -0.0997, "3-4-2": -0.2244, "3-4-5": -0.0943, "3-4-6": -0.1498, "3-4-7": -0.1828, "3-5-1": -0.0643, "3-5-2": -0.1385, "3-5-4": -0.0526, "3-5-6": -0.0638, "3-5-7": -0.0968, "3-6-2": -0.1315, "3-6-4": -0.0456, "3-6-5": -0.0014, "3-7-1": -0.0923, "3-7-2": -0.1665, "3-7-4": -0.0806, "3-7-5": -0.0364, "4-1-2": -0.1229, "4-1-3": -0.0563, "4-1-5": -0.0529, "4-1-6": -0.0483, "4-1-7": -0.0813, "4-2-1": -0.0727, "4-2-3": -0.1403, "4-2-5": -0.137, "4-2-6": -0.1323, "4-2-7": -0.1654, "4-3-1": -0.1017, "4-3-2": -0.236, "4-3-5": -0.1154, "4-3-6": -0.1613, "4-3-7": -0.1943, "4-5-1": -0.0382, "4-5-2": -0.1725, "4-5-3": -0.0553, "4-5-6": -0.0978, "4-5-7": -0.1308, "4-6-1": 0.0123, "4-6-3": -0.0554, "4-6-5": -0.0521, "4-6-7": -0.0804, "4-7-1": -0.0226, "4-7-2": -0.1569, "4-7-3": -0.0903, "4-7-5": -0.0869, "4-7-6": -0.0823, "5-1-2": 0.1047, "5-1-3": 0.2315, "5-1-4": 0.2411, "5-1-6": 0.1793, "5-1-7": 0.1463, "5-2-1": 0.1378, "5-2-3": 0.1905, "5-2-4": 0.1496, "5-2-6": 0.1383, "5-2-7": 0.1053, "5-3-1": 0.2612, "5-3-2": 0.187, "5-3-4": 0.2729, "5-3-6": 0.2617, "5-3-7": 0.2287, "5-4-1": 0.1833, "5-4-2": 0.0586, "5-4-3": 0.1854, "5-4-6": 0.1333, "5-4-7": 0.1002, "5-6-1": 0.2259, "5-6-2": 0.1518, "5-6-3": 0.2786, "5-6-4": 0.2377, "5-6-7": 0.1934, "5-7-1": 0.1906, "5-7-2": 0.1164, "5-7-3": 0.2432, "5-7-4": 0.2023, "5-7-6": 0.1911, "6-1-2": -0.159, "6-1-3": -0.0923, "6-1-4": -0.0225, "6-1-7": -0.1173, "6-2-1": -0.1247, "6-2-3": -0.1323, "6-2-4": -0.113, "6-2-5": -0.1289, "6-2-7": -0.1573, "6-3-1": -0.154, "6-3-2": -0.2282, "6-3-4": -0.1423, "6-3-5": -0.1077, "6-3-7": -0.1866, "6-4-1": -0.0825, "6-4-3": -0.1405, "6-4-7": -0.1655, "6-5-1": -0.0903, "6-5-2": -0.1644, "6-5-4": -0.0785, "6-5-7": -0.1228, "6-7-2": -0.1492, "6-7-4": -0.0633, "6-7-5": -0.0792, "7-1-2": 0.133, "7-1-3": 0.1996, "7-1-4": 0.2694, "7-1-5": 0.2029, "7-1-6": 0.2076, "7-2-1": 0.167, "7-2-3": 0.1595, "7-2-4": 0.1788, "7-2-5": 0.1628, "7-2-6": 0.1675, "7-3-1": 0.1382, "7-3-2": 0.064, "7-3-4": 0.1499, "7-3-5": 0.1846, "7-3-6": 0.1387, "7-4-1": 0.2099, "7-4-2": 0.0852, "7-4-3": 0.1518, "7-4-5": 0.1551, "7-4-6": 0.1598, "7-5-1": 0.2016, "7-5-2": 0.1274, "7-5-3": 0.2446, "7-5-4": 0.2133, "7-5-6": 0.2021, "7-6-1": 0.2522, "7-6-2": 0.178, "7-6-3": 0.2447, "7-6-4": 0.264, "7-6-5": 0.248}};</script><span class="live-id" data-nkid="202612164710"></span>
+      <div class="race-card" style="--pick-color:#1b1b1b;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">10R</span>
+          <span class="title">Ｓ級準決勝</span>
+          <span class="deadline">締切 14:50</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>2番 雨谷 一樹</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">軸向き：<b>1</b>(65%) <b>2</b>(62%)</span>　<span class="role-1">相手：3 5 4</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><b>買い目(3連単)</b> <span class="dim">見送り(回収率の高い形に当たらない)</span><br><span class="dim">万車率 <b style="color:inherit">35%</b> ・ 配当の目安 7,850円(5,930〜10,260円) ・ 中穴率 74%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>1-4-2</s> <s>5-3-1</s> <s>2-1-3</s> <s>1-2-3</s> <s>5-3-2</s> <s>1-4-3</s> <s>2-1-4</s> <s>2-1-5</s> <s>2-1-7</s> <s>1-4-5</s> <s>3-5-1</s> <s>1-2-4</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・2・5を頭に、来る確率の高い順に合成2倍まで(最大20点)・20点・当たる確率41.1%・合成2.2倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">3点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>1-4-2</b> 29.3倍 <span class="dim">(3.4%)</span> ／ <b>5-3-1</b> 37.0倍 <span class="dim">(3.2%)</span> ／ <b>2-1-3</b> 29.0倍 <span class="dim">(3.2%)</span> ／ <b>1-2-3</b> 33.7倍 <span class="dim">(2.6%)</span> ／ <b>5-3-2</b> 40.4倍 <span class="dim">(2.6%)</span> ／ <b>1-4-3</b> 41.7倍 <span class="dim">(2.4%)</span> ／ <b>2-1-4</b> 39.8倍 <span class="dim">(2.4%)</span> ／ <b>2-1-5</b> 41.7倍 <span class="dim">(2.1%)</span> ／ <b>2-1-7</b> 41.7倍 <span class="dim">(2.0%)</span> ／ <b>1-4-5</b> 49.4倍 <span class="dim">(2.0%)</span> ／ <b>2-7-3</b> 44.5倍 <span class="dim">(1.9%)</span> ／ <b>1-2-7</b> 49.4倍 <span class="dim">(1.6%)</span> ／ <b>1-4-7</b> 56.8倍 <span class="dim">(1.6%)</span> ／ <b>2-3-1</b> 48.5倍 <span class="dim">(1.6%)</span> ／ <b>1-2-4</b> 55.6倍 <span class="dim">(1.6%)</span> ／ <b>1-2-5</b> 55.6倍 <span class="dim">(1.4%)</span> ／ <b>5-3-7</b> 70.2倍 <span class="dim">(1.4%)</span> ／ <b>2-7-1</b> 59.3倍 <span class="dim">(1.4%)</span> ／ <b>2-3-5</b> 59.3倍 <span class="dim">(1.3%)</span> ／ <b>5-2-3</b> 74.1倍 <span class="dim">(1.3%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="line-group"><span class="car" style="background:#e8c221;color:#1b2430">5</span><span class="line-arrow">→</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span><span class="line-group"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span></div>
+        
+        
+    <div id="race10_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>雨谷 一樹<span class="tg tg-ok">普通</span><br><span class="dim">S1・先頭・差し</span></td>
+          <td class="lv1" data-car="2"><b>28.8%</b><br><span class="rt-ai">AI 27%</span></td>
+          <td class="lv3" data-car="2">62%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>梶原 海斗<br><span class="dim">S1・先頭・逃げ</span></td>
+          <td class="lv1" data-car="5"><b>19.3%</b><br><span class="rt-ai">AI 24%</span></td>
+          <td class="lv3" data-car="5">45%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>皿屋 豊<br><span class="dim">S1・先頭・差し</span></td>
+          <td class="lv1" data-car="1"><b>26.8%</b><br><span class="rt-ai">AI 21%</span></td>
+          <td class="lv3" data-car="1">65%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>小岩 大介<br><span class="dim">S1・2番手・差し</span></td>
+          <td class="lv1" data-car="3"><b>9.2%</b><br><span class="rt-ai">AI 11%</span></td>
+          <td class="lv3" data-car="3">49%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>大矢 崇弘<br><span class="dim">S1・先頭・差し</span></td>
+          <td class="lv1" data-car="7"><b>7.1%</b><br><span class="rt-ai">AI 8%</span></td>
+          <td class="lv3" data-car="7">32%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>三浦 貴大<br><span class="dim">S2・2番手・差し</span></td>
+          <td class="lv1" data-car="4"><b>7.2%</b><br><span class="rt-ai">AI 6%</span></td>
+          <td class="lv3" data-car="4">36%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>山根 慶太<br><span class="dim">S2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="6"><b>1.6%</b><br><span class="rt-ai">AI 3%</span></td>
+          <td class="lv3" data-car="6">11%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race11" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164711"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": -0.0652, "1-2-4": 0.0144, "1-2-5": -0.0927, "1-2-6": -0.0798, "1-2-7": -0.0616, "1-3-2": -0.1293, "1-3-4": -0.058, "1-3-5": -0.2156, "1-3-6": -0.1522, "1-3-7": -0.0834, "1-4-2": -0.0005, "1-4-3": -0.0088, "1-4-5": -0.0868, "1-4-6": -0.0234, "1-4-7": -0.0052, "1-5-2": -0.1847, "1-5-3": -0.2435, "1-5-4": -0.1639, "1-5-6": -0.2581, "1-5-7": -0.2399, "1-6-2": -0.04, "1-6-3": -0.0483, "1-6-4": 0.0313, "1-6-5": -0.1264, "1-6-7": -0.0447, "1-7-2": -0.0622, "1-7-3": -0.0199, "1-7-4": 0.0091, "1-7-5": -0.1485, "1-7-6": -0.0851, "2-1-3": 0.0424, "2-1-4": 0.1124, "2-1-5": 0.0245, "2-1-6": 0.0278, "2-1-7": 0.046, "2-3-1": 0.0486, "2-3-4": 0.1156, "2-3-5": 0.0782, "2-3-6": 0.0816, "2-3-7": 0.1503, "2-4-1": 0.1841, "2-4-3": 0.181, "2-4-5": 0.1631, "2-4-6": 0.1664, "2-4-7": 0.1846, "2-5-1": 0.0974, "2-5-3": 0.145, "2-5-4": 0.1644, "2-5-6": 0.1304, "2-5-7": 0.1486, "2-6-1": 0.1378, "2-6-3": 0.1853, "2-6-4": 0.2048, "2-6-5": 0.1674, "2-6-7": 0.1889, "2-7-1": 0.116, "2-7-3": 0.2141, "2-7-4": 0.183, "2-7-5": 0.1457, "2-7-6": 0.149, "3-1-2": -0.1257, "3-1-4": -0.0639, "3-1-5": -0.212, "3-1-6": -0.1485, "3-1-7": -0.0702, "3-2-1": -0.0553, "3-2-4": 0.0117, "3-2-5": -0.0353, "3-2-6": -0.0224, "3-2-7": 0.056, "3-4-1": 0.0074, "3-4-2": 0.0127, "3-4-5": -0.0736, "3-4-6": -0.0102, "3-4-7": 0.0682, "3-5-1": -0.2276, "3-5-2": -0.1213, "3-5-4": -0.1606, "3-5-6": -0.1947, "3-5-7": -0.1163, "3-6-1": -0.0389, "3-6-2": 0.0169, "3-6-4": 0.0281, "3-6-5": -0.0694, "3-6-7": 0.0724, "3-7-1": -0.0165, "3-7-2": 0.0393, "3-7-4": 0.0505, "3-7-5": -0.047, "3-7-6": 0.0165, "4-1-2": 0.3764, "4-1-3": 0.3682, "4-1-5": 0.2901, "4-1-6": 0.3536, "4-1-7": 0.3718, "4-2-1": 0.357, "4-2-3": 0.3444, "4-2-5": 0.3169, "4-2-6": 0.3298, "4-2-7": 0.348, "4-3-1": 0.2843, "4-3-5": 0.1936, "4-3-6": 0.2571, "4-3-7": 0.3259, "4-5-1": 0.1841, "4-5-2": 0.2303, "4-5-3": 0.1715, "4-5-6": 0.1569, "4-5-7": 0.1751, "4-6-1": 0.3735, "4-6-2": 0.3691, "4-6-3": 0.3608, "4-6-5": 0.2828, "4-6-7": 0.3645, "4-7-1": 0.3518, "4-7-2": 0.3474, "4-7-3": 0.3897, "4-7-5": 0.2611, "4-7-6": 0.3246, "5-1-2": -0.0683, "5-1-3": -0.1367, "5-1-4": -0.0667, "5-1-6": -0.1513, "5-1-7": -0.1331, "5-2-1": -0.0094, "5-2-3": 0.0382, "5-2-4": 0.0576, "5-2-6": 0.0236, "5-2-7": 0.0418, "5-3-1": -0.1245, "5-3-2": -0.0085, "5-3-4": -0.0575, "5-3-6": -0.0915, "5-3-7": -0.0228, "5-4-1": 0.0103, "5-4-2": 0.0757, "5-4-3": 0.0073, "5-4-6": -0.0073, "5-4-7": 0.0109, "5-6-1": -0.0347, "5-6-2": 0.0813, "5-6-3": 0.0129, "5-6-4": 0.0323, "5-6-7": 0.0165, "5-7-1": -0.0591, "5-7-2": 0.0569, "5-7-3": 0.039, "5-7-4": 0.0079, "5-7-6": -0.0261, "6-1-3": -0.2273, "6-1-4": -0.1573, "6-1-5": -0.3054, "6-1-7": -0.2237, "6-2-1": -0.1489, "6-2-3": -0.1013, "6-2-5": -0.1288, "6-2-7": -0.0977, "6-3-1": -0.2216, "6-3-2": -0.1658, "6-3-4": -0.1546, "6-3-5": -0.2521, "6-3-7": -0.1199, "6-4-1": -0.0861, "6-4-2": -0.0809, "6-4-3": -0.0891, "6-4-5": -0.1672, "6-4-7": -0.0855, "6-5-1": -0.3205, "6-5-2": -0.2142, "6-5-3": -0.273, "6-5-4": -0.2535, "6-5-7": -0.2694, "6-7-1": -0.154, "6-7-2": -0.0982, "6-7-3": -0.0559, "6-7-4": -0.087, "6-7-5": -0.1846, "7-1-2": 0.0958, "7-1-3": 0.1477, "7-1-4": 0.1576, "7-1-5": 0.0095, "7-1-6": 0.073, "7-2-1": 0.1665, "7-2-3": 0.2742, "7-2-4": 0.2335, "7-2-5": 0.1865, "7-2-6": 0.1994, "7-3-1": 0.2439, "7-3-2": 0.2997, "7-3-4": 0.3109, "7-3-5": 0.2133, "7-3-6": 0.2768, "7-4-1": 0.2293, "7-4-2": 0.2345, "7-4-3": 0.2864, "7-4-5": 0.1482, "7-4-6": 0.2117, "7-5-1": -0.0079, "7-5-2": 0.0985, "7-5-3": 0.0998, "7-5-4": 0.0591, "7-5-6": 0.0251, "7-6-1": 0.183, "7-6-2": 0.2388, "7-6-3": 0.2907, "7-6-4": 0.25, "7-6-5": 0.1525}};</script><span class="live-id" data-nkid="202612164711"></span>
+      <div class="race-card" style="--pick-color:#e8c221;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">11R</span>
+          <span class="title">Ｓ級準決勝</span>
+          <span class="deadline">締切 15:18</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>5番 取鳥 雄吾</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>5</b>(74%)</span>　<span class="role-1">軸向き：<b>1</b>(61%)</span>　<span class="role-2">相手：7 2</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><b>買い目(3連単)</b> <span class="dim">見送り(回収率の高い形に当たらない)</span><br><span class="dim">万車率 <b style="color:inherit">40%</b> ・ 配当の目安 8,020円(5,660〜13,120円) ・ 中穴率 67%</span><br><details style="display:inline"><summary class="dim">消し目 32組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>5-2-1</s> <s>5-1-7</s> <s>5-1-2</s> <s>5-2-7</s> <s>5-7-3</s> <s>5-1-4</s> <s>5-7-1</s> <s>5-7-2</s> <s>5-2-3</s> <s>5-4-1</s> <s>7-5-1</s> <s>5-1-3</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・5・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・19点・当たる確率45.0%・合成2.0倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">4点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">5点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-n">1点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>5-2-1</b> 19.6倍 <span class="dim">(5.3%)</span> ／ <b>5-1-7</b> 20.1倍 <span class="dim">(4.4%)</span> ／ <b>5-1-2</b> 24.6倍 <span class="dim">(3.8%)</span> ／ <b>5-2-7</b> 32.4倍 <span class="dim">(3.1%)</span> ／ <b>5-7-3</b> 33.5倍 <span class="dim">(3.0%)</span> ／ <b>5-1-4</b> 34.3倍 <span class="dim">(2.5%)</span> ／ <b>5-7-1</b> 35.2倍 <span class="dim">(2.5%)</span> ／ <b>5-7-2</b> 43.1倍 <span class="dim">(2.2%)</span> ／ <b>5-2-3</b> 42.4倍 <span class="dim">(2.2%)</span> ／ <b>5-4-1</b> 41.8倍 <span class="dim">(2.2%)</span> ／ <b>7-5-1</b> 44.4倍 <span class="dim">(2.0%)</span> ／ <b>5-1-3</b> 43.7倍 <span class="dim">(1.7%)</span> ／ <b>1-5-7</b> 41.8倍 <span class="dim">(1.7%)</span> ／ <b>5-2-4</b> 56.6倍 <span class="dim">(1.6%)</span> ／ <b>1-5-2</b> 47.3倍 <span class="dim">(1.5%)</span> ／ <b>7-3-5</b> 70.4倍 <span class="dim">(1.5%)</span> ／ <b>7-3-1</b> 78.0倍 <span class="dim">(1.3%)</span> ／ <b>5-3-7</b> 61.4倍 <span class="dim">(1.3%)</span> ／ <b>5-2-6</b> 67.1倍 <span class="dim">(1.2%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="line-arrow">→</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="line-group"><span class="car" style="background:#e07a1f;color:#ffffff">7</span><span class="line-arrow">→</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></span></div>
+        
+        
+    <div id="race11_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>取鳥 雄吾<span class="tg tg-ok">普通</span><br><span class="dim">S1・2番手・捲り</span></td>
+          <td class="lv1" data-car="5"><b>46.9%</b><br><span class="rt-ai">AI 47%</span></td>
+          <td class="lv3" data-car="5">74%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>村上 博幸<br><span class="dim">S1・2番手・差し</span></td>
+          <td class="lv1" data-car="1"><b>17.0%</b><br><span class="rt-ai">AI 19%</span></td>
+          <td class="lv3" data-car="1">61%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>佐藤 一伸<br><span class="dim">S2・先頭・捲り</span></td>
+          <td class="lv1" data-car="7"><b>15.3%</b><br><span class="rt-ai">AI 10%</span></td>
+          <td class="lv3" data-car="7">49%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>久田 裕也<br><span class="dim">S2・先頭・捲り</span></td>
+          <td class="lv1" data-car="2"><b>7.3%</b><br><span class="rt-ai">AI 9%</span></td>
+          <td class="lv3" data-car="2">41%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>南部 翔大<br><span class="dim">S2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="4"><b>4.1%</b><br><span class="rt-ai">AI 7%</span></td>
+          <td class="lv3" data-car="4">24%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>川津 悠揮<br><span class="dim">S1・2番手・差し</span></td>
+          <td class="lv1" data-car="3"><b>4.5%</b><br><span class="rt-ai">AI 5%</span></td>
+          <td class="lv3" data-car="3">33%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>金子 哲大<br><span class="dim">S2・先頭・差し</span></td>
+          <td class="lv1" data-car="6"><b>4.9%</b><br><span class="rt-ai">AI 2%</span></td>
+          <td class="lv3" data-car="6">18%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+    <div id="race12" class="race-panel" style="display:none;">
+      <script>window.LIVE=window.LIVE||{};LIVE["202612164712"]={"w0": 0.85204, "w1": -0.02269, "s0": {"1-2-3": 0.094, "1-2-4": 0.3179, "1-2-5": 0.1573, "1-2-6": 0.1454, "1-2-7": 0.1044, "1-3-2": 0.0277, "1-3-4": 0.2198, "1-3-5": 0.0087, "1-3-6": 0.0979, "1-3-7": 0.0064, "1-4-2": 0.2152, "1-4-3": 0.1834, "1-4-5": 0.1962, "1-4-6": 0.2348, "1-4-7": 0.2444, "1-5-2": 0.0926, "1-5-3": 0.0102, "1-5-4": 0.2341, "1-5-6": 0.0616, "1-5-7": 0.0207, "1-6-2": 0.1475, "1-6-3": 0.1663, "1-6-4": 0.3396, "1-6-5": 0.1284, "1-6-7": 0.1261, "1-7-2": 0.1038, "1-7-3": 0.072, "1-7-4": 0.3527, "1-7-5": 0.0848, "1-7-6": 0.1234, "2-1-3": 0.2083, "2-1-4": 0.4226, "2-1-5": 0.2812, "2-1-7": 0.2091, "2-3-1": 0.1617, "2-3-4": 0.3561, "2-3-5": 0.2653, "2-3-7": 0.1427, "2-4-1": 0.4151, "2-4-5": 0.4681, "2-4-6": 0.4466, "2-4-7": 0.3961, "2-5-1": 0.3253, "2-5-3": 0.356, "2-5-4": 0.5197, "2-5-6": 0.4074, "2-5-7": 0.3063, "2-6-3": 0.3618, "2-6-4": 0.4749, "2-6-5": 0.3841, "2-7-1": 0.1512, "2-7-3": 0.1314, "2-7-4": 0.3456, "2-7-5": 0.2042, "2-7-6": 0.1827, "3-1-2": -0.1041, "3-1-4": 0.0784, "3-1-5": -0.1232, "3-1-6": -0.0244, "3-1-7": -0.135, "3-2-1": -0.0844, "3-2-5": 0.0096, "3-2-6": 0.0578, "3-2-7": -0.1034, "3-4-1": 0.071, "3-4-2": 0.083, "3-5-1": -0.1688, "3-5-2": -0.0557, "3-5-4": 0.0256, "3-5-6": -0.0266, "3-5-7": -0.1878, "3-6-1": -0.0196, "3-6-2": 0.0429, "3-6-5": 0.0239, "3-6-7": -0.0386, "3-7-1": -0.1929, "3-7-2": -0.181, "3-7-5": -0.2, "3-7-6": -0.1013, "4-1-2": -0.9394, "4-1-3": -0.9712, "4-1-5": -0.9585, "4-1-6": -0.9198, "4-1-7": -0.9102, "4-2-6": -0.8223, "4-2-7": -0.8632, "4-3-1": -0.9422, "4-3-5": -0.9589, "4-3-6": -0.8697, "4-3-7": -0.9612, "4-5-1": -0.9287, "4-5-2": -0.8758, "4-5-7": -0.9477, "4-6-1": -0.8235, "4-7-1": -0.9691, "4-7-2": -1.0173, "4-7-3": -1.049, "4-7-5": -1.0363, "4-7-6": -0.9977, "5-1-2": -0.1589, "5-1-3": -0.2508, "5-1-4": -0.0365, "5-1-7": -0.2499, "5-2-1": -0.156, "5-2-3": -0.1252, "5-2-4": 0.0385, "5-2-6": -0.0739, "5-2-7": -0.175, "5-3-1": -0.298, "5-3-2": -0.1754, "5-3-4": -0.1036, "5-3-6": -0.1654, "5-3-7": -0.317, "5-4-1": -0.0447, "5-4-2": 0.0274, "5-4-3": -0.0645, "5-4-6": -0.0131, "5-4-7": -0.0636, "5-6-1": -0.1793, "5-6-2": -0.0566, "5-6-3": -0.098, "5-7-1": -0.3082, "5-7-2": -0.2361, "5-7-3": -0.328, "6-1-2": -0.0285, "6-1-3": -0.0001, "6-1-4": 0.154, "6-1-5": -0.0475, "6-1-7": -0.0594, "6-2-1": -0.0098, "6-2-3": 0.0811, "6-2-5": 0.0842, "6-2-7": -0.0288, "6-3-1": 0.0422, "6-3-2": 0.1047, "6-3-5": 0.0857, "6-3-7": 0.0232, "6-4-1": 0.1456, "6-4-3": 0.1859, "6-5-1": -0.0942, "6-5-2": 0.0189, "6-5-3": -0.0033, "6-5-7": -0.1132, "6-7-1": -0.1178, "6-7-4": 0.0767, "7-1-2": -0.0456, "7-1-3": -0.0773, "7-1-4": 0.1971, "7-1-5": -0.0646, "7-1-6": -0.026, "7-2-1": 0.0031, "7-2-3": -0.0263, "7-2-4": 0.1975, "7-2-5": 0.037, "7-2-6": 0.025, "7-3-1": -0.095, "7-3-2": -0.0926, "7-3-4": 0.0995, "7-3-5": -0.1116, "7-3-6": -0.0224, "7-4-1": 0.1421, "7-4-2": 0.0939, "7-4-3": 0.0622, "7-4-5": 0.0749, "7-4-6": 0.1135, "7-5-1": -0.081, "7-5-2": -0.0281, "7-5-3": -0.1104, "7-5-4": 0.1135, "7-5-6": -0.059, "7-6-1": 0.0243, "7-6-2": 0.0267, "7-6-3": 0.0455, "7-6-4": 0.2188, "7-6-5": 0.0077}};</script><span class="live-id" data-nkid="202612164712"></span>
+      <div class="race-card" style="--pick-color:#ffffff;">
+        <div class="live-note" style="display:none"></div>
+        <div class="race-head">
+          <span class="raceno">12R</span>
+          <span class="title">Ｓ級準決勝</span>
+          <span class="deadline">締切 15:47</span>
+          
+        </div>
+        
+        <div class="sumbox"><div>◎ <b>1番 菊池 岳仁</b><span class="tg tg-ok">普通</span> <span class="st">過去 ◎の勝率46%・3着内80%</span></div><div class="roles" title="頭向き=1着まで来やすい(過去 1着45%・3着内78%)　軸向き=崩れにくいが1着は少ない(過去 1着19%・3着内67%。3連単なら2・3着)　相手=3着内率35〜55%(過去 3着内44%)"><span class="role-0">頭向き：<b>1</b>(91%)</span>　<span class="role-1">軸向き：<b>7</b>(83%)</span>　<span class="role-2">相手：5</span><small>（）は3着内率</small></div><div class="mansha-box" style="margin:6px 0 0;padding-top:6px;border-top:1px dashed #ddd;font-size:13px;line-height:1.8"><div style="font-weight:800;font-size:12px;color:#C8402A">回収率重視の買い目(過去の検証で回収率100%超え)</div><span class="dim">回収率100%超えの形に当たらないレース(見送り推奨)</span><br><details><summary class="dim">参考の買い目(過去の回収率72〜85%・勝ち筋ではない)</summary><span style="background:#7A8494;color:#fff;font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px">参考</span> <span class="dim">1番目のライン並び通り(過去84%)</span> <b>1-7-4</b></details><br><span class="dim">万車率 <b style="color:inherit">29%</b> ・ 配当の目安 3,930円(1,490〜8,650円) ・ 中穴率 45%</span><br><details style="display:inline"><summary class="dim">消し目 15組</summary><span class="dim">AIが推す組(過去は当たりにくかった。買い目からは外していない): <s>1-7-5</s> <s>7-1-4</s> <s>1-7-4</s> <s>7-1-5</s> <s>1-7-3</s> <s>7-1-2</s> <s>1-7-2</s> <s>7-1-3</s> <s>1-7-6</s> <s>7-4-1</s> <s>1-3-7</s> <s>7-5-1</s></span></details> <a href="../picks.html" style="font-size:12px">ルールの説明</a></div><details><summary class="dim">的中重視の出目(1着率10%以上が頭・合成2倍まで。過去の回収率76%)</summary><div class="fb-buy"><b>買うべき出目</b> <span class="dim">(1着率10%以上の1・7を頭に、来る確率の高い順に合成2倍まで(最大20点)・5点・当たる確率49.1%・合成2.1倍)</span><br><div class="fm"><div class="fm-head"><span>1着</span><span></span><span>2着</span><span></span><span>3着</span><span></span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#d8322a;color:#ffffff">3</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">3点</span></div><div class="fm-row"><span class="fm-c"><span class="car" style="background:#e07a1f;color:#ffffff">7</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#ffffff;color:#1b2430">1</span></span><span class="fm-a">→</span><span class="fm-c"><span class="car" style="background:#1f5fc4;color:#ffffff">4</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span><span class="fm-n">2点</span></div></div><details><summary class="dim">1点ずつ(オッズ・確率)</summary><b>1-7-5</b> 8.6倍 <span class="dim">(11.8%)</span> ／ <b>7-1-4</b> 10.1倍 <span class="dim">(11.3%)</span> ／ <b>1-7-4</b> 12.5倍 <span class="dim">(10.6%)</span> ／ <b>7-1-5</b> 9.3倍 <span class="dim">(9.2%)</span> ／ <b>1-7-3</b> 14.9倍 <span class="dim">(6.2%)</span></details><div class="dim" style="font-size:11px">2026年の検証(約2万3千レース・消し目は除かずに計算): 平均7.7点・的中率36%・回収率76%。合成2倍まで買うので当たりやすいが、当たっても配当は小さめ。</div></div></details></div>
+        <div class="line-info-block ok"><span class="line-group"><span class="car" style="background:#ffffff;color:#1b2430">1</span><span class="line-arrow">→</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span><span class="line-arrow">→</span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></span><span class="line-group"><span class="car" style="background:#2f8f4e;color:#ffffff">6</span><span class="line-arrow">→</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></span><span class="line-group"><span class="car" style="background:#1b1b1b;color:#ffffff">2</span><span class="line-arrow">→</span><span class="car" style="background:#e8c221;color:#1b2430">5</span></span></div>
+        
+        
+    <div id="race12_sub_main" class="subtab-panel">
+        
+        <table class="main">
+          <thead><tr><th>印・車</th><th>選手<br><span class="mmv">級班・位置・決まり手</span></th><th>1着率</th><th>3着内</th></tr></thead>
+          <tbody>
+        <tr style="">
+          <td><span class="aimk">◎</span><span class="car" style="background:#ffffff;color:#1b2430">1</span></td>
+          <td>菊池 岳仁<span class="tg tg-ok">普通</span><br><span class="dim">S1・先頭・逃げ</span></td>
+          <td class="lv1" data-car="1"><b>49.0%</b><br><span class="rt-ai">AI 45%</span></td>
+          <td class="lv3" data-car="1">91%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">○</span><span class="car" style="background:#e07a1f;color:#ffffff">7</span></td>
+          <td>和田 健太郎<br><span class="dim">S1・2番手・差し</span></td>
+          <td class="lv1" data-car="7"><b>37.1%</b><br><span class="rt-ai">AI 32%</span></td>
+          <td class="lv3" data-car="7">83%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">▲</span><span class="car" style="background:#d8322a;color:#ffffff">3</span></td>
+          <td>高橋 和也<br><span class="dim">S2・2番手・捲り</span></td>
+          <td class="lv1" data-car="3"><b>3.9%</b><br><span class="rt-ai">AI 7%</span></td>
+          <td class="lv3" data-car="3">23%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk">△</span><span class="car" style="background:#1b1b1b;color:#ffffff">2</span></td>
+          <td>林 昌幸<br><span class="dim">S2・先頭・逃げ</span></td>
+          <td class="lv1" data-car="2"><b>5.1%</b><br><span class="rt-ai">AI 7%</span></td>
+          <td class="lv3" data-car="2">27%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#e8c221;color:#1b2430">5</span></td>
+          <td>田尾 駿介<br><span class="dim">S1・2番手・差し</span></td>
+          <td class="lv1" data-car="5"><b>3.6%</b><br><span class="rt-ai">AI 5%</span></td>
+          <td class="lv3" data-car="5">37%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#2f8f4e;color:#ffffff">6</span></td>
+          <td>下井 竜<br><span class="dim">S2・先頭・差し</span></td>
+          <td class="lv1" data-car="6"><b>0.9%</b><br><span class="rt-ai">AI 4%</span></td>
+          <td class="lv3" data-car="6">9%</td>
+        </tr>
+        <tr style="">
+          <td><span class="aimk"></span><span class="car" style="background:#1f5fc4;color:#ffffff">4</span></td>
+          <td>尾形 鉄馬<br><span class="dim">S2・3番手・マーク</span></td>
+          <td class="lv1" data-car="4"><b>0.4%</b><br><span class="rt-ai">AI 0%</span></td>
+          <td class="lv3" data-car="4">30%</td>
+        </tr></tbody>
+        </table>
+
+
+        <details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul><li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li><li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li><li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / 危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li><li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li></ul></details>
+    </div>
+    
+    
+    
+      </div>
+    </div>
+</main>
+<footer>このページはGitHub Actionsにより毎朝自動生成されています。予測はAIモデルによる参考情報であり、的中を保証するものではありません。</footer>
+<script>
+function showTab(id, btn){
+  document.querySelectorAll('.race-panel').forEach(function(p){ p.style.display = 'none'; });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById(id).style.display = '';
+  btn.classList.add('active');
+}
+
+// レースパネル内の「予想」「3連単」サブタブ切り替え
+function showSubTab(tabId, which, btn){
+  ['main', 'tf', 'dev', 'kf'].forEach(function(key){
+    var panel = document.getElementById(tabId + '_sub_' + key);
+    if(panel) panel.style.display = (which === key) ? '' : 'none';
+  });
+  var bar = btn.parentElement;
+  if(bar){
+    bar.querySelectorAll('.subtab-btn').forEach(function(b){ b.classList.remove('active'); });
+  }
+  btn.classList.add('active');
+}
+
+// 「HH:MM」形式の締切時刻と、日本時間での現在時刻から、締切までの残り分数を返す。
+// 開いた瞬間のブラウザの時計を使うため、ページ生成時刻に関わらず常に正しく判定できる。
+function minutesUntilDeadline(deadlineStr, nowJstMinutes){
+  if(!deadlineStr) return 1e9;
+  const parts = deadlineStr.split(':');
+  if(parts.length !== 2) return 1e9;
+  const deadlineMinutes = parseInt(parts[0],10)*60 + parseInt(parts[1],10);
+  const diff = deadlineMinutes - nowJstMinutes;
+  if(diff < -5) return 1e9 + (-diff); // 5分以上過ぎているものは終了扱いで後方へ
+  return diff < 0 ? 0 : diff;
+}
+
+function getNowJstMinutes(){
+  // タイムゾーンに関わらず、日本時間（Asia/Tokyo）の「今」の分を取得する
+  const parts = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(new Date());
+  const h = parseInt(parts.find(p=>p.type==='hour').value, 10);
+  const m = parseInt(parts.find(p=>p.type==='minute').value, 10);
+  return h*60 + m;
+}
+
+// タップ式の2着・3着ウィジェット（表4・表5の代わり）
+function barRowHtml(c, tappable, onclickAttr){
+  const pct = Math.min(Math.max(c.prob, 2), 100);
+  const activeCls = c.active ? ' active' : '';
+  const clickAttr = tappable ? ' onclick="'+onclickAttr+'"' : '';
+  return '<div class="mw-bar-row'+(tappable?' mw-bar-row-tap':'')+activeCls+'"'+clickAttr+'>' +
+    '<span class="car" style="background:'+c.bg+';color:'+c.fg+';">'+c.car+'</span>' +
+    '<span class="mw-bar-name">'+c.name+'</span>' +
+    '<span class="mw-bar-track"><span class="mw-bar-fill" style="width:'+pct+'%;"></span></span>' +
+    '<span class="mw-bar-val num">'+c.prob.toFixed(0)+'</span>' +
+  '</div>';
+}
+function renderMatrixWidget(tabId){
+  const payload = window.MATRIX_DATA && window.MATRIX_DATA[tabId];
+  if(!payload) return;
+  const car = payload.selected || payload.default;
+  const chipsEl = document.getElementById(tabId+'_chips1');
+  if(!chipsEl) return;
+  chipsEl.innerHTML = payload.cars.map(function(c){
+    const isActive = c.car === car;
+    const bg = isActive ? c.bg : 'transparent';
+    const fg = isActive ? c.fg : 'inherit';
+    return '<button type="button" class="mw-chip'+(isActive?' active':'')+'" ' +
+      'style="background:'+bg+';color:'+fg+';border-color:'+c.bg+';" ' +
+      'onclick="selectMatrixFirst(\''+tabId+'\','+c.car+')">'+c.car+'</button>';
+  }).join('');
+  const data = payload.data[String(car)] || {second:[], third_by_second:{}};
+  const secondCar = payload.selectedSecond && payload.selectedSecond[car] ? payload.selectedSecond[car] : data.default_second;
+  const bars2El = document.getElementById(tabId+'_bars2');
+  bars2El.innerHTML = data.second.length ? data.second.map(function(c2){
+    const marked = Object.assign({}, c2, {active: c2.car === secondCar});
+    return barRowHtml(marked, true, 'selectMatrixSecond(\''+tabId+'\','+car+','+c2.car+')');
+  }).join('') : '<p class="dim">データがありません</p>';
+
+  const label3El = document.getElementById(tabId+'_label3');
+  const bars3El = document.getElementById(tabId+'_bars3');
+  const thirdList = secondCar ? (data.third_by_second[String(secondCar)] || []) : [];
+  if(secondCar){
+    label3El.textContent = car+'→'+secondCar+'のとき3着に来るのは';
+    bars3El.innerHTML = thirdList.length ? thirdList.map(function(c3){ return barRowHtml(c3, false); }).join('') : '<p class="dim">データがありません</p>';
+  } else {
+    label3El.textContent = '';
+    bars3El.innerHTML = '';
+  }
+}
+function selectMatrixFirst(tabId, car){
+  window.MATRIX_DATA[tabId].selected = car;
+  renderMatrixWidget(tabId);
+}
+function selectMatrixSecond(tabId, firstCar, secondCar){
+  const payload = window.MATRIX_DATA[tabId];
+  payload.selectedSecond = payload.selectedSecond || {};
+  payload.selectedSecond[firstCar] = secondCar;
+  renderMatrixWidget(tabId);
+}
+
+// 3連単一覧（1着候補ごとにタップで絞り込み）
+function renderTrifectaGroups(tabId){
+  const payload = window.TRIFECTA_DATA && window.TRIFECTA_DATA[tabId];
+  if(!payload) return;
+  const car = payload.selected || payload.default;
+  const chipsEl = document.getElementById(tabId+'_tf_chips');
+  if(!chipsEl) return;
+  chipsEl.innerHTML = payload.cars.map(function(c){
+    const isActive = c.car === car;
+    const bg = isActive ? c.bg : 'transparent';
+    const fg = isActive ? c.fg : 'inherit';
+    return '<button type="button" class="tf-chip'+(isActive?' active':'')+'"' +
+      ' style="background:'+bg+';color:'+fg+';border-color:'+c.bg+';"' +
+      ' onclick="selectTrifectaCar(\''+tabId+'\','+c.car+')">'+c.car+'号車<span class="mw-chip-sub">'+c.total.toFixed(1)+'%</span></button>';
+  }).join('');
+  const list = payload.groups[String(car)] || [];
+  const listEl = document.getElementById(tabId+'_tf_list');
+  listEl.innerHTML = list.length ? list.map(function(c, i){
+    return '<div class="tf-row">' +
+      '<span class="tf-rank">'+(i+1)+'</span>' +
+      '<span class="tf-combo">' +
+        '<span class="car" style="background:'+payload.cars.find(function(x){return x.car===car;}).bg+';color:'+payload.cars.find(function(x){return x.car===car;}).fg+';">'+car+'</span>' +
+        '<span class="tf-arrow">\u2192</span>' +
+        '<span class="car" style="background:'+carColorLookup(payload,c.second).bg+';color:'+carColorLookup(payload,c.second).fg+';">'+c.second+'</span>' +
+        '<span class="tf-arrow">\u2192</span>' +
+        '<span class="car" style="background:'+carColorLookup(payload,c.third).bg+';color:'+carColorLookup(payload,c.third).fg+';">'+c.third+'</span>' +
+      '</span>' +
+      ((c.badges||[]).length ? '<span class="tf-badge" style="background:#555;color:#fff">消し(AI推奨)</span>' : '') +
+      '<span class="tf-prob">'+c.prob.toFixed(2)+'%</span>' +
+      (c.odds ? '<span class="tf-odds">'+c.odds+'倍</span>' : '') +
+      '<span class="tf-be" title="この倍率以上のオッズなら、予測が正しいとき期待値が100円超えになります">'+(c.prob>0?(100/c.prob).toFixed(c.prob>=1?0:0):'-')+'倍〜</span>' +
+    '</div>';
+  }).join('') : '<p class="dim">データがありません</p>';
+  bdInit(tabId);
+}
+function carColorLookup(payload, car){
+  const found = payload.cars.find(function(x){ return x.car === car; });
+  return found || {bg:'#888', fg:'#fff'};
+}
+function selectTrifectaCar(tabId, car){
+  window.TRIFECTA_DATA[tabId].selected = car;
+  renderTrifectaGroups(tabId);
+}
+
+// ---- 買い目ビルダー ----
+// 実績は人気ベースの確率順で試算した的中率／回収率。本線・押さえは10/24〜10/26の181レース、それ以外は10/23・10/24の86レース
+var BD_PRESETS = [
+  ['honsen','本線(1-5位)','181レース 39%／83%'], ['osae','押さえまで(1-10位)','181レース 52%／76%'],
+  ['osae2','押さえの押さえまで(1-20位)','86レース 72%／84%'], ['osae2only','押さえの押さえだけ(11-20位)','86レース 13%／68%'],
+  ['synth','合成オッズ目標まで広げる','86レース 目標3倍で17%／73%'], ['ana','穴(30-150倍の確率上位10点)','86レース 16%／76%'],
+  ['oana','大穴(100-500倍の確率上位10点)','86レース 8%／109%'], ['aiana','AI穴(AIが人気の1.5倍以上評価・20倍以上)','86レース 3%／29%'],
+  ['custom','自由に設定','—']
+];
+function bdState(p){
+  if(!p.bd) p.bd = {preset:'osae', rf:1, rt:10, omin:'', omax:'', synth:3, csynth:0, max:0, heads:[]};
+  return p.bd;
+}
+function bdUntil(list, T){
+  var out = [], inv = 0;
+  for(var i=0;i<list.length;i++){
+    var c = list[i]; if(!c.o) continue;
+    var ni = inv + 1/c.o;
+    if(1/ni < T) break;
+    out.push(c); inv = ni;
+  }
+  return out;
+}
+function bdSelect(p, st){
+  var A = (p.all||[]).map(function(c,i){ return {k:c[0]+'-'+c[1]+'-'+c[2], f:c[0], p:c[3], o:c[4], ai:c[5], r:i+1}; });
+  if(st.heads.length) A = A.filter(function(c){ return st.heads.indexOf(c.f) >= 0; });
+  var S;
+  switch(st.preset){
+    case 'honsen': S = A.filter(function(c){return c.r<=5;}); break;
+    case 'osae': S = A.filter(function(c){return c.r<=10;}); break;
+    case 'osae2': S = A.filter(function(c){return c.r<=20;}); break;
+    case 'osae2only': S = A.filter(function(c){return c.r>10 && c.r<=20;}); break;
+    case 'synth': S = bdUntil(A, +st.synth || 3); break;
+    case 'ana': S = A.filter(function(c){return c.o && c.o>=30 && c.o<=150;}).slice(0,10); break;
+    case 'oana': S = A.filter(function(c){return c.o && c.o>=100 && c.o<=500;}).slice(0,10); break;
+    case 'aiana': S = A.filter(function(c){return c.o && c.o>=20 && c.ai!=null && c.ai>=1.5*c.p;})
+                      .sort(function(a,b){return b.ai-a.ai;}).slice(0,10); break;
+    default:
+      S = A.filter(function(c){
+        return c.r >= (+st.rf||1) && c.r <= (+st.rt||9999) &&
+          (st.omin==='' || (c.o && c.o >= +st.omin)) && (st.omax==='' || (c.o && c.o <= +st.omax));
+      });
+      if(+st.csynth > 0) S = bdUntil(S, +st.csynth);
+      if(+st.max > 0) S = S.slice(0, +st.max);
+  }
+  return S;
+}
+function bdInit(tabId){
+  var p = window.TRIFECTA_DATA[tabId], el = document.getElementById(tabId+'_bd_ctl');
+  if(!p || !el || !p.all || p.bdReady) return;
+  p.bdReady = true;
+  var st = bdState(p);
+  var opts = BD_PRESETS.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===st.preset?' selected':'')+'>'+x[1]+'</option>'; }).join('');
+  var heads = p.cars.slice().sort(function(a,b){return a.car-b.car;}).map(function(c){
+    return '<button type="button" class="bd-head" data-car="'+c.car+'" style="border-color:'+c.bg+'" onclick="bdHead(\''+tabId+'\','+c.car+',this)">'+c.car+'</button>';
+  }).join('');
+  el.innerHTML =
+    '<div class="bd-row"><label>買い方 <select id="'+tabId+'_bd_preset" onchange="bdSet(\''+tabId+'\',\'preset\',this.value)">'+opts+'</select></label></div>' +
+    '<div class="bd-row">1着を絞る '+heads+'<span class="bd-hint">(押さない＝全部)</span></div>' +
+    '<div class="bd-row bd-custom" id="'+tabId+'_bd_custom">' +
+      '<label>順位 <input type="number" min="1" value="'+st.rf+'" onchange="bdSet(\''+tabId+'\',\'rf\',this.value)">〜<input type="number" min="1" value="'+st.rt+'" onchange="bdSet(\''+tabId+'\',\'rt\',this.value)">位</label>' +
+      '<label>オッズ <input type="number" min="1" placeholder="下限" onchange="bdSet(\''+tabId+'\',\'omin\',this.value)">〜<input type="number" min="1" placeholder="上限" onchange="bdSet(\''+tabId+'\',\'omax\',this.value)">倍</label>' +
+      '<label>最大 <input type="number" min="0" value="0" onchange="bdSet(\''+tabId+'\',\'max\',this.value)">点(0=制限なし)</label>' +
+      '<label>合成オッズ <input type="number" min="0" step="0.5" value="0" onchange="bdSet(\''+tabId+'\',\'csynth\',this.value)">倍以上を保つ(0=なし)</label>' +
+    '</div>' +
+    '<div class="bd-row" id="'+tabId+'_bd_synthrow"><label>合成オッズの目標 <input type="number" min="0" step="0.5" value="'+st.synth+'" onchange="bdSet(\''+tabId+'\',\'synth\',this.value)">倍以上を保って広げる</label></div>';
+  bdRender(tabId);
+}
+function bdSet(tabId, key, val){
+  var p = window.TRIFECTA_DATA[tabId], st = bdState(p);
+  st[key] = (key==='preset') ? val : (val===''?'':val);
+  bdRender(tabId);
+}
+function bdHead(tabId, car, btn){
+  var p = window.TRIFECTA_DATA[tabId], st = bdState(p), i = st.heads.indexOf(car);
+  if(i >= 0){ st.heads.splice(i,1); btn.classList.remove('on'); btn.style.background=''; btn.style.color=''; }
+  else { st.heads.push(car); btn.classList.add('on'); var c = carColorLookup(p, car); btn.style.background=c.bg; btn.style.color=c.fg; }
+  bdRender(tabId);
+}
+function bdRender(tabId){
+  var p = window.TRIFECTA_DATA[tabId], st = bdState(p), out = document.getElementById(tabId+'_bd_out');
+  if(!out) return;
+  var cu = document.getElementById(tabId+'_bd_custom'), sr = document.getElementById(tabId+'_bd_synthrow');
+  if(cu) cu.style.display = st.preset==='custom' ? '' : 'none';
+  if(sr) sr.style.display = st.preset==='synth' ? '' : 'none';
+  var S = bdSelect(p, st);
+  var hasOdds = S.length && S.every(function(c){return c.o;});
+  var prob = S.reduce(function(a,c){return a+c.p;},0);
+  var inv = hasOdds ? S.reduce(function(a,c){return a+1/c.o;},0) : 0;
+  var syn = inv ? 1/inv : null;
+  var ev = syn ? prob*syn/100 : null;
+  var hist = (BD_PRESETS.filter(function(x){return x[0]===st.preset;})[0]||[])[2];
+  var head = '<div class="bd-sum"><b>'+S.length+'点</b>・当たる見込み <b>'+prob.toFixed(1)+'%</b>' +
+    (syn ? '・合成オッズ <b>'+syn.toFixed(1)+'倍</b>・期待値 <b class="'+(ev>=1?'bd-good':'')+'">'+ev.toFixed(2)+'</b>' : '・オッズ発売前（合成オッズは発売後に表示）') +
+    (hist && hist!=='—' ? '<div class="bd-hist">過去の実績(的中率／回収率): '+hist+(st.heads.length?'(1着を絞らない場合の数字)':'')+'</div>' : '') + '</div>';
+  var list = S.length ? S.map(function(c){
+    var parts = c.k.split('-').map(Number);
+    return '<div class="tf-row"><span class="tf-rank">'+c.r+'</span><span class="tf-combo">' +
+      parts.map(function(n){ var cc = carColorLookup(p,n); return '<span class="car" style="background:'+cc.bg+';color:'+cc.fg+';">'+n+'</span>'; }).join('<span class="tf-arrow">→</span>') +
+      '</span><span class="tf-prob">'+c.p.toFixed(2)+'%</span>' + (c.o?'<span class="tf-odds">'+c.o+'倍</span>':'') +
+      (c.ai!=null?'<span class="tf-odds">AI '+c.ai.toFixed(2)+'%</span>':'') + '</div>';
+  }).join('') : '<p class="dim">条件に合う買い目がありません</p>';
+  var keys = S.map(function(c){return c.k;}).join(' ');
+  out.innerHTML = head + '<div class="tf-list">'+list+'</div>' +
+    (S.length ? '<div class="bd-copy"><button type="button" onclick="bdCopy(this)" data-k="'+keys+'">買い目をコピー</button><span class="bd-keys">'+keys+'</span></div>' : '');
+}
+function bdCopy(btn){
+  var t = btn.getAttribute('data-k');
+  if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ btn.textContent='コピーしました'; }, function(){ btn.textContent='長押しで選択してください'; }); }
+}
+
+// 展開シミュレーションのアニメーション再生（実際のバンク形状の上を動かす）
+// トラック座標系: 中心(200,120)、直線半長80、コーナー基準半径70、レーン幅30
+// （report.py の SVG <path>（dev-track-outline）とここのジオメトリ定数は対応している）
+// 画面の奥（上側 y小）を向正面（バックストレッチ）、手前（下側 y大）をゴール
+// （ホームストレッチ）とする。フィニッシュ（fraction=0=1.0）は、ホームストレッチが
+// 手前右側のコーナーに入る直前（x=cx+halfLen側）に位置する。実際の競輪と同じ
+// 反時計回り（左回り）：ゴール→右コーナー→向正面→左コーナー→ゴール、の順で周回する。
+function devTrackXY(fraction, lane){
+  var cx = 200, cy = 150, halfLen = 80, R = 70, laneW = 42;
+  var r = R + lane * laneW;
+  if(fraction < 0.25){
+    // 右側コーナー（ゴール側→向正面側、外側＝右に膨らむ）
+    var t1 = fraction / 0.25;
+    var a1 = (90 - 180 * t1) * Math.PI / 180;
+    return { x: (cx + halfLen) + r * Math.cos(a1), y: cy + r * Math.sin(a1) };
+  } else if(fraction < 0.5){
+    // 向正面（バックストレッチ、奥＝上側）: 右端→左端
+    var t2 = (fraction - 0.25) / 0.25;
+    return { x: (cx + halfLen) - t2 * (2 * halfLen), y: cy - r };
+  } else if(fraction < 0.75){
+    // 左側コーナー（向正面側→ゴール側、外側＝左に膨らむ）
+    var t3 = (fraction - 0.5) / 0.25;
+    var a3 = (-90 - 180 * t3) * Math.PI / 180;
+    return { x: (cx - halfLen) + r * Math.cos(a3), y: cy + r * Math.sin(a3) };
+  } else {
+    // ホームストレッチ（ゴール、手前＝下側）: 左端→フィニッシュ(x=cx+halfLen)
+    var t4 = (fraction - 0.75) / 0.25;
+    return { x: (cx - halfLen) + t4 * (2 * halfLen), y: cy + r };
+  }
+}
+function devFractionFromPosition(track, positionLaps){
+  // positionLaps は既に「実際の周回距離（周）」そのもの（race_simulation.py の
+  // build_animation 参照）。start_fraction はアニメーション開始地点（向正面あたり）
+  // のトラック位置で、そこに周回距離をそのまま足すだけでよい（0-100换算は不要）。
+  var f = track.start_fraction + positionLaps;
+  return f - Math.floor(f);
+}
+// 進行方向の接線角度（度）を、fractionをごく僅かに前後にずらした2点から求める。
+// 反時計回りに周回しているので、常に「少し先」の点との差分を使う。
+function devTrackAngle(fraction, lane){
+  var eps = 0.004;
+  var f0 = fraction, f1 = fraction + eps;
+  if(f1 >= 1) f1 -= 1;
+  var p0 = devTrackXY(f0, lane);
+  var p1 = devTrackXY(f1, lane);
+  return Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI;
+}
+// 車体アイコン（<g class="dev-car-icon">、内側に回転用の<g>_bike、きょうだい要素に
+// 直立したまま表示する車番<text>）の位置と向きをまとめて更新する。
+function setDevCarPose(tabId, car, x, y, angleDeg){
+  var outer = document.getElementById(tabId + '_dev_car_' + car);
+  var bike = document.getElementById(tabId + '_dev_car_' + car + '_bike');
+  if(outer){ outer.setAttribute('transform', 'translate(' + x + ',' + y + ')'); }
+  if(bike){ bike.setAttribute('transform', 'rotate(' + angleDeg.toFixed(1) + ')'); }
+}
+function updateDevLineConnectors(tabId, anim, xyByCar){
+  var groups = {};
+  anim.cars.forEach(function(c){
+    if(c.line_index === null || c.line_index === undefined) return;
+    (groups[c.line_index] = groups[c.line_index] || []).push(c);
+  });
+  Object.keys(groups).forEach(function(idx){
+    var members = groups[idx];
+    if(members.length < 2) return;
+    members.sort(function(a, b){ return a.line_position - b.line_position; });
+    var el = document.getElementById(tabId + '_devline_' + idx);
+    if(!el) return;
+    var pts = members.map(function(c){
+      var xy = xyByCar[c.car];
+      return xy ? (xy.x + ',' + xy.y) : '';
+    }).join(' ');
+    el.setAttribute('points', pts);
+  });
+}
+// Catmull-Romスプラインで5点のチェックポイントを滑らかに通す（各区間の境目で
+// 速度が0にならず、ずっと同じ調子で動き続けるようにするため）。端点は同じ値を
+// 複製して扱う（クランプ）。
+function devCatmullRom(values, u){
+  var n = values.length;
+  var i = Math.floor(u);
+  if(i < 0) i = 0;
+  if(i > n - 2) i = n - 2;
+  var t = u - i;
+  var p0 = values[Math.max(i - 1, 0)];
+  var p1 = values[i];
+  var p2 = values[Math.min(i + 1, n - 1)];
+  var p3 = values[Math.min(i + 2, n - 1)];
+  var t2 = t * t, t3 = t2 * t;
+  return 0.5 * ((2 * p1) + (-p0 + p2) * t +
+    (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+    (-p0 + 3 * p1 - 3 * p2 + p3) * t3);
+}
+function placeDevCarsAtU(tabId, anim, u){
+  var xyByCar = {};
+  anim.cars.forEach(function(c){
+    var pos = devCatmullRom(c.positions, u);
+    var lane = devCatmullRom(c.lanes, u);
+    var frac = devFractionFromPosition(anim.track, pos);
+    var xy = devTrackXY(frac, lane);
+    var angle = devTrackAngle(frac, lane);
+    xyByCar[c.car] = xy;
+    setDevCarPose(tabId, c.car, xy.x, xy.y, angle);
+  });
+  updateDevLineConnectors(tabId, anim, xyByCar);
+}
+function initDevTrack(tabId){
+  var anim = window.DEV_ANIM_DATA && window.DEV_ANIM_DATA[tabId];
+  if(!anim) return;
+  placeDevCarsAtU(tabId, anim, 0);
+}
+function playDevAnimation(tabId){
+  var anim = window.DEV_ANIM_DATA && window.DEV_ANIM_DATA[tabId];
+  if(!anim) return;
+  var totalMs = 9000; // ゆっくり・途切れず動く見た目にするため、やや長めの一定速度で通しで再生する
+  var maxU = anim.checkpoints - 1;
+  placeDevCarsAtU(tabId, anim, 0);
+  var start = null;
+  function frame(now){
+    if(start === null) start = now;
+    var t = Math.min((now - start) / totalMs, 1);
+    placeDevCarsAtU(tabId, anim, t * maxU);
+    if(t < 1){ requestAnimationFrame(frame); }
+  }
+  requestAnimationFrame(frame);
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+  if(window.MATRIX_DATA){
+    Object.keys(window.MATRIX_DATA).forEach(renderMatrixWidget);
+  }
+  if(window.TRIFECTA_DATA){
+    Object.keys(window.TRIFECTA_DATA).forEach(renderTrifectaGroups);
+  }
+  if(window.DEV_ANIM_DATA){
+    Object.keys(window.DEV_ANIM_DATA).forEach(initDevTrack);
+  }
+  if(tabs.length === 0) return;
+  // まとめページ（本命1着率45%超レース一覧など）からの「?r=5」のような直接リンクが
+  // あれば、そのレース番号のタブを優先して開く。無ければ従来どおり締切が一番近い
+  // レースを自動で開く。
+  const rParam = new URLSearchParams(window.location.search).get('r');
+  if(rParam){
+    const direct = tabs.find(function(t){ return t.getAttribute('data-race-no') === rParam; });
+    if(direct){ direct.click(); return; }
+  }
+  // 見ていたレースを覚えておき、「最新を表示」や再読み込みのあとも同じレースを開く(11/22)
+  const SK = 'sel:' + location.pathname;
+  tabs.forEach(function(t){ t.addEventListener('click', function(e){ if(e.isTrusted){ try{ sessionStorage.setItem(SK, t.getAttribute('data-race-no')); }catch(_){} } }); });
+  let saved = null; try{ saved = sessionStorage.getItem(SK); }catch(_){}
+  if(saved){
+    const back = tabs.find(function(t){ return t.getAttribute('data-race-no') === saved; });
+    if(back){ back.click(); return; }
+  }
+  const nowJstMinutes = getNowJstMinutes();
+  let best = tabs[0], bestMins = Infinity;
+  tabs.forEach(function(t){
+    const mins = minutesUntilDeadline(t.getAttribute('data-deadline'), nowJstMinutes);
+    if(mins < bestMins){ bestMins = mins; best = t; }
+  });
+  best.click();
+});
+</script>
+<script>
+(function(){
+  if(!window.LIVE) return;
+  function upd(){
+    fetch('../_live_odds.json?t='+Date.now()).then(function(r){return r.json();}).then(function(J){
+      document.querySelectorAll('.live-id').forEach(function(el){
+        var id=el.dataset.nkid, L=LIVE[id], O=J.races&&J.races[id]; if(!L||!O) return;
+        var inv=0,k; for(k in O.tri){ if(O.tri[k]>0) inv+=1/O.tri[k]; }
+        var s={},m=-1e9; for(k in L.s0){ var o=O.tri[k]; if(!o) continue; var lq=Math.log((1/o)/inv); s[k]=L.w0*lq+L.w1*lq*lq+L.s0[k]; if(s[k]>m)m=s[k]; }
+        var z=0; for(k in s){ s[k]=Math.exp(s[k]-m); z+=s[k]; }
+        var p1={},p3={}; for(k in s){ var p=s[k]/z, c=k.split('-'); p1[c[0]]=(p1[c[0]]||0)+p; [0,1,2].forEach(function(i){p3[c[i]]=(p3[c[i]]||0)+p;}); }
+        var panel=el.closest('.race-panel'); if(!panel) return;
+        panel.querySelectorAll('td.lv1').forEach(function(td){ var b=td.querySelector('b'); var v=p1[td.dataset.car]; if(b&&v!=null){ b.textContent=(v*100).toFixed(1)+'%'; b.style.color='#1E5FA8'; }});
+        panel.querySelectorAll('td.lv3').forEach(function(td){ var v=p3[td.dataset.car]; if(v!=null){ td.textContent=Math.round(v*100)+'%'; td.style.color='#1E5FA8'; }});
+        var n=panel.querySelector('.live-note'); if(n){ n.style.display='block';
+          n.innerHTML='🔵 直前オッズを反映 '+O.at+(O.mins!=null?'(締切'+(O.mins>0?O.mins.toFixed(0)+'分前':'後')+')':'')+' ・ 1着率・3着内を計算し直し(青字)'; }
+      });
+    }).catch(function(){});
+  }
+  upd(); setInterval(upd, 60000);
+})();
+</script>
+</body>
+</html>
