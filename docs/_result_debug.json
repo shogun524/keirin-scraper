@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 22:19",
+ "updated": "2026-12-17 05:28",
  "failures": [
   {
    "race": "2026-12-16 matsusaka 3R",
@@ -7,6 +7,21 @@
     "venue": "matsusaka",
     "race_id": "4720261215020003",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/matsusaka/raceresult/47202612150200/",
+    "day_html_len": 137712,
+    "day_races": [
+     1,
+     2,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -34,6 +49,22 @@
     "venue": "kurume",
     "race_id": "8320261216010004",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/kurume/raceresult/83202612160100/",
+    "day_html_len": 137008,
+    "day_races": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -43,12 +74,27 @@
     "venue": "matsudo",
     "race_id": "3120261214030005",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/matsudo/raceresult/31202612140300/",
+    "day_html_len": 130351,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   }
  ],
- "tracked": 5075,
+ "tracked": 5135,
  "with_result": 4079,
  "without_url": 0,
- "pending_eligible": 989
+ "pending_eligible": 996
 }
