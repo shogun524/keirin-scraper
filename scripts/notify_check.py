@@ -28,8 +28,8 @@ DEADLINES_PATH = os.path.join(DOCS_DIR, "_deadlines.json")
 NOTIFIED_PATH = os.path.join(DOCS_DIR, "_notified.json")
 
 # 締切のこの分数前から通知対象にする（窓を広めに取り、5分間隔チェックの取りこぼしを防ぐ）
-NOTIFY_WINDOW_MIN = 8
-NOTIFY_WINDOW_MAX = 13
+NOTIFY_WINDOW_MIN = 4
+NOTIFY_WINDOW_MAX = 15
 
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "")
 NTFY_URL = f"https://ntfy.sh/{NTFY_TOPIC}" if NTFY_TOPIC else None
