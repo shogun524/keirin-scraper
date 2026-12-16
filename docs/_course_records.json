@@ -50078,7 +50078,7 @@
   "吉永__odawara": {
     "name": "吉永",
     "venue": "odawara",
-    "races": 1,
+    "races": 2,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -59503,7 +59503,7 @@
   "西田__hofu": {
     "name": "西田",
     "venue": "hofu",
-    "races": 3,
+    "races": 4,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -59854,7 +59854,7 @@
   "渡辺__hofu": {
     "name": "渡辺",
     "venue": "hofu",
-    "races": 1,
+    "races": 2,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -64651,9 +64651,9 @@
   "荻野 哲__odawara": {
     "name": "荻野 哲",
     "venue": "odawara",
-    "races": 2,
-    "wins": 0,
-    "top3": 2,
+    "races": 3,
+    "wins": 1,
+    "top3": 3,
     "kimarite": {
       "逃": 0,
       "捲": 0,
@@ -171056,7 +171056,7 @@
   "吉岡__hofu": {
     "name": "吉岡",
     "venue": "hofu",
-    "races": 3,
+    "races": 4,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -171459,7 +171459,7 @@
   "伊藤__hofu": {
     "name": "伊藤",
     "venue": "hofu",
-    "races": 3,
+    "races": 4,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -173981,7 +173981,7 @@
   "谷元__hofu": {
     "name": "谷元",
     "venue": "hofu",
-    "races": 2,
+    "races": 3,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -185707,6 +185707,786 @@
   "五反田__tachikawa": {
     "name": "五反田",
     "venue": "tachikawa",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "岩辺 陸__odawara": {
+    "name": "岩辺 陸",
+    "venue": "odawara",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "中里 福太郎__odawara": {
+    "name": "中里 福太郎",
+    "venue": "odawara",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "松根__odawara": {
+    "name": "松根",
+    "venue": "odawara",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "岩城__odawara": {
+    "name": "岩城",
+    "venue": "odawara",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "濱口__odawara": {
+    "name": "濱口",
+    "venue": "odawara",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "内村 泰三__matsusaka": {
+    "name": "内村 泰三",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "岩元 叶馬__matsusaka": {
+    "name": "岩元 叶馬",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "瀧野 勝太__matsusaka": {
+    "name": "瀧野 勝太",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "高峰__matsusaka": {
+    "name": "高峰",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "川田__matsusaka": {
+    "name": "川田",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "佐伯__matsusaka": {
+    "name": "佐伯",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "深澤 伸介__matsusaka": {
+    "name": "深澤 伸介",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "高鍋 邦彰__matsusaka": {
+    "name": "高鍋 邦彰",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "吉田 夢希斗__matsusaka": {
+    "name": "吉田 夢希斗",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "牛田__matsusaka": {
+    "name": "牛田",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "福田__matsusaka": {
+    "name": "福田",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "武市__matsusaka": {
+    "name": "武市",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "興呂木__matsusaka": {
+    "name": "興呂木",
+    "venue": "matsusaka",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "伊原 弘幸__hofu": {
+    "name": "伊原 弘幸",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "田川 辰二__hofu": {
+    "name": "田川 辰二",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "土生 智徳__hofu": {
+    "name": "土生 智徳",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "三木__hofu": {
+    "name": "三木",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "深見__hofu": {
+    "name": "深見",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "犬塚__hofu": {
+    "name": "犬塚",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "飯塚__hofu": {
+    "name": "飯塚",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "山口 聖矢__hofu": {
+    "name": "山口 聖矢",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "内村 竜也__hofu": {
+    "name": "内村 竜也",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "中村 賢二__hofu": {
+    "name": "中村 賢二",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "天野__hofu": {
+    "name": "天野",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "屋良__hofu": {
+    "name": "屋良",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "日浦__hofu": {
+    "name": "日浦",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "大利__hofu": {
+    "name": "大利",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "成松 春樹__hofu": {
+    "name": "成松 春樹",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "中田 拓也__hofu": {
+    "name": "中田 拓也",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "小竹 洋平__hofu": {
+    "name": "小竹 洋平",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "一ノ瀬__hofu": {
+    "name": "一ノ瀬",
+    "venue": "hofu",
+    "races": 2,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "藤井__hofu": {
+    "name": "藤井",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "下沖 功児__hofu": {
+    "name": "下沖 功児",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "中村 良二__hofu": {
+    "name": "中村 良二",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "石田 拓真__hofu": {
+    "name": "石田 拓真",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "近藤__hofu": {
+    "name": "近藤",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "森安__hofu": {
+    "name": "森安",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "火島__hofu": {
+    "name": "火島",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "矢部 駿人__hofu": {
+    "name": "矢部 駿人",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "高間 悠平__hofu": {
+    "name": "高間 悠平",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "紫原 政文__hofu": {
+    "name": "紫原 政文",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "宮崎__hofu": {
+    "name": "宮崎",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "小浦__hofu": {
+    "name": "小浦",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "山田 南__hofu": {
+    "name": "山田 南",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "古山 稀絵__hofu": {
+    "name": "古山 稀絵",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "當銘 沙恵美__hofu": {
+    "name": "當銘 沙恵美",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "加瀬__hofu": {
+    "name": "加瀬",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "池原__hofu": {
+    "name": "池原",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "小林 優香__hofu": {
+    "name": "小林 優香",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "太田 美穂__hofu": {
+    "name": "太田 美穂",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "中川 諒子__hofu": {
+    "name": "中川 諒子",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "松本__hofu": {
+    "name": "松本",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "大和__hofu": {
+    "name": "大和",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "宇野__hofu": {
+    "name": "宇野",
+    "venue": "hofu",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "鈴木__hofu": {
+    "name": "鈴木",
+    "venue": "hofu",
     "races": 1,
     "wins": 0,
     "top3": 0,
