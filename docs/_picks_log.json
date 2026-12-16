@@ -43258,7 +43258,11 @@
 "cls": "Ｓ級予選",
 "race_type": "Ｓ級予選",
 "bet": "3連単",
-"line": "7-2-4・6.8倍"
+"line": "7-2-4・6.8倍",
+"settled": true,
+"result": "2-4-5",
+"payout": 0,
+"final_odds": 6.8
 },
 {
 "date": "2026-12-16",
@@ -43278,7 +43282,11 @@
 "cls": "Ａ級特一般",
 "race_type": "Ａ級特一般",
 "bet": "3連単",
-"line": "3-1-5-4・6.4倍"
+"line": "3-1-5-4・5.0倍",
+"settled": true,
+"result": "1-3-5",
+"payout": 0,
+"final_odds": 5.0
 },
 {
 "date": "2026-12-16",
@@ -43298,7 +43306,11 @@
 "cls": "Ｓ級予選",
 "race_type": "Ｓ級予選",
 "bet": "3連単",
-"line": "1-5-4・9.8倍"
+"line": "1-5-4・5.1倍",
+"settled": true,
+"result": "1-5-4",
+"payout": 510,
+"final_odds": 5.1
 },
 {
 "date": "2026-12-16",
@@ -43318,7 +43330,11 @@
 "cls": "Ｓ級予選",
 "race_type": "Ｓ級予選",
 "bet": "3連単",
-"line": "1-6-7"
+"line": "1-6-7",
+"settled": true,
+"result": "2-1-6",
+"payout": 0,
+"final_odds": 59.4
 },
 {
 "date": "2026-12-16",
@@ -43338,26 +43354,55 @@
 "cls": "Ｓ級予選",
 "race_type": "Ｓ級予選",
 "bet": "3連単",
-"line": "1-6-7・57.7倍"
+"line": "1-6-7・59.4倍",
+"settled": true,
+"result": "2-1-6",
+"payout": 0,
+"final_odds": 59.4
 },
 {
 "date": "2026-12-16",
-"rule": "K6",
-"ticket": "3-2-7",
+"rule": "M1",
+"ticket": "1-6-7 / 6-1-7",
 "tickets": [
-"3-2-7"
+"1-6-7",
+"6-1-7"
 ],
-"url": "nk:202612168103:kokura",
-"venue": "小倉",
-"race_no": 3,
-"cup": "Ａ級 チャレンジ準決勝",
+"url": "nk:202612168308:kurume",
+"venue": "久留米",
+"race_no": 8,
+"cup": "Ｓ級 予 選",
 "grade": null,
-"start_at": 1797423600,
-"close_at": 1797423300,
-"cls": "Ａ級 チャレンジ準決勝",
+"start_at": 1797414120,
+"close_at": 1797413820,
+"cls": "Ｓ級予選",
+"race_type": "Ｓ級予選",
+"bet": "3連単",
+"line": "2点・合成13.9倍・万車率31%",
+"settled": true,
+"result": "2-1-6",
+"payout": 0,
+"final_odds": null
+},
+{
+"date": "2026-12-16",
+"rule": "E",
+"ticket": "1-3-5",
+"url": "nk:202612164802:yokkaichi",
+"venue": "四日市",
+"race_no": 2,
+"region": "3人同地区(南関東)",
+"same3": true,
+"chu": false,
+"chu_star": false,
+"cup": "Ａ級 チャレンジ一般",
+"grade": null,
+"start_at": 1797423000,
+"close_at": 1797422700,
+"cls": "Ａ級 チャレンジ一般",
 "race_type": "",
 "bet": "3連単",
-"line": "1点・合成58.9倍"
+"line": "1-3-5・5.4倍"
 },
 {
 "date": "2026-12-16",
@@ -43377,6 +43422,45 @@
 "cls": "Ａ級 チャレンジ準決勝",
 "race_type": "",
 "bet": "3連単",
-"line": "1-2-5・4.7倍"
+"line": "1-2-5・3.3倍"
+},
+{
+"date": "2026-12-16",
+"rule": "D",
+"ticket": "4-2-6",
+"url": "nk:202612164806:yokkaichi",
+"venue": "四日市",
+"race_no": 6,
+"region": "3人同地区(近畿)",
+"same3": true,
+"chu": false,
+"chu_star": false,
+"cup": "Ａ級 特一般",
+"grade": null,
+"start_at": 1797427800,
+"close_at": 1797427500,
+"cls": "Ａ級特一般",
+"race_type": "Ａ級特一般",
+"bet": "3連単",
+"line": "4-2-6・19.5倍"
+},
+{
+"date": "2026-12-16",
+"rule": "K4",
+"ticket": "4-2-6",
+"tickets": [
+"4-2-6"
+],
+"url": "nk:202612164806:yokkaichi",
+"venue": "四日市",
+"race_no": 6,
+"cup": "Ａ級 特一般",
+"grade": null,
+"start_at": 1797427800,
+"close_at": 1797427500,
+"cls": "Ａ級特一般",
+"race_type": "Ａ級特一般",
+"bet": "3連単",
+"line": "1点・合成19.5倍"
 }
 ]
