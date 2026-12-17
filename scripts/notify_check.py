@@ -282,6 +282,8 @@ def main():
             continue
         if send_lines(r, A.get(key) or {"k": key}, L):
             sent_set.add(r["key"])
+            # 12/17: 送った時刻と中身も残す(ページのレースに「通知」のラベルを出すため)
+            notified.setdefault("lines", {})[key] = {"t": now.strftime("%H:%M"), "L": L}
             any_sent = True
 
     if any_sent:
