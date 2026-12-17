@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 14:53",
+ "updated": "2026-12-17 16:55",
  "failures": [
   {
    "race": "2026-12-17 hofu 3R",
@@ -29,17 +29,26 @@
    }
   },
   {
-   "race": "2026-12-17 matsusaka 9R",
+   "race": "2026-12-17 kurume 3R",
    "diag": {
-    "venue": "matsusaka",
-    "race_id": "4720261215030009",
+    "venue": "kurume",
+    "race_id": "8320261216020003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-17 seibuen 3R",
+   "diag": {
+    "venue": "seibuen",
+    "race_id": "2620261217010003",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 5135,
- "with_result": 4091,
+ "with_result": 4099,
  "without_url": 0,
- "pending_eligible": 1000
+ "pending_eligible": 1001
 }
