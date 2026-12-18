@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 22:57",
+ "updated": "2026-12-19 03:58",
  "failures": [
   {
    "race": "2026-12-18 kurume 1R",
@@ -7,6 +7,22 @@
     "venue": "kurume",
     "race_id": "8320261216030001",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/kurume/raceresult/83202612160300/",
+    "day_html_len": 136898,
+    "day_races": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -16,30 +32,27 @@
     "venue": "seibuen",
     "race_id": "2620261217020006",
     "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-18 sasebo 7R",
-   "diag": {
-    "venue": "sasebo",
-    "race_id": "8520261218010007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-18 ogaki 8R",
-   "diag": {
-    "venue": "ogaki",
-    "race_id": "4420261218010008",
-    "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/seibuen/raceresult/26202612170200/",
+    "day_html_len": 130977,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   }
  ],
- "tracked": 5195,
- "with_result": 4170,
+ "tracked": 5267,
+ "with_result": 4175,
  "without_url": 0,
- "pending_eligible": 1022
+ "pending_eligible": 1020
 }
