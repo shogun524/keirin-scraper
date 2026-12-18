@@ -1,24 +1,6 @@
 {
- "updated": "2026-12-18 19:37",
+ "updated": "2026-12-18 21:39",
  "failures": [
-  {
-   "race": "2026-12-18 matsuyama 5R",
-   "diag": {
-    "venue": "matsuyama",
-    "race_id": "7520261218010005",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-18 tachikawa 1R",
-   "diag": {
-    "venue": "tachikawa",
-    "race_id": "2820261218010001",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-18 kurume 1R",
    "diag": {
@@ -38,17 +20,26 @@
    }
   },
   {
-   "race": "2026-12-18 kurume 10R",
+   "race": "2026-12-18 sasebo 3R",
    "diag": {
-    "venue": "kurume",
-    "race_id": "8320261216030010",
+    "venue": "sasebo",
+    "race_id": "8520261218010003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-18 ogaki 4R",
+   "diag": {
+    "venue": "ogaki",
+    "race_id": "4420261218010004",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 5195,
- "with_result": 4152,
+ "with_result": 4162,
  "without_url": 0,
- "pending_eligible": 1021
+ "pending_eligible": 1022
 }
