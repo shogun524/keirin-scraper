@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 22:49",
+ "updated": "2026-12-18 22:57",
  "failures": [
   {
    "race": "2026-12-18 kurume 1R",
@@ -20,15 +20,6 @@
    }
   },
   {
-   "race": "2026-12-18 ogaki 7R",
-   "diag": {
-    "venue": "ogaki",
-    "race_id": "4420261218010007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
    "race": "2026-12-18 sasebo 7R",
    "diag": {
     "venue": "sasebo",
@@ -36,10 +27,19 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-18 ogaki 8R",
+   "diag": {
+    "venue": "ogaki",
+    "race_id": "4420261218010008",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 5195,
- "with_result": 4169,
+ "with_result": 4170,
  "without_url": 0,
  "pending_eligible": 1022
 }
