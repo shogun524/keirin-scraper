@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18 15:21",
+ "updated": "2026-12-18 15:36",
  "failures": [
   {
    "race": "2026-12-18 matsuyama 5R",
@@ -18,10 +18,19 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-18 tachikawa 11R",
+   "diag": {
+    "venue": "tachikawa",
+    "race_id": "2820261218010011",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 5195,
  "with_result": 4134,
  "without_url": 0,
- "pending_eligible": 1018
+ "pending_eligible": 1019
 }
