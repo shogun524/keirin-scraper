@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 23:43",
+ "updated": "2026-12-20 03:26",
  "failures": [
   {
    "race": "2026-12-19 kawasaki 9R",
@@ -7,6 +7,22 @@
     "venue": "kawasaki",
     "race_id": "3420261219010009",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/kawasaki/raceresult/34202612190100/",
+    "day_html_len": 141621,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -63,7 +79,7 @@
    ]
   }
  ],
- "tracked": 5267,
+ "tracked": 5328,
  "with_result": 4224,
  "without_url": 0,
  "pending_eligible": 1043
