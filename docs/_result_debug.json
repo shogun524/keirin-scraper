@@ -1,27 +1,6 @@
 {
- "updated": "2026-12-19 17:21",
+ "updated": "2026-12-19 18:23",
  "failures": [
-  {
-   "race": "2026-12-19 toyohashi 4R",
-   "error": "着順が壊れて見えるため記録しない",
-   "cars": [
-    7,
-    1,
-    4,
-    3,
-    5,
-    6
-   ]
-  },
-  {
-   "race": "2026-12-19 tachikawa 5R",
-   "diag": {
-    "venue": "tachikawa",
-    "race_id": "2820261218020005",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-19 tachikawa 8R",
    "diag": {
@@ -48,10 +27,19 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-19 seibuen 7R",
+   "diag": {
+    "venue": "seibuen",
+    "race_id": "2620261217030007",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 5267,
- "with_result": 4209,
+ "with_result": 4214,
  "without_url": 0,
- "pending_eligible": 1027
+ "pending_eligible": 1026
 }
