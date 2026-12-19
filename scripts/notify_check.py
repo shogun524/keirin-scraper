@@ -223,6 +223,10 @@ def send_notification(race):
 
 
 def main():
+    # 12/19: 競輪の通知は止める(リポジトリ直下に notify_off.txt があれば送らない。再開するときはこのファイルを消す)
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "notify_off.txt")):
+        print("[INFO] notify_off.txt があるので競輪の通知は送りません")
+        return
     now = datetime.datetime.now(JST)
     today_str = now.date().isoformat()
 
