@@ -1,31 +1,8 @@
 {
- "updated": "2026-12-20 09:09",
- "failures": [
-  {
-   "race": "2026-12-19 sasebo 9R",
-   "error": "結果の車番が出走車番と一致しない",
-   "cars": [
-    4,
-    7,
-    6,
-    3,
-    5,
-    1,
-    2
-   ]
-  },
-  {
-   "race": "2026-12-20 matsuyama 2R",
-   "diag": {
-    "venue": "matsuyama",
-    "race_id": "7520261218030002",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  }
- ],
+ "updated": "2026-12-20 09:45",
+ "failures": [],
  "tracked": 5328,
- "with_result": 4225,
+ "with_result": 4227,
  "without_url": 0,
- "pending_eligible": 1044
+ "pending_eligible": 1043
 }
