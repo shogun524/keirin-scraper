@@ -1189274,7 +1189274,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-20_kawasaki_6": {
@@ -1190109,9 +1190109,34 @@
     86.7
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    7,
+    1,
+    9,
+    3,
+    2,
+    6,
+    4,
+    5,
+    8
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 1,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-20 19:41"
  },
  "2026-12-20_kawasaki_9": {
   "date": "2026-12-20",
@@ -1190375,9 +1190400,34 @@
     101.5
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    9,
+    7,
+    3,
+    2,
+    1,
+    5,
+    4,
+    8,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-20 19:41"
  },
  "2026-12-20_kawasaki_10": {
   "date": "2026-12-20",
@@ -1190642,7 +1190692,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-20_kawasaki_11": {
@@ -1193724,7 +1193774,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-20_tachikawa_12": {
