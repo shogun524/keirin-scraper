@@ -1189274,7 +1189274,7 @@
    ]
   ],
   "result": null,
-  "attempts": 5,
+  "attempts": 6,
   "parser_v": 5
  },
  "2026-12-20_kawasaki_6": {
@@ -1198799,7 +1198799,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_2": {
@@ -1198999,7 +1198999,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_3": {
@@ -1199199,7 +1199199,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_4": {
@@ -1199399,7 +1199399,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_5": {
@@ -1199599,7 +1199599,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_6": {
@@ -1199799,7 +1199799,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_7": {
@@ -1199999,7 +1199999,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_ogaki_8": {
@@ -1200199,7 +1200199,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-20_ogaki_9": {
@@ -1200399,7 +1200399,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-20_sasebo_1": {
@@ -1200574,7 +1200574,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_sasebo_2": {
@@ -1200774,7 +1200774,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_sasebo_3": {
@@ -1200974,7 +1200974,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_sasebo_4": {
@@ -1201174,7 +1201174,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_sasebo_5": {
@@ -1201374,7 +1201374,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_sasebo_6": {
@@ -1201574,7 +1201574,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_sasebo_7": {
@@ -1201774,7 +1201774,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-20_sasebo_8": {
@@ -1201948,9 +1201948,22 @@
    "sharp23": 1.3
   },
   "ev": null,
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    1,
+    2
+   ],
+   "ranks": [
+    1,
+    2,
+    3
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-20 23:41"
  },
  "2026-12-20_sasebo_9": {
   "date": "2026-12-20",
@@ -1202149,7 +1202162,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  }
 }
