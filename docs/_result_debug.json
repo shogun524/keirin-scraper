@@ -1,8 +1,36 @@
 {
- "updated": "2026-12-20 09:45",
- "failures": [],
+ "updated": "2026-12-20 12:10",
+ "failures": [
+  {
+   "race": "2026-12-20 matsuyama 5R",
+   "diag": {
+    "venue": "matsuyama",
+    "race_id": "7520261218030005",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-20 toyohashi 1R",
+   "diag": {
+    "venue": "toyohashi",
+    "race_id": "4520261219020001",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-20 tachikawa 3R",
+   "diag": {
+    "venue": "tachikawa",
+    "race_id": "2820261218030003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  }
+ ],
  "tracked": 5328,
- "with_result": 4227,
+ "with_result": 4234,
  "without_url": 0,
- "pending_eligible": 1043
+ "pending_eligible": 1046
 }
