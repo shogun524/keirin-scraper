@@ -1189274,7 +1189274,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-20_kawasaki_6": {
@@ -1189539,9 +1189539,32 @@
     100.0
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    1,
+    2,
+    7,
+    9,
+    5,
+    3,
+    6,
+    8
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 1,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-20 18:10"
  },
  "2026-12-20_kawasaki_7": {
   "date": "2026-12-20",
@@ -1189806,7 +1189829,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2026-12-20_kawasaki_8": {
@@ -1193686,7 +1193709,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-20_tachikawa_12": {
@@ -1194151,7 +1194174,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-20_toyohashi_2": {
@@ -1197954,7 +1197977,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-20_matsuyama_6": {
