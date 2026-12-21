@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 14:25",
+ "updated": "2026-12-21 14:55",
  "failures": [
   {
    "race": "2026-12-21 toyohashi 1R",
@@ -11,17 +11,26 @@
    }
   },
   {
-   "race": "2026-12-21 toyohashi 8R",
+   "race": "2026-12-21 toyohashi 9R",
    "diag": {
     "venue": "toyohashi",
-    "race_id": "4520261219030008",
+    "race_id": "4520261219030009",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-21 kumamoto 10R",
+   "diag": {
+    "venue": "kumamoto",
+    "race_id": "8720261221010010",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 5389,
- "with_result": 4285,
+ "with_result": 4287,
  "without_url": 0,
- "pending_eligible": 1066
+ "pending_eligible": 1067
 }
