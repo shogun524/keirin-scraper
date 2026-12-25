@@ -1,0 +1,30 @@
+name: 競輪 1レースだけ予想(頼まれたとき)
+# 12/25: 常駐を止めているあいだ、頼まれたレースだけその場で予想する。ページは更新しない(コミットしない)
+on:
+  workflow_dispatch:
+    inputs:
+      venue: { description: "場(例: 別府)", required: true }
+      race: { description: "レース番号", required: true }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests beautifulsoup4 numpy pandas lightgbm
+      - name: 予想
+        env: { KEIRIN_LIGHT: "1" }
+        run: |
+          (cd scripts && timeout 900 python -u run_daily.py > /tmp/run.log 2>&1) || tail -30 /tmp/run.log
+          python - <<'PY'
+          import json
+          d = json.load(open("docs/aite_data.json", encoding="utf-8"))
+          V = "${{ github.event.inputs.venue }}"; N = int("${{ github.event.inputs.race }}")
+          hit = [R for R in d.get("races", []) if V in str(R.get("v", "")) and int(R.get("r", R.get("no", 0)) or 0) == N]
+          print("FOUND", len(hit), "of", len(d.get("races", [])), sorted({str(R.get("v")) for R in d.get("races", [])}))
+          json.dump(hit, open("/tmp/race.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: race, path: /tmp/race.json }
