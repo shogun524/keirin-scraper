@@ -8,16 +8,15 @@ on:
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: pip install requests beautifulsoup4 numpy pandas lightgbm
       - name: 予想
-        env: { KEIRIN_LIGHT: "1" }
         run: |
-          (cd scripts && timeout 900 python -u run_daily.py > /tmp/run.log 2>&1) || tail -30 /tmp/run.log
+          (cd scripts && timeout 1200 python -u run_daily.py > /tmp/run.log 2>&1) || true; tail -15 /tmp/run.log
           python - <<'PY'
           import json
           d = json.load(open("docs/aite_data.json", encoding="utf-8"))
@@ -25,6 +24,7 @@ jobs:
           hit = [R for R in d.get("races", []) if V in str(R.get("v", "")) and int(R.get("r", R.get("no", 0)) or 0) == N]
           print("FOUND", len(hit), "of", len(d.get("races", [])), sorted({str(R.get("v")) for R in d.get("races", [])}))
           json.dump(hit, open("/tmp/race.json", "w", encoding="utf-8"), ensure_ascii=False)
+          print("RACEJSON", json.dumps(hit, ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         with: { name: race, path: /tmp/race.json }
