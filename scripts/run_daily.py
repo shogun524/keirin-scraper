@@ -259,6 +259,9 @@ def _fix_titles(races, today):
 def main():
     # GitHub Actionsのランナーは基本的にUTCで動くため、日本時間の「今日」を明示的に計算する
     today = datetime.datetime.now(JST).date()
+    # 12/27: KEIRIN_DATE=YYYY-MM-DD で、その日(明日など)の出走表と予想を作る(day_once.yml から)
+    if os.environ.get("KEIRIN_DATE"):
+        today = datetime.date.fromisoformat(os.environ["KEIRIN_DATE"])
     now_str = datetime.datetime.now(JST).strftime("%Y-%m-%d %H:%M")
     print(f"[INFO] {today} (JST) のレースを取得します...（実行時刻: {now_str}）")
 

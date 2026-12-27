@@ -1,0 +1,28 @@
+name: 競輪 指定日の予想を1回だけ作る(頼まれたとき)
+# 12/27: 常駐・定期の更新を止めているあいだ、頼まれた日(既定は明日)の出走表と予想を1回だけ作ってページに出す
+on:
+  workflow_dispatch:
+    inputs:
+      date: { description: "YYYY-MM-DD(空欄=明日)", required: false, default: "" }
+permissions: { contents: write }
+concurrency: { group: daily, cancel-in-progress: false }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install requests beautifulsoup4 numpy pandas lightgbm
+      - name: 予想を作る
+        working-directory: scripts
+        env: { PYTHONIOENCODING: "utf-8" }
+        run: |
+          D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Tokyo date -d tomorrow +%F)
+          echo "対象日 $D"; KEIRIN_DATE=$D timeout 2400 python -u run_daily.py
+      - name: コミット
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/ cache/; git diff --staged --quiet || git commit -m "chore: 指定日の予想を作成"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break || { git rebase --abort 2>/dev/null; sleep 5; }; done
