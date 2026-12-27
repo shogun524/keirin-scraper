@@ -386,7 +386,12 @@ def apply(result, racers, odds=None, minutes_to_close=None):
         result["fix_mode"] = "odds"
         result["sharpen_tau"] = round(tau, 3)
         return mark_buys(result, odds, ai_top, aj0)
-    w = corrected_win(result["rows"], racers, result.get("line_map") or {})
+    # 12/27: 予想オッズと見合わせた1着率(model.py。r["pred_mkt"] があるとき)は、そのまま使う。
+    #   前の補正(corrected_win: 得点・印・位置)は予想オッズとかぶり、2026/5〜11で 1.422→1.463 と悪くなるため
+    if all(r.get("pred_mkt") for r in result["rows"]):
+        w = {r["car"]: r["adjusted"] / 100 for r in result["rows"]}
+    else:
+        w = corrected_win(result["rows"], racers, result.get("line_map") or {})
     aj = ai_joint(result)
     head = {}
     for (a, _, _), p in aj.items():
