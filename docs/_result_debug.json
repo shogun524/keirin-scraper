@@ -1,27 +1,54 @@
 {
- "updated": "2026-12-21 18:26",
+ "updated": "2026-12-28 17:33",
  "failures": [
   {
-   "race": "2026-12-21 toyohashi 1R",
+   "race": "2026-12-21 kawasaki 12R",
    "diag": {
-    "venue": "toyohashi",
-    "race_id": "4520261219030001",
+    "venue": "kawasaki",
+    "race_id": "3420261219030012",
     "primary": "skipped",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-12-21 kawasaki 7R",
+   "race": "2026-12-21 komatsushima 4R",
    "diag": {
-    "venue": "kawasaki",
-    "race_id": "3420261219030007",
+    "venue": "komatsushima",
+    "race_id": "7320261221010004",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-28 sasebo 3R",
+   "diag": {
+    "venue": "sasebo",
+    "race_id": "8520261226020003",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-28 toride 8R",
+   "diag": {
+    "venue": "toride",
+    "race_id": "2320261225030008",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-28 toride 11R",
+   "diag": {
+    "venue": "toride",
+    "race_id": "2320261225030011",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
- "tracked": 5389,
- "with_result": 4300,
+ "tracked": 5456,
+ "with_result": 4346,
  "without_url": 0,
- "pending_eligible": 1066
+ "pending_eligible": 1071
 }
