@@ -63,6 +63,25 @@ def _num(x, nd=1):
         return None
 
 
+_PZ = None
+
+
+def _pz(r):
+    """12/27: 選手ごとの1着率のずれ(k_player_z.json: 名前|期 → [z, 1着数, 1着率の合計, 走った数])。
+    2025/7〜2026/2 でずれた選手は 2026/3〜11 でも同じ向きに +2〜3pt ずれていた(逆も)"""
+    global _PZ
+    if _PZ is None:
+        try:
+            _PZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "k_player_z.json"), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            _PZ = {}
+    try:
+        k = str(r.get("name") or "").replace(" ", "").replace("　", "") + "|" + str(int(float(r.get("period") or 0)))
+    except Exception:  # noqa: BLE001
+        return None
+    return _PZ.get(k)
+
+
 def _ent(r):
     """新しいページの出走表用: 選手1人分"""
     li = r.get("line_info") or {}
@@ -80,7 +99,7 @@ def _ent(r):
                 b=_num(r.get("b_count"), 0), fin=[int(_num(fin.get(x, 0), 0) or 0) for x in ("f1", "f2", "f3", "fo")],
                 cr=[_num(cr.get("races"), 0), _num(cr.get("wins"), 0)] if cr else None, cm=str(r.get("comment") or "")[:60],
                 now=fins(rec.get("now")), prev=fins(rec.get("prev")), pv=rec.get("prev_venue") or "", prev2=fins(rec.get("prev2")), pv2=rec.get("prev2_venue") or "",
-                pm=_num(r.get("pred_mkt"), 1))   # 12/27: 予想オッズの1着率(%)
+                pm=_num(r.get("pred_mkt"), 1), pz=_pz(r))   # 12/27: 予想オッズの1着率(%)、選手ごとのずれ
 
 
 def _res_of(info):
@@ -205,9 +224,9 @@ def build_data(all_race_data, today):
         if not tot:
             continue
         od = res.get("tri_odds") or {}
-        # 12/27: 3連単のオッズがまだ無いときは「予想オッズ」(ml_ai.predict_3t)を6つ目に入れる
+        # 12/27: 3連単の「予想オッズ」(ml_ai.predict_3t)を6つ目に入れる(オッズが出たあとも、実際のオッズと比べるため)
         po = {}
-        if not od:
+        if True:
             try:
                 import ml_ai
                 pm = {int(r["car"]): (r.get("pred_mkt") or 0) / 100 for r in res["rows"] if r.get("pred_mkt")}
