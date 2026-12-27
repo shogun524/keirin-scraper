@@ -272,6 +272,16 @@ def main():
     if light and not races:
         print("[INFO] 今日の出走表の保存がないため、軽い更新はしません")
         return
+    # 12/27: 明日以降の日は、Kドリームスに出走表がまだ出ておらず今日のページが返ってくるので、winticket から取る
+    if races is None and today > datetime.datetime.now(JST).date():
+        try:
+            import winticket_source
+            races = winticket_source.fetch_all_todays_races(today)
+            print(f"[INFO] {today} は先の日なので winticket から {len(races)} レース取得しました。")
+        except Exception as e:
+            print(f"[ERROR] winticketからの取得に失敗しました: {e}")
+            traceback.print_exc()
+            races = []
     if races is None:
         try:
             races = fetch_all_todays_races(today)
