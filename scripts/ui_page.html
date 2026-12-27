@@ -116,11 +116,12 @@ function race(k){ return D.races.filter(function(x){ return x.k == k; })[0]; }
 function grade(R){ var g = R.gr || ''; return g ? [g, /SG|GP/.test(g) ? 'sg' : /1/.test(g) ? 'g1' : 'g'] : ['', '']; }
 // ---- 確率: aite_data の j = [[1着,2着,3着, 確率×1e5, 3連単オッズ], ...]
 function prep(R){ if (R._P) return; var P = {}, O = {}, p1 = {}, t3 = {}, t2 = {};
-  (R.j || []).forEach(function(t){ var k = t[0]+'-'+t[1]+'-'+t[2], q = t[3]/1e5; P[k] = q; if (t[4]) O[k] = t[4];
+  var PO = {}; (R.j || []).forEach(function(t){ var k = t[0]+'-'+t[1]+'-'+t[2], q = t[3]/1e5; P[k] = q; if (t[4]) O[k] = t[4]; if (t[5]) PO[k] = t[5];
     p1[t[0]] = (p1[t[0]]||0) + q; t2[t[0]] = (t2[t[0]]||0) + q; t2[t[1]] = (t2[t[1]]||0) + q; [t[0],t[1],t[2]].forEach(function(x){ t3[x] = (t3[x]||0) + q; }); });
   var tot = 0; for (var k in P) tot += P[k]; if (tot > 0 && Math.abs(tot - 1) > 0.02) { for (var k2 in P) P[k2] /= tot; for (var a in p1) { p1[a] /= tot; t2[a] /= tot; t3[a] /= tot; } }
   // 12/13: 南関東は、オッズ・AI・期待値から別に合わせた馬券内率(e.t3)があればそれを使う
   (R.ent || []).forEach(function(e){ if (e.t3 != null) t3[e.c] = e.t3; });
+  R._PO = PO;   // 12/27: 3連単の予想オッズ(オッズが出る前だけ)
   R._P = P; R._O = O; R._p1 = p1; R._t2 = t2; R._t3 = t3;
   R._OF = typeof R.o3f == 'object' ? R.o3f || {} : {}; R._OU = typeof R.ou == 'object' ? R.ou || {} : {}; R._OW = typeof R.ow == 'object' ? R.ow || {} : {}; }
 function nums(R){ return (R.cars || []).map(function(c){ return c[0]; }); }
@@ -781,16 +782,19 @@ function leadTbl(R){ var N = nums(R), J = R.j || []; if (!J.length) return '';
 function pOdds(R){
   var bts = CFG.bts.filter(function(b){ return hasOdds(R, b); });
   var h = '<div class="pills" style="margin-top:14px">' + CFG.bts.map(function(b){ return '<a data-obt="' + b + '" class="' + (S.oddsBt == b ? 'on' : '') + '">' + BT[b] + '</a>'; }).join('') + '</div>';
-  var bt = S.oddsBt; if (!hasOdds(R, bt)) return h + '<div class="empty">' + BT[bt] + 'のオッズはまだ出ていません</div>';
+  var bt = S.oddsBt; prep(R);
+  // 12/27: 3連単のオッズがまだ無いときは、予想オッズ(売れ方を予想した倍率の目安)を同じ表で出す
+  var PRED = bt == '3t' && !hasOdds(R, bt) && Object.keys(R._PO || {}).length > 0;
+  if (!hasOdds(R, bt) && !PRED) return h + '<div class="empty">' + BT[bt] + 'のオッズはまだ出ていません</div>';
   var N = nums(R), sel = MEMO.filter(function(m){ return m.k == R.k && m.bt == bt; }).map(function(m){ return m.t; });
-  var cell = function(k){ var o = oddsOf(R, bt, k); return '<td class="o' + (sel.indexOf(k) >= 0 ? ' sel' : '') + (o < 10 ? ' lo' : '') + '" data-cell="' + k + '">' + (o ? (o >= 1000 ? Math.round(o) : o) : '-') + '</td>'; };
+  var cell = function(k){ var o = PRED ? (R._PO[k] ? Math.round(R._PO[k] * 10) / 10 : null) : oddsOf(R, bt, k); return '<td class="o' + (sel.indexOf(k) >= 0 ? ' sel' : '') + (o < 10 ? ' lo' : '') + '" data-cell="' + k + '">' + (o ? (o >= 1000 ? Math.round(o) : o) : '-') + '</td>'; };
   if (bt == '3t') {
     var hd = S.oddsHead || fav(R);
     h += '<div class="sel2">1着 ' + N.map(function(n){ return '<a data-ohead="' + n + '" style="opacity:' + (n == hd ? 1 : .45) + '">' + sq(R, n) + '</a>'; }).join(' ') + '</div>';
     var rest = N.filter(function(n){ return n != hd; });
     h += '<div class="og"><table class="od"><tr><th style="background:#fff">2着＼3着</th>' + rest.map(function(c){ var cc = colOf(R, c); return '<th style="background:' + cc[0] + ';color:' + cc[1] + '">' + c + '</th>'; }).join('') + '</tr>';
     rest.forEach(function(b){ var cb = colOf(R, b); h += '<tr><td class="s" style="background:' + cb[0] + ';color:' + cb[1] + '">' + b + '</td>' + rest.map(function(c){ return c == b ? '<td style="background:#F4F6F9"></td>' : cell(hd + '-' + b + '-' + c); }).join('') + '</tr>'; });
-    h += '</table></div><p class="note">' + hd + '番が1着の3連単(行=2着、列=3着)。</p>';
+    h += '</table></div><p class="note">' + (PRED ? '<b style="color:#1F6FB2">予想オッズです(実際のオッズが出る前の目安)。</b>2026年5〜11月の確認では、倍率のずれは真ん中で1.4倍、1番人気の目が当たったのは59%。' : '') + hd + '番が1着の3連単(行=2着、列=3着)。</p>';
   } else if (bt == '3f') {
     var hd2 = S.oddsHead || fav(R), rest2 = N.filter(function(n){ return n != hd2; });
     h += '<div class="sel2">軸 ' + N.map(function(n){ return '<a data-ohead="' + n + '" style="opacity:' + (n == hd2 ? 1 : .45) + '">' + sq(R, n) + '</a>'; }).join(' ') + '</div>';

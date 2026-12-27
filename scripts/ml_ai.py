@@ -283,3 +283,33 @@ def blend_mkt(p1, pm):
     z = {c: w["a"] * np.log(max(p1[c], 1e-6)) + w["b"] * np.log(max(pm.get(c, 1e-6), 1e-6)) for c in p1}
     mx = max(z.values()); e = {c: np.exp(v - mx) for c, v in z.items()}; t = sum(e.values())
     return {c: v / t for c, v in e.items()}
+
+
+def predict_3t(pm, lines):
+    """12/27: 3連単の「予想オッズ」(ml_ai_3t.txt)。オッズが出る前に、3連単の各目の倍率を予想する。
+    pm: {車番: 予想オッズの1着率}、lines: {車番: (ラインの番号, ラインの中の位置 0=先頭, ラインの人数)}
+    学習: 2026/1〜4 と 5〜11 の約8,000レースの確定3連単オッズ。5〜11月で確認: レース内の順位の相関 0.93、
+          1番人気の目が当たる 59%、上位10点のうち7.3点が一致、倍率のずれは真ん中で1.4倍
+    → {(1着,2着,3着): 倍率}"""
+    mm = _load("3t")
+    if mm is None or not pm:
+        return None
+    cars = sorted(pm); n = len(cars)
+    rk = {c: i + 1 for i, c in enumerate(sorted(cars, key=lambda c: -pm[c]))}
+    L = {c: lines.get(c, (f"s{c}", 0, 1)) for c in cars}
+    keys, X = [], []
+    for x in cars:
+        for y in cars:
+            if y == x: continue
+            for z in cars:
+                if z in (x, y): continue
+                px, py, pz = max(pm[x], 1e-6), max(pm[y], 1e-6), max(pm[z], 1e-6)
+                h = px * py / max(1 - px, 1e-6) * pz / max(1 - px - py, 1e-6)
+                lx, ly, lz = L[x], L[y], L[z]
+                keys.append((x, y, z))
+                X.append([np.log(px), np.log(py), np.log(pz), np.log(min(h, 1)), rk[x], rk[y], rk[z], n,
+                          int(lx[0] == ly[0]), int(ly[0] == lz[0]), int(lx[0] == lz[0]),
+                          int(lx[0] == ly[0] and ly[1] == lx[1] + 1), int(ly[0] == lz[0] and lz[1] == ly[1] + 1),
+                          lx[1], ly[1], lz[1], lx[2], ly[2], lz[2]])
+    lo = mm.predict(np.array(X, dtype=float))
+    return {k: float(np.exp(v)) for k, v in zip(keys, lo)}

@@ -205,11 +205,24 @@ def build_data(all_race_data, today):
         if not tot:
             continue
         od = res.get("tri_odds") or {}
+        # 12/27: 3連単のオッズがまだ無いときは「予想オッズ」(ml_ai.predict_3t)を6つ目に入れる
+        po = {}
+        if not od:
+            try:
+                import ml_ai
+                pm = {int(r["car"]): (r.get("pred_mkt") or 0) / 100 for r in res["rows"] if r.get("pred_mkt")}
+                ln = {}
+                for r in res["rows"]:
+                    li = r.get("line_info") or {}
+                    ln[int(r["car"])] = (li.get("line_index", f"s{r['car']}"), max(0, int(li.get("position", 1) or 1) - 1), int(li.get("line_size", 1) or 1))
+                po = ml_ai.predict_3t(pm, ln) or {}
+            except Exception as e:  # noqa: BLE001
+                print(f"[WARN] 3連単の予想オッズ: {e}")
         j = []
         for c in combos:
             k = (c["first"], c["second"], c["third"])
             o = od.get(k)
-            j.append([k[0], k[1], k[2], round(c["prob"] / tot * 1e5), round(o, 1) if o else 0])
+            j.append([k[0], k[1], k[2], round(c["prob"] / tot * 1e5), round(o, 1) if o else 0] + ([round(po[k], 1)] if po.get(k) else []))
         races.append(dict(
             k=race_key(info), v=VENUE_NAMES.get(info["venue"], info["venue"]), vi=vo.get(info["venue"], 0),
             no=int(info["race_no"]), t=info.get("title") or "", dl=info.get("deadline") or "",
