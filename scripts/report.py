@@ -966,7 +966,10 @@ def render_race_card(race_data, tab_id):
             rate_html = f'<b>{adjusted_pct:.1f}%</b><br><span class="rt-ai">AI {aip[r["car"]]:.0f}%</span>'
             place_pct = r.get("place_rate", 0)
         else:
-            rate_html = f'<b>{cw[r["car"]] * 100:.1f}%</b><br><span class="rt-ai">オッズ前</span>'
+            # 12/27: オッズが出る前は「予想オッズ」(市場の1着率の予想を、控除25%で倍率にしたもの)を出す
+            _pm = r.get("pred_mkt")
+            rate_html = (f'<b>{cw[r["car"]] * 100:.1f}%</b><br><span class="rt-ai" title="予想オッズ: オッズが出る前に、売れ方を予想した1着の倍率(目安)">'
+                         + (f'予想{0.75 / (_pm / 100):.1f}倍' if _pm and _pm > 0 else 'オッズ前') + '</span>')
             place_pct = (r.get("place_rate", 0) if result.get("ml")
                          else honmei_tags.calib_place(r.get("place_rate", 0) / 100) * 100)
 

@@ -254,3 +254,32 @@ def predict(racers, line_text, venue_slug=None, title=None):
         q = np.clip(q * min(3, len(D)) / q.sum(), 0, 0.98)
         out3 = dict(zip(D["car"], q))
     return dict(zip(D["car"], p1)), out3
+
+
+def predict_mkt(racers, line_text, venue_slug=None, title=None):
+    """12/27: 「予想オッズ」。オッズが出る前に、市場(確定2車単オッズから出した1着率)がどうなりそうかを予想する(ml_ai_mkt.txt)。
+    → {車番: 市場の1着率の予想}。モデルが無ければ None"""
+    mm = _load("mkt")
+    if mm is None:
+        return None
+    D = features(racers, line_text, venue_slug, title)
+    if D.empty:
+        return None
+    for c in mm.feature_name():
+        if c not in D: D[c] = np.nan
+    z = mm.predict(D[mm.feature_name()].astype(float), raw_score=True)
+    e = np.exp(z - z.max())
+    return dict(zip(D["car"], e / e.sum()))
+
+
+def blend_mkt(p1, pm):
+    """12/27: 1着率 = AI^a × 予想オッズの1着率^b(レースで合計1)。a, b は ml_ai_mkt.json(2026/1〜4で決め、2026/5〜11で確認)"""
+    if not p1 or not pm:
+        return p1
+    try:
+        w = json.load(open(os.path.join(HERE, "ml_ai_mkt.json"), encoding="utf-8"))
+    except OSError:
+        return p1
+    z = {c: w["a"] * np.log(max(p1[c], 1e-6)) + w["b"] * np.log(max(pm.get(c, 1e-6), 1e-6)) for c in p1}
+    mx = max(z.values()); e = {c: np.exp(v - mx) for c, v in z.items()}; t = sum(e.values())
+    return {c: v / t for c, v in e.items()}

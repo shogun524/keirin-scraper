@@ -822,6 +822,14 @@ def predict_race(racers, line_prediction_text, settings=None, venue_slug=None,
             ml_p1, ml_p3 = ml_ai.predict(racers, line_prediction_text, venue_slug, race_title)
         except Exception as _e:  # noqa: BLE001
             print(f"[WARN] 機械学習AIを使えませんでした: {_e}")
+    # 12/27: 「予想オッズ」(オッズが出る前の市場の1着率の予想)と見合わせる。2026/5〜11で 1着の対数損失 1.455→1.422
+    ml_pm = None
+    if ml_p1:
+        try:
+            ml_pm = ml_ai.predict_mkt(racers, line_prediction_text, venue_slug, race_title)
+            ml_p1 = ml_ai.blend_mkt(ml_p1, ml_pm)
+        except Exception as _e:  # noqa: BLE001
+            print(f"[WARN] 予想オッズを使えませんでした: {_e}")
     if ml_p1:
         final_rates = [float(ml_p1.get(int(r["car"]), 0.0)) * 100 for r in racers]
 
@@ -834,6 +842,8 @@ def predict_race(racers, line_prediction_text, settings=None, venue_slug=None,
             "bank_affinity_mult": bank_affinity_mult[i],
             "rivalry_summary": rivalry_summaries[i], "rivalry_mult": rivalry_mult[i],
             "form_trend": form_trends[i], "form_mult": form_mult[i],
+            # 12/27: 予想オッズの1着率(%)。2車単オッズの逆数の合計から作る市場の1着率を予想したもの
+            "pred_mkt": round(float(ml_pm.get(int(r["car"]), 0.0)) * 100, 1) if ml_pm else None,
         })
     rows.sort(key=lambda x: -x["adjusted"])
 
