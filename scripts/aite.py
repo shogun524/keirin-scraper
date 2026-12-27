@@ -79,7 +79,8 @@ def _ent(r):
                 gear=_num(r.get("gear"), 2), sc=_num(r.get("score"), 2), mk=r.get("mark") or "", wr=_num(r.get("win_rate")), r3=_num(r.get("rentai3")),
                 b=_num(r.get("b_count"), 0), fin=[int(_num(fin.get(x, 0), 0) or 0) for x in ("f1", "f2", "f3", "fo")],
                 cr=[_num(cr.get("races"), 0), _num(cr.get("wins"), 0)] if cr else None, cm=str(r.get("comment") or "")[:60],
-                now=fins(rec.get("now")), prev=fins(rec.get("prev")), pv=rec.get("prev_venue") or "", prev2=fins(rec.get("prev2")), pv2=rec.get("prev2_venue") or "")
+                now=fins(rec.get("now")), prev=fins(rec.get("prev")), pv=rec.get("prev_venue") or "", prev2=fins(rec.get("prev2")), pv2=rec.get("prev2_venue") or "",
+                pm=_num(r.get("pred_mkt"), 1))   # 12/27: 予想オッズの1着率(%)
 
 
 def _res_of(info):
