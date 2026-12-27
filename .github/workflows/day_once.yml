@@ -22,7 +22,7 @@ jobs:
           D="${{ github.event.inputs.date }}"; [ -z "$D" ] && D=$(TZ=Asia/Tokyo date -d tomorrow +%F)
           echo "対象日 $D"; KEIRIN_DATE=$D timeout 2400 python -u run_daily.py | tee /tmp/run.log
           # 出走表が取れなかったときや、Kドリームスが別の日のページを返したときは、ページを書き換えない
-          if grep -qE "^\[INFO\] 0 レース分" /tmp/run.log || grep -q "本日に一致するページが見つかりませんでした" /tmp/run.log || grep -q "に一致するページが見つかりませんでした" /tmp/run.log; then echo "SKIP=1" >> $GITHUB_ENV; echo "出走表が取れなかったので、ページは書き換えません"; fi
+          if grep -qE "^\[INFO\] 0 レース分" /tmp/run.log; then echo "SKIP=1" >> $GITHUB_ENV; echo "出走表が取れなかったので、ページは書き換えません"; fi
       - name: コミット
         if: env.SKIP != '1'
         run: |

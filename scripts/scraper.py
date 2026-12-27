@@ -133,7 +133,20 @@ def find_todays_venues(date=None):
     try:
         kaisai_url = f"{BASE}/kaisai/{date.strftime('%Y/%m/%d')}/"
         html = _get(kaisai_url)
-        venues = _extract_todays_links_from_kaisai_html(html)
+        if date > datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date():
+            # 12/27: 明日以降の日は、ページの「本日」が実際の今日を指すので使えない。
+            #   ページにある racecard リンク(競輪場2桁+開催初日8桁+日目2桁+2桁)から、その日に当たる日目のIDを作る
+            for m in re.finditer(r'href="[^"]*/([a-z]+)/racecard/(\d{2})(\d{8})(\d{2})(\d{2})/', html):
+                slug, vc, st, _, tail = m.groups()
+                try:
+                    start = datetime.datetime.strptime(st, "%Y%m%d").date()
+                except ValueError:
+                    continue
+                day = (date - start).days + 1
+                if 1 <= day <= 9:
+                    venues.setdefault(slug, f"{vc}{st}{day:02d}{tail}")
+        else:
+            venues = _extract_todays_links_from_kaisai_html(html)
         print(f"[INFO] 開催一覧ページ（{date}）から {len(venues)} 開催を検出しました。")
     except requests.RequestException as e:
         print(f"[WARN] 開催一覧ページの取得に失敗しました: {e}")
@@ -142,6 +155,8 @@ def find_todays_venues(date=None):
     # トップページはURLが日付非依存でキャッシュに弱いため、表示日付を検証し、
     # ズレていればキャッシュ回避して再取得する。
     try:
+        if date > datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date():
+            raise requests.RequestException("先の日はトップページの補完をしない")
         html2 = _get(BASE + "/")
         date_ok = _page_shows_date(html2, date)
         if date_ok is False:
@@ -252,6 +267,11 @@ def find_race_urls_for_venue(venue, kaisai_date_id, date=None):
     """
     if date is not None:
         kaisai_date_id, html = resolve_correct_kaisai_date_id(venue, kaisai_date_id, date)
+        # 12/27: 明日以降の日で、その日のページが見つからなければ(その場は今日で終わり、など)その場は使わない
+        pd_ = _racecard_page_date(html)
+        if date > datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date() and pd_ is not None and pd_ != (date.year, date.month, date.day):
+            print(f"[INFO] {venue}: {date} の出走表はまだ出ていないので読み飛ばします。")
+            return []
     else:
         html = _get(f"{BASE}/{venue}/racecard/{kaisai_date_id}/")
 
