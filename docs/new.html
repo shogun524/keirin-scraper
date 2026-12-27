@@ -632,13 +632,11 @@ function k6Of(R){ if (CFG.unit != '車' || !R.ent || !R.ent.length || !R.nr) ret
   if (PS[f] == 0 && size(f) >= 4) out.L = {c: f, L: R.nr[LN[f]]};
   return out; }
 function k6Lines(R){ var X = k6Of(R), L = []; if (!X) return L; var nm = function(c){ return nameOf(R, c); };
-  if (X.F) L.push('⚠1番人気が飛びそう: ' + X.F.c + '番 ' + nm(X.F.c) + ' 2車ラインで選抜・特選(3着内は人気より少し少ない)');
   if (X.T) L.push('✅信頼できる1番人気: ' + X.T.c + '番 ' + nm(X.T.c) + ' ' + X.T.why.join('・') + '(1着75%・人気68%、3着内94%)');
-  X.H.forEach(function(z){ L.push('🔀ヒモの穴: ' + z.c + '番 ' + nm(z.c) + ' 人気' + pct(z.q, 0) + '・得点' + z.sr + '位・' + z.lead + '番のラインの3番手以降(3着内40%前後・人気より1〜2pt多い)'); });
   if (X.L) L.push('🔗ライン決着: ' + X.L.L.join('-') + ' 1番人気が先頭の' + X.L.L.length + '車ライン(このラインで1・2着が72%・2車単の人気68%)');
   if (L.length && X.pre) L.push('(人気はオッズ前の予想オッズ)');
   return L; }
-function k6Box(R){ var L = k6Lines(R); if (!L.length) return ''; return '<div class="box" style="margin-top:12px"><b>競輪の判定(ボートと同じ形)</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + L.map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div><p class="note" style="padding:4px 0 0">2025年7月〜2026年11月を前半・後半に分け、どちらでも3連単の人気から見た率と同じ向きにずれたもの。差が大きいのは「信頼」と「ライン決着」で、「飛びそう」「ヒモの穴」は1〜3ptの小さい差。</p></div>'; }
+function k6Box(R){ var L = k6Lines(R); if (!L.length) return ''; return '<div class="box" style="margin-top:12px"><b>競輪の判定(ボートと同じ形)</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + L.map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div><p class="note" style="padding:4px 0 0">2025年7月〜2026年11月を前半・後半に分け、どちらでも人気から見た率より4pt以上ずれたもの。</p></div>'; }
 // 12/27: 3連単の「予想オッズより実際のオッズが高い目」をフォーメーションにまとめる(実際のオッズ÷予想オッズ 1.5倍以上、300倍以下)。
 //   2026年5〜11月 5,000レースの確認(予想オッズは1〜4月だけで作ったもの): こういう目が来たのは、実際のオッズから見た率の 0.8〜0.9倍。
 //   逆に、実際のオッズが予想オッズの半分以下の目(売れている目)は、オッズから見た率の 1.1倍来ていた
@@ -652,11 +650,9 @@ function kOver(R){ if (CFG.unit != '車') return null; prep(R); var PO = R._PO |
   if (!hi.length && !lo.length) return null;
   hi.sort(function(a, b){ return a[1] - b[1]; }); lo.sort(function(a, b){ return a[1] - b[1]; });
   return {hi: hi.slice(0, 30), lo: lo.slice(0, 15), nh: hi.length, nl: lo.length}; }
-function kOverBox(R){ var X = kOver(R); if (!X) return ''; var f = function(A){ return kFormLines(A.map(function(z){ return z[0]; })).map(function(x){ return '<div>' + x + '</div>'; }).join(''); };
-  var ex = function(A){ return A.slice(0, 6).map(function(z){ return z[0].join('-') + ' ' + z[1] + '倍(予想' + Math.round(z[2] * 10) / 10 + ')'; }).join(' / '); };
-  return '<div class="box" style="margin-top:12px"><b>予想オッズより実際のオッズが高い3連単</b>(1.5倍以上・300倍以下、安い順' + X.hi.length + '点' + (X.nh > X.hi.length ? '/全' + X.nh + '点' : '') + ')<div style="font-size:13px;line-height:1.7;margin-top:4px">' + (X.hi.length ? f(X.hi) + '<div class="note">' + ex(X.hi) + '</div>' : 'なし') + '</div>'
-    + (X.lo.length ? '<div style="margin-top:6px"><b>逆に、予想オッズの半分以下まで売れている3連単</b>(' + X.lo.length + '点)<div style="font-size:13px;line-height:1.7">' + f(X.lo) + '</div></div>' : '')
-    + '<p class="note" style="padding:4px 0 0">2026年5〜11月の確認: 実際のオッズが予想より高い目が来たのは、オッズから見た率の0.8〜0.9倍(オッズが高いのには理由があることが多い)。予想の半分以下まで売れている目は1.1倍来ていた。</p></div>'; }
+function kOverBox(R){ var X = kOver(R); if (!X || !X.lo.length) return '';
+  return '<div class="box" style="margin-top:12px"><b>予想オッズの半分以下まで売れている3連単</b>(' + X.lo.length + '点' + (X.nl > X.lo.length ? '/全' + X.nl + '点' : '') + '、安い順)<div style="font-size:13px;line-height:1.7;margin-top:4px">' + kFormLines(X.lo.map(function(z){ return z[0]; })).map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div>'
+    + '<p class="note" style="padding:4px 0 0">2026年5〜11月 5,000レースの確認: こういう目はオッズから見た率の1.1倍来ていた(前半1.10倍・後半1.12倍)。予想より高いオッズの目は逆に0.8〜0.9倍しか来ないので出していない。</p></div>'; }
 // 12/27: 1着率1位が3着に入らなかったとき(潰れたとき)に来る選手。2025/7〜2026/11 の 7,647レース、比べる相手は3連単で1位を外したときの人気。
 //   1位と同じラインの番手: 3着内 40.4%/40.0%(人気 44.7/44.4) → 1位といっしょに沈みやすい。3番手も 25.7/27.0(人気 28.0/27.4)
 //   別ラインの番手 59.1/57.0(人気 57.2/56.4)、別ラインの先頭 54.8/55.9(人気 54.0/54.1) → こちらが残る。人気薄だけで人気以上に来る形は見つからなかった
@@ -679,19 +675,15 @@ function kRead(R){ if (CFG.unit != '車' || !R.ent) return []; prep(R); var p = 
   var out = [], t = ks[0], n10 = ks.filter(function(c){ return p[c] >= 0.10; }).length, nm = function(c){ return c + '番' + nameOf(R, c); };
   var EN = {}; R.ent.forEach(function(e){ EN[e.c] = e; });
   if (p[t] >= 0.70) out.push('🔒突き抜け: ' + nm(t) + ' ' + pct(p[t], 0) + '。1着は表示どおり、3着内は97%で人気(94%)より堅い');
-  else if (n10 >= 5) out.push('🌀割れている(1着率10%以上が' + n10 + '人): 1位の1着は表示より少し低め。人気薄が3着内に平均1人入る(人気どおり)');
   else if (p[t] >= 0.40) out.push('📏' + nm(t) + 'の1着率' + pct(p[t], 0) + 'は、実際は2ptほど低め(40〜70%の選手は2pt低い)');
   var LN = function(c){ return (R.nr || []).filter(function(l){ return l.indexOf(c) >= 0; })[0] || [c]; };
   ks.forEach(function(c){ var q = p[c], e = EN[c] || {}; if (q < 0.10) return; var L = LN(c);
     if (e.pz && e.pz[0] >= 2) out.push('⬆' + nm(c) + ' 1着率より勝つ選手(これまで' + e.pz[1] + '勝、1着率の合計' + e.pz[2] + '勝ぶん/' + e.pz[3] + '走)。表示より+2〜3pt');
-    if (e.pz && e.pz[0] <= -2) out.push('⬇' + nm(c) + ' 1着率ほど勝てない選手(これまで' + e.pz[1] + '勝、1着率の合計' + e.pz[2] + '勝ぶん/' + e.pz[3] + '走)。表示より−2pt');
     if (q >= 0.30 && q < 0.45) {
       if (e.tac == '追') out.push('↘' + nm(c) + ' ' + pct(q, 0) + 'の追込: 1着は表示より2〜3pt低い。2・3着の候補');
-      var pr = L.filter(function(x){ return x != c && (p[x] || 0) >= 0.25; })[0];
-      if (pr && L.indexOf(c) < L.indexOf(pr)) out.push('↗' + nm(c) + ' 同じラインの' + pr + '番も25%以上。前の' + c + '番の1着は表示より+1〜3pt');
       if (L.length >= 4) out.push('🧱' + nm(c) + ' 4車ライン: 3着内が人気より+3pt'); } });
   return out; }
-function kReadBox(R){ var L = kRead(R), cl = kCrashLine(R); if (!L.length && !cl) return ''; return '<div class="box" style="margin-top:12px"><b>1着率の見方</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + L.map(function(x){ return '<div>' + x + '</div>'; }).join('') + cl + '</div><p class="note" style="padding:4px 0 0">2025年7月〜2026年11月を前半・後半に分けて、どちらでも同じ向きだったもの。</p></div>'; }
+function kReadBox(R){ var L = kRead(R), cl = kCrashLine(R); if (!L.length && !cl) return ''; return '<div class="box" style="margin-top:12px"><b>1着率の見方</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + L.map(function(x){ return '<div>' + x + '</div>'; }).join('') + cl + '</div><p class="note" style="padding:4px 0 0">2025年7月〜2026年11月を前半・後半に分けて、どちらでも2pt以上同じ向きにずれたものだけ。</p></div>'; }
 function kAlertLines(R){ var L = [], X = kgenOf(R), K = kxOf(R), G = kgAna(R), st = function(A){ return A || []; };
   if (X && st(X.W).length) { L.push('⚠人気が怪しい'); st(X.W).forEach(function(z){ L.push(' ' + kgenLine(z)); }); }
   if (X && st(X.H).length) { L.push('🎯1着が来やすい'); st(X.H).forEach(function(z){ L.push(' ' + kgenLine(z)); }); }
@@ -699,9 +691,14 @@ function kAlertLines(R){ var L = [], X = kgenOf(R), K = kxOf(R), G = kgAna(R), s
   if (X && X.ok) L.push('✅鉄板 ' + X.ok.c + '番 ' + X.ok.nm + ' 人気' + pct(X.ok.q, 0));
   if (K) { L.push('🎯混戦の狙い目(1着人気10%以上が' + K.n10 + '人)'); K.L.forEach(function(z){ L.push(' ' + z.e.c + '番 ' + z.nm + ' 人気' + pct(z.q, 0) + ' 逃げ・ライン先頭(番手' + z.ban + '番) 2車単' + z.t2); }); }
   if (G) { L.push('🎯重賞の穴(強い先行の後ろが3着に残る)'); G.forEach(function(z){ L.push(' ' + z.c + '番 ' + z.nm + ' 人気' + pct(z.q3, 0) + ' ' + z.lead + '番(人気' + pct(z.lq, 0) + ')のライン' + z.pos + '番目'); }); }
-  if (kgOf(R)) { var q = kxMkt(R); if (q) { var rk = Object.keys(q).sort(function(a, b){ return q[b] - q[a]; }); if (q[rk[0]] < 0.40 && rk[1]) L.unshift('🎯重賞の1着候補 ' + rk[1] + '番 人気2位' + pct(q[rk[1]], 0) + '(人気1位が' + pct(q[rk[0]], 0) + 'と抜けていない)'); } }
-  // 12/27: 通知は②信頼・④ライン決着が出たときだけ(①③はそのときの添え書き)
-  var X6 = k6Of(R); if (X6 && (X6.T || X6.L)) k6Lines(R).forEach(function(x){ L.push(x); });
+  // 12/27: 通知は 信頼・ライン決着・突き抜け のどれかが出たとき。添え書きに1着率の見方・1位が潰れたら・売れている3連単
+  var X6 = k6Of(R), RD = kRead(R), TOP = RD.filter(function(x){ return x.indexOf('🔒') == 0; }).length;
+  if ((X6 && (X6.T || X6.L)) || TOP) {
+    if (X6) k6Lines(R).forEach(function(x){ L.push(x); });
+    RD.forEach(function(x){ L.push(x); });
+    var C = kCrash(R); if (C && (C.down.length || C.up.length)) L.push('💥1着率1位の' + C.t + '番が潰れたら: ' + (C.down.length ? 'うしろの' + C.down.join('・') + '番も来にくい。' : '') + (C.up.length ? '別ラインの' + C.up.join('・') + '番が残る' : ''));
+    var OV = kOver(R); if (OV && OV.lo.length) { L.push('💰予想オッズの半分以下まで売れている3連単(' + OV.lo.length + '点、オッズの1.1倍来る)'); kFormLines(OV.lo.map(function(z){ return z[0]; })).slice(0, 6).forEach(function(x){ L.push(' ' + x); }); }
+  }
   return L; }
 // 12/15: 重賞の穴「強い先行の後ろが3着に残る」。重賞で、ラインの先頭が1着の人気30%以上(強い先行)のとき、
 //   そのラインの後ろ(番手以降)で人気3%以下の選手(ほとんどが3番手)。2025年1月〜2026年11月の重賞 約5,200レース:
@@ -721,7 +718,7 @@ function kayaBox(R){ if (CFG.unit == '車' && kgOf(R) && kxMkt(R)) { var q = kxM
       + '<p class="note" style="padding:4px 0 0">重賞で、1着の人気30%以上の先行の後ろについた人気3%以下の選手は、3着内が人気よりかなり多い(2025年 30.9%、人気22.2% ／ 2026年 28.6%、人気21.8%)。2着内は6〜8%なので、3着に残る形です。一般戦では差がありません。</p></div>' : '';
     // 12/15: 重賞の1着候補 = 人気1位が40%未満(抜けていない)ときの人気2位。2025年 1,549人 1着 24.4%(人気 22.8%)、2026年 1,426人 25.1%(人気 22.5%)。
     //   人気1位が45%以上のときの人気2位は人気どおり(17.0%／16.2%、人気 17.1%／17.2%)。差は2ポイントほどで小さい。重賞でほかに1着の条件は見つからなかった
-    var rk2 = Object.keys(q).sort(function(a, b){ return q[b] - q[a]; }), s2 = rk2[1], hd = (q[f] < 0.40 && s2) ? '<div class="box" style="border-color:#C9362F"><h3 style="margin:0 0 4px">🎯 重賞の1着候補</h3><p class="note" style="padding:0"><b style="color:var(--ink,#111)">' + s2 + '番 ' + (((R.cars || []).filter(function(x){ return x[0] == +s2; })[0] || [])[1] || '') + '</b>(人気2位・' + pct(q[s2], 0) + ')。人気1位が' + pct(q[f], 0) + 'と抜けていない重賞の人気2位は、人気より少し多く1着に来ています(2025年 24.4%、人気22.8% ／ 2026年 25.1%、人気22.5%)。差は2ポイントほどです。重賞でほかに1着に来る穴の条件は、まだ見つかっていません。</p></div>' : '';
+    var rk2 = Object.keys(q).sort(function(a, b){ return q[b] - q[a]; }), s2 = rk2[1], hd = false ? '<div class="box" style="border-color:#C9362F"><h3 style="margin:0 0 4px">🎯 重賞の1着候補</h3><p class="note" style="padding:0"><b style="color:var(--ink,#111)">' + s2 + '番 ' + (((R.cars || []).filter(function(x){ return x[0] == +s2; })[0] || [])[1] || '') + '</b>(人気2位・' + pct(q[s2], 0) + ')。人気1位が' + pct(q[f], 0) + 'と抜けていない重賞の人気2位は、人気より少し多く1着に来ています(2025年 24.4%、人気22.8% ／ 2026年 25.1%、人気22.5%)。差は2ポイントほどです。重賞でほかに1着に来る穴の条件は、まだ見つかっていません。</p></div>' : '';
     return hd + ga + '<div class="box" style="border-color:#1F6FB2"><h3 style="margin:0 0 4px">重賞の人気1位</h3><p class="note" style="padding:0">' + f + '番(人気' + pct(q[f], 0) + ')。重賞の人気1位は、人気以上に来ています(2025年／2026年: 1着 43%／42%、人気 41%／40%。3着外 25%／24%、人気 28%／28%)。'
       + '鉄板(人気45%以上)なら 1着 61%／60%(人気 57%／57%)。重賞では「人気が怪しい」は出していません(重賞だけで探しても、年をまたいで当てはまる条件が見つからなかったため)。</p></div>'; }
   return kgenBox(R); }
