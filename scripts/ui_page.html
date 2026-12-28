@@ -683,7 +683,8 @@ function kRead(R){ if (CFG.unit != '車' || !R.ent) return []; prep(R); var p = 
       if (e.tac == '追') out.push('↘' + nm(c) + ' ' + pct(q, 0) + 'の追込: 1着は表示より2〜3pt低い。2・3着の候補');
       if (L.length >= 4) out.push('🧱' + nm(c) + ' 4車ライン: 3着内が人気より+3pt'); } });
   return out; }
-function kReadBox(R){ var L = kRead(R), cl = kCrashLine(R); if (!L.length && !cl) return ''; return '<div class="box" style="margin-top:12px"><b>1着率の見方</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + L.map(function(x){ return '<div>' + x + '</div>'; }).join('') + cl + '</div><p class="note" style="padding:4px 0 0">2025年7月〜2026年11月を前半・後半に分けて、どちらでも2pt以上同じ向きにずれたものだけ。</p></div>'; }
+function kReadBox(R){ var L = kRead(R), cl = '';   // 12/28: 「1位が潰れたら」は本命のライン以外の全員を並べるだけで役に立たないので外した
+  if (!L.length) return ''; return '<div class="box" style="margin-top:12px"><b>1着率の見方</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + L.map(function(x){ return '<div>' + x + '</div>'; }).join('') + cl + '</div><p class="note" style="padding:4px 0 0">2025年7月〜2026年11月を前半・後半に分けて、どちらでも2pt以上同じ向きにずれたものだけ。</p></div>'; }
 function kAlertLines(R){ var L = [], X = kgenOf(R), K = kxOf(R), G = kgAna(R), st = function(A){ return A || []; };
   if (X && st(X.W).length) { L.push('⚠人気が怪しい'); st(X.W).forEach(function(z){ L.push(' ' + kgenLine(z)); }); }
   if (X && st(X.H).length) { L.push('🎯1着が来やすい'); st(X.H).forEach(function(z){ L.push(' ' + kgenLine(z)); }); }
@@ -696,7 +697,7 @@ function kAlertLines(R){ var L = [], X = kgenOf(R), K = kxOf(R), G = kgAna(R), s
   if ((X6 && (X6.T || X6.L)) || TOP) {
     if (X6) k6Lines(R).forEach(function(x){ L.push(x); });
     RD.forEach(function(x){ L.push(x); });
-    var C = kCrash(R); if (C && (C.down.length || C.up.length)) L.push('💥1着率1位の' + C.t + '番が潰れたら: ' + (C.down.length ? 'うしろの' + C.down.join('・') + '番も来にくい。' : '') + (C.up.length ? '別ラインの' + C.up.join('・') + '番が残る' : ''));
+    // 12/28: 「1位が潰れたら」は外した(本命のライン以外の全員を並べるだけ)
     var OV = kOver(R); if (OV && OV.lo.length) { L.push('💰予想オッズの半分以下まで売れている3連単(' + OV.lo.length + '点、オッズの1.1倍来る)'); kFormLines(OV.lo.map(function(z){ return z[0]; })).slice(0, 6).forEach(function(x){ L.push(' ' + x); }); }
   }
   return L; }
