@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 15:13",
+ "updated": "2026-12-28 16:19",
  "failures": [
   {
    "race": "2026-12-28 toride 8R",
@@ -9,10 +9,19 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2026-12-28 hiratsuka 2R",
+   "diag": {
+    "venue": "hiratsuka",
+    "race_id": "3520261225040002",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 5497,
- "with_result": 4331,
+ "with_result": 4334,
  "without_url": 0,
- "pending_eligible": 1099
+ "pending_eligible": 1107
 }
