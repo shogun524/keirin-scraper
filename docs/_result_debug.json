@@ -1,8 +1,18 @@
 {
- "updated": "2026-12-28 10:18",
- "failures": [],
+ "updated": "2026-12-28 11:13",
+ "failures": [
+  {
+   "race": "2026-12-28 toride 2R",
+   "diag": {
+    "venue": "toride",
+    "race_id": "2320261225040002",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  }
+ ],
  "tracked": 5497,
- "with_result": 4322,
+ "with_result": 4323,
  "without_url": 0,
- "pending_eligible": 1077
+ "pending_eligible": 1085
 }
