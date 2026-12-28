@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 22:58",
+ "updated": "2026-12-29 08:34",
  "failures": [
   {
    "race": "2026-12-28 toride 8R",
@@ -8,7 +8,7 @@
     "race_id": "2320261225040008",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/toride/raceresult/23202612250400/",
-    "day_html_len": 137773,
+    "day_html_len": 137612,
     "day_races": [
      1,
      2,
@@ -32,6 +32,22 @@
     "venue": "hiratsuka",
     "race_id": "3520261225040012",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/hiratsuka/raceresult/35202612250400/",
+    "day_html_len": 137480,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -55,7 +71,7 @@
     "race_id": "4720261224050001",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/matsusaka/raceresult/47202612240500/",
-    "day_html_len": 106539,
+    "day_html_len": 106378,
     "day_races": [
      2,
      3,
@@ -82,8 +98,8 @@
    ]
   }
  ],
- "tracked": 5549,
+ "tracked": 5567,
  "with_result": 4350,
  "without_url": 0,
- "pending_eligible": 1199
+ "pending_eligible": 1147
 }
