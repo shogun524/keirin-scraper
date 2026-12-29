@@ -166,6 +166,8 @@ def _freeze_odds(kd_odds, races, today):
     import sys as _s
     os.makedirs(ODDS_FINAL_DIR, exist_ok=True)
     now = datetime.datetime.now(JST)
+    if today > now.date():   # 12/29: 明日の分を前日に作るときは、締切を過ぎた扱いにしない(前日のオッズを最終として残さない)
+        return kd_odds
     wmods = [m for m in (_s.modules.get("alt_source"), _s.modules.get("winticket_source")) if m is not None and hasattr(m, "WIDE")]
     kept = loaded = 0
     for race in races:
@@ -365,6 +367,18 @@ def main():
         except Exception as e:
             print(f"[WARN] kドリームズ用のオッズ取得に失敗しました（補正AIで代用）: {e}")
             kd_odds = {}
+    # 12/29: netkeirin でオッズが取れなかったレースは、Kドリームスの racedetail に載っている3連単オッズを使う(GPの前日など)
+    _kdn = 0
+    for _r in races:
+        _i = _r["race_info"]
+        if _i.get("source") == "winticket" or not _i.get("kd_tri"):
+            continue
+        _k = (_i["venue"], _i["race_no"])
+        if not (kd_odds.get(_k) or kd_odds.get((_k[0], int(_k[1])))):
+            kd_odds[_k] = {tuple(int(x) for x in c.split("-")): v for c, v in _i["kd_tri"].items()}
+            _kdn += 1
+    if _kdn:
+        print(f"[INFO] Kドリームスの3連単オッズで補ったレース: {_kdn}")
     try:   # 締切を過ぎたレースのオッズを残す(11/29: 終わったレースが「オッズ待ち」に戻らないように)
         kd_odds = _freeze_odds(kd_odds, races, today)
     except Exception as e:  # noqa: BLE001

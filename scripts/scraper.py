@@ -688,6 +688,39 @@ def extract_betting_volume(full_text):
     return {"ticket_total": ticket_total, "as_of": m.group(2)}
 
 
+def extract_kd_tri(html):
+    """12/29: racedetail ページの3連単オッズ表(1着ごとの表。列=2着・行=3着)を読む。
+    netkeirin でオッズが取れないとき(GPの前日など)の代わりに使う。戻り値 {"1-2-6": 91.0, ...} または {}"""
+    s = html.find('id="JS_ODDSCONTENTS_3rentan"')
+    if s < 0:
+        return {}
+    e = html.find("3連単オッズ表 End", s)
+    block = html[s:e if e > 0 else len(html)]
+    out = {}
+    for t in re.split(r'<table class="odds_table', block)[1:]:
+        m = re.search(r'colspan="\d+"><span class="number">(\d)</span>', t)
+        if not m:
+            continue
+        first = int(m.group(1))
+        rows = re.findall(r'<tr>\s*<th class="n(\d)">\d</th>(.*?)</tr>', t, re.S)
+        hdr = None
+        for third, body in rows:
+            cells = re.findall(r'<td(?: class="([^"]*)")?>([^<]*)</td>', body)
+            if hdr is None:
+                hdr = [c for c in range(1, 10) if c != first]
+            if len(cells) != len(hdr):
+                continue
+            for second, (cls, v) in zip(hdr, cells):
+                v = v.strip().replace(",", "")
+                if "empty" in (cls or "") or not v:
+                    continue
+                try:
+                    out[f"{first}-{second}-{int(third)}"] = float(v)
+                except ValueError:
+                    pass
+    return out
+
+
 def fetch_race(venue, race_no, url):
     html = _get(url)
 
@@ -703,6 +736,10 @@ def fetch_race(venue, race_no, url):
 
     full_text_for_odds = " ".join(_clean_text(html))
     race_info["betting_volume"] = extract_betting_volume(full_text_for_odds)
+    try:
+        race_info["kd_tri"] = extract_kd_tri(html)
+    except Exception:  # noqa: BLE001
+        race_info["kd_tri"] = {}
 
     if not line_pred_text:
         # サイト自体が「並び予想がありません」というエラー表示を出しているケースがある
