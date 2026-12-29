@@ -1242049,7 +1242049,7 @@
    ]
   ],
   "result": null,
-  "attempts": 5,
+  "attempts": 6,
   "parser_v": 5
  },
  "2026-12-29_iwakitaira_5": {
@@ -1243175,9 +1243175,34 @@
     107.5
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    9,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    6,
+    1
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 2,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-29 15:54"
  },
  "2026-12-29_iwakitaira_9": {
   "date": "2026-12-29",
@@ -1243442,7 +1243467,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-29_iwakitaira_10": {
@@ -1243708,7 +1243733,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-29_iwakitaira_11": {
@@ -1244123,7 +1244148,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2026-12-29_takeo_2": {
@@ -1252709,9 +1252734,30 @@
     75.7
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    4,
+    2,
+    1,
+    7,
+    3,
+    5,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 2,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-29 15:54"
  },
  "2026-12-29_tachikawa_10": {
   "date": "2026-12-29",
@@ -1252931,9 +1252977,30 @@
     77.0
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    5,
+    7,
+    1,
+    2,
+    6,
+    3,
+    4
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 1,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-29 15:54"
  },
  "2026-12-29_tachikawa_11": {
   "date": "2026-12-29",
