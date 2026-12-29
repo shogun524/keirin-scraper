@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 17:57",
+ "updated": "2026-12-30 18:20",
  "failures": [
   {
    "race": "2026-12-29 iwakitaira 9R",
@@ -7,6 +7,19 @@
     "venue": "iwakitaira",
     "race_id": "1320261228020009",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/iwakitaira/raceresult/13202612280200/",
+    "day_html_len": 134148,
+    "day_races": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     7,
+     8,
+     11
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
@@ -25,21 +38,40 @@
     "venue": "takeo",
     "race_id": "8420261228020005",
     "primary": "skipped",
+    "day_url": "https://keirin.kdreams.jp/takeo/raceresult/84202612280200/",
+    "day_html_len": 103202,
+    "day_races": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ],
+    "day_text_head": "",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-12-29 takeo 6R",
+   "race": "2026-12-29 takeo 7R",
    "diag": {
     "venue": "takeo",
-    "race_id": "8420261228020006",
+    "race_id": "8420261228020007",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2026-12-29 maebashi 7R",
+   "diag": {
+    "venue": "maebashi",
+    "race_id": "2220261227030007",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
- "tracked": 5567,
- "with_result": 4385,
+ "tracked": 5626,
+ "with_result": 4387,
  "without_url": 0,
- "pending_eligible": 1152
+ "pending_eligible": 1216
 }
