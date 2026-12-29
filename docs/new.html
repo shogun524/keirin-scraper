@@ -659,6 +659,14 @@ function kSold(R){ if (CFG.unit != '車') return null; prep(R); var PO = R._PO |
 function kStake(A, budget){ // 払い戻しが同じになるように100円単位で配分
   var w = A.map(function(z){ return 1 / z[1]; }), W = w.reduce(function(a, b){ return a + b; }, 0);
   return A.map(function(z, i){ return Math.max(100, Math.round(budget * w[i] / W / 100) * 100); }); }
+// 12/29: 星野さんの指示「回収率90%以上」の別枠。実際のオッズが予想オッズの半分以下まで売れている3連単のうち、3〜10倍でいちばん安い1点。
+//   2026年5〜11月の確認(5〜7月/8〜11月): 出るのは全レースの20%/24%、当たる率 16.1%/15.1%、回収率 98%/99%(485/603レース)。約800通りの条件から選んだので実際は少し下がる見込み
+function kHi(R){ if (CFG.unit != '車') return null; prep(R); var PO = R._PO || {}, O = R._O || {}, b = null;
+  Object.keys(O).forEach(function(k){ var o = O[k], p = PO[k]; if (o && p && o > 3 && o <= 10 && o / p <= 0.5 && (!b || o < b[1])) b = [k.split('-').map(Number), o, p]; });
+  return b; }
+function kHiBox(R){ var b = kHi(R); if (!b) return '';
+  return '<div class="box" style="margin-top:12px"><b>回収率重視の1点</b><div style="font-size:15px;margin-top:4px"><b>' + b[0].join('-') + '</b> ' + b[1] + '倍(予想オッズ' + (Math.round(b[2] * 10) / 10) + '倍)</div>'
+    + '<p class="note" style="padding:4px 0 0">予想オッズの半分以下まで売れている3連単のうち、3〜10倍でいちばん安い目。2026年5〜11月の確認: 当たる率 15〜16%、回収率 98〜99%(前半・後半とも)。5レースに1つくらいしか出ない。</p></div>'; }
 function kOverBox(R){ var A = kSold(R); if (!A) return ''; var B = 3000, st = kStake(A, B), tot = st.reduce(function(a, b){ return a + b; }, 0);
   var rows = A.map(function(z, i){ return '<tr><td>' + z[0].join('-') + '</td><td>' + z[1] + '倍</td><td>' + (Math.round(z[2] * 10) / 10) + '倍</td><td>' + st[i] + '円</td><td>' + Math.round(st[i] * z[1]) + '円</td></tr>'; }).join('');
   return '<div class="box" style="margin-top:12px"><b>売れている3連単(安い順' + A.length + '点)</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + kFormLines(A.map(function(z){ return z[0]; })).map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div>'
@@ -710,6 +718,7 @@ function kAlertLines(R){ var L = [], X = kgenOf(R), K = kxOf(R), G = kgAna(R), s
     RD.forEach(function(x){ L.push(x); });
     // 12/28: 「1位が潰れたら」は外した(本命のライン以外の全員を並べるだけ)
     var SA = kSold(R); if (SA) { L.push('💰売れている3連単(安い順' + SA.length + '点、1レースで当たる率53%・回収率78〜80%)'); kFormLines(SA.map(function(z){ return z[0]; })).slice(0, 6).forEach(function(x){ L.push(' ' + x); }); }
+    var HB = kHi(R); if (HB) L.push('🎯回収率重視の1点: ' + HB[0].join('-') + ' ' + HB[1] + '倍(当たる率15%・回収率98%)');
   }
   return L; }
 // 12/15: 重賞の穴「強い先行の後ろが3着に残る」。重賞で、ラインの先頭が1着の人気30%以上(強い先行)のとき、
@@ -842,7 +851,7 @@ function pAI(R){
     h += '<tr>' + wk(R, n) + '<td style="font-weight:800">' + mk[n] + '</td><td class="rc"><b>' + nameOf(R, n) + '</b> ' + kesi(R, n) + udan(R, n) + '</td><td class="pc"><b>' + pct(w) + '</b><div class="bar"><i style="width:' + Math.round(w*100) + '%"></i></div>' + (PMO && EN[n] && EN[n].pm > 0 ? '<small style="color:#1F6FB2;font-weight:700" title="予想オッズ: オッズが出る前に、売れ方を予想した1着の倍率(目安)">予想' + (0.75 / (EN[n].pm / 100)).toFixed(1) + '倍</small>' : '') + '</td><td><b>' + pct(Math.max(0, t3 - w), 0) + '</b></td><td>' + pct(t3, 0) + '</td>' + (EVH ? (function(){ var e = EN[n] || {}, pl = e.pl || [], pm = pl[0] > 0 && pl[1] > 0 ? (pl[0] + pl[1]) / 2 : null; var FK = fukuEV(R), fk = FK && FK[n]; return evc(e.od > 0 ? w * e.od : null) + evc(fk ? fk.pin * fk.pay : null); })() : '') + '</tr>'; });
   var MR2 = manV(R);
   if (MR2 != null) h += '<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><span>' + (CFG.unit == '馬' ? '万馬券率(3連複が1万円以上)' : '万車率(3連単1万円以上)') + '</span><b style="font-size:1.3rem;' + (MR2 >= 0.4 ? 'color:var(--red)' : '') + '">' + pct(MR2, 0) + '</b></div><a class="old" style="margin:6px 0 0;text-align:left" data-gotool="man">' + (CFG.unit == '馬' ? '万馬券' : '万車') + '狙いの買い目を見る ›</a></div>';
-  return h + '</tbody></table>' + (UM ? '</div>' : '') + kayaBox(R) + k6Box(R) + kReadBox(R) + kOverBox(R) + kxBox(R) + posBox(R) + payBox(R) + anaBox(R) + '<p class="note">1着率はAIの予想(' + (R.mode == 'odds' ? 'オッズとAIの合成' : R.mode == 'yoso' ? '発売前なので、netkeibaの予想オッズとAIの合成。発売が始まると本物のオッズに切り替わります' : 'オッズが出る前なのでAIだけ') + ')。2-3着は2着か3着に来る確率、3着内は3着以内に来る確率。' + (CFG.unit == '馬' ? '<br><b>期待値</b>: 単勝は 1着率×単勝オッズ、複勝は 3着内率(7頭以下は2着内率)×当たったときの払戻の見込み。払戻は、いっしょに来そうな馬(AIの1着率から出す)が人気なら下限寄り、人気薄なら上限寄りとして平均したもの(これまでの「下限と上限の真ん中」は高すぎた)。1.00以上(赤)ならプラスの見込み、0.90以上はうすい赤。オッズは更新のたびに変わります。' : '') + (CFG.unit == '車' ? '<br><b>消し</b>: 3着内率10%未満(過去約5万レースで実際の3着内は5%前後、1着は0.5%)。<b>1着なし</b>: 1着率2%未満(実際の1着は1%未満。2・3着はある)。' : '') + '</p>' + leadTbl(R) + exTbl(R); }
+  return h + '</tbody></table>' + (UM ? '</div>' : '') + kayaBox(R) + k6Box(R) + kReadBox(R) + kOverBox(R) + kHiBox(R) + kxBox(R) + posBox(R) + payBox(R) + anaBox(R) + '<p class="note">1着率はAIの予想(' + (R.mode == 'odds' ? 'オッズとAIの合成' : R.mode == 'yoso' ? '発売前なので、netkeibaの予想オッズとAIの合成。発売が始まると本物のオッズに切り替わります' : 'オッズが出る前なのでAIだけ') + ')。2-3着は2着か3着に来る確率、3着内は3着以内に来る確率。' + (CFG.unit == '馬' ? '<br><b>期待値</b>: 単勝は 1着率×単勝オッズ、複勝は 3着内率(7頭以下は2着内率)×当たったときの払戻の見込み。払戻は、いっしょに来そうな馬(AIの1着率から出す)が人気なら下限寄り、人気薄なら上限寄りとして平均したもの(これまでの「下限と上限の真ん中」は高すぎた)。1.00以上(赤)ならプラスの見込み、0.90以上はうすい赤。オッズは更新のたびに変わります。' : '') + (CFG.unit == '車' ? '<br><b>消し</b>: 3着内率10%未満(過去約5万レースで実際の3着内は5%前後、1着は0.5%)。<b>1着なし</b>: 1着率2%未満(実際の1着は1%未満。2・3着はある)。' : '') + '</p>' + leadTbl(R) + exTbl(R); }
 // 先頭車別(12/7): 1着の車を選ぶと、そのとき他の車が2着・3着に来る率(AIの3連単確率から)。列ごとに1位=赤・2位=うすい赤
 // 12/10: EXデータ(WINTICKETのEXデータを、自前の過去データ 2025/1〜2026/11中旬 で作り直したもの。tools/k_ex.py)
 var EXC = [['pos','位置別',['先頭','番手','3番手以降','単騎']], ['rt','レース種別',['予選','準決勝','決勝','シード戦','敗者戦']], ['bank','周長別',['333','400','500']],
