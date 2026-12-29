@@ -650,9 +650,20 @@ function kOver(R){ if (CFG.unit != '車') return null; prep(R); var PO = R._PO |
   if (!hi.length && !lo.length) return null;
   hi.sort(function(a, b){ return a[1] - b[1]; }); lo.sort(function(a, b){ return a[1] - b[1]; });
   return {hi: hi.slice(0, 30), lo: lo.slice(0, 15), nh: hi.length, nl: lo.length}; }
-function kOverBox(R){ var X = kOver(R); if (!X || !X.lo.length) return '';
-  return '<div class="box" style="margin-top:12px"><b>予想オッズの半分以下まで売れている3連単</b>(' + X.lo.length + '点' + (X.nl > X.lo.length ? '/全' + X.nl + '点' : '') + '、安い順)<div style="font-size:13px;line-height:1.7;margin-top:4px">' + kFormLines(X.lo.map(function(z){ return z[0]; })).map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div>'
-    + '<p class="note" style="padding:4px 0 0">2026年5〜11月 5,000レースの確認: こういう目はオッズから見た率の1.1倍来ていた(前半1.10倍・後半1.12倍)。予想より高いオッズの目は逆に0.8〜0.9倍しか来ないので出していない。</p></div>'; }
+// 12/29: 星野さんの指示「控除率(75%)以上の回収率で、的中率が高いもの」。2026年5〜11月 5,000レースで、5〜7月と8〜11月の両方で確かめた:
+//   実際のオッズが予想オッズ以下(売れている)の3連単を、100倍以下で安い順に最大20点。払い戻しが同じになるように配分(オッズが低い目ほど多く)
+//   → 1レースで当たる率 53.3%/53.0%、回収率 80%/78%(全部同額だと 81%/78%)。オッズで安い順に買うだけ(予想オッズを見ない)だと 75%/75%
+function kSold(R){ if (CFG.unit != '車') return null; prep(R); var PO = R._PO || {}, O = R._O || {}, A = [];
+  Object.keys(O).forEach(function(k){ var o = O[k], p = PO[k]; if (o && p && o <= 100 && o / p <= 1.0) A.push([k.split('-').map(Number), o, p]); });
+  if (!A.length) return null; A.sort(function(a, b){ return a[1] - b[1]; }); return A.slice(0, 20); }
+function kStake(A, budget){ // 払い戻しが同じになるように100円単位で配分
+  var w = A.map(function(z){ return 1 / z[1]; }), W = w.reduce(function(a, b){ return a + b; }, 0);
+  return A.map(function(z, i){ return Math.max(100, Math.round(budget * w[i] / W / 100) * 100); }); }
+function kOverBox(R){ var A = kSold(R); if (!A) return ''; var B = 3000, st = kStake(A, B), tot = st.reduce(function(a, b){ return a + b; }, 0);
+  var rows = A.map(function(z, i){ return '<tr><td>' + z[0].join('-') + '</td><td>' + z[1] + '倍</td><td>' + (Math.round(z[2] * 10) / 10) + '倍</td><td>' + st[i] + '円</td><td>' + Math.round(st[i] * z[1]) + '円</td></tr>'; }).join('');
+  return '<div class="box" style="margin-top:12px"><b>売れている3連単(安い順' + A.length + '点)</b><div style="font-size:13px;line-height:1.7;margin-top:4px">' + kFormLines(A.map(function(z){ return z[0]; })).map(function(x){ return '<div>' + x + '</div>'; }).join('') + '</div>'
+    + '<div class="scroll"><table style="font-size:13px;margin-top:6px"><tr><th>買い目</th><th>オッズ</th><th>予想</th><th>金額</th><th>当たれば</th></tr>' + rows + '</table></div>'
+    + '<p class="note" style="padding:4px 0 0">合計' + tot + '円(3,000円を、払い戻しがそろうように配分)。2026年5〜11月の確認: 1レースで当たる率 53%、回収率 78〜80%(前半・後半とも控除率の75%以上)。実際のオッズが予想オッズ以下の目を、100倍以下で安い順に最大20点。</p></div>'; }
 // 12/27: 1着率1位が3着に入らなかったとき(潰れたとき)に来る選手。2025/7〜2026/11 の 7,647レース、比べる相手は3連単で1位を外したときの人気。
 //   1位と同じラインの番手: 3着内 40.4%/40.0%(人気 44.7/44.4) → 1位といっしょに沈みやすい。3番手も 25.7/27.0(人気 28.0/27.4)
 //   別ラインの番手 59.1/57.0(人気 57.2/56.4)、別ラインの先頭 54.8/55.9(人気 54.0/54.1) → こちらが残る。人気薄だけで人気以上に来る形は見つからなかった
@@ -698,7 +709,7 @@ function kAlertLines(R){ var L = [], X = kgenOf(R), K = kxOf(R), G = kgAna(R), s
     if (X6) k6Lines(R).forEach(function(x){ L.push(x); });
     RD.forEach(function(x){ L.push(x); });
     // 12/28: 「1位が潰れたら」は外した(本命のライン以外の全員を並べるだけ)
-    var OV = kOver(R); if (OV && OV.lo.length) { L.push('💰予想オッズの半分以下まで売れている3連単(' + OV.lo.length + '点、オッズの1.1倍来る)'); kFormLines(OV.lo.map(function(z){ return z[0]; })).slice(0, 6).forEach(function(x){ L.push(' ' + x); }); }
+    var SA = kSold(R); if (SA) { L.push('💰売れている3連単(安い順' + SA.length + '点、1レースで当たる率53%・回収率78〜80%)'); kFormLines(SA.map(function(z){ return z[0]; })).slice(0, 6).forEach(function(x){ L.push(' ' + x); }); }
   }
   return L; }
 // 12/15: 重賞の穴「強い先行の後ろが3着に残る」。重賞で、ラインの先頭が1着の人気30%以上(強い先行)のとき、
