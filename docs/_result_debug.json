@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29 16:56",
+ "updated": "2026-12-29 17:57",
  "failures": [
   {
    "race": "2026-12-29 iwakitaira 9R",
@@ -20,26 +20,26 @@
    }
   },
   {
-   "race": "2026-12-29 takeo 3R",
+   "race": "2026-12-29 takeo 5R",
    "diag": {
     "venue": "takeo",
-    "race_id": "8420261228020003",
+    "race_id": "8420261228020005",
     "primary": "skipped",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-12-29 maebashi 3R",
+   "race": "2026-12-29 takeo 6R",
    "diag": {
-    "venue": "maebashi",
-    "race_id": "2220261227030003",
+    "venue": "takeo",
+    "race_id": "8420261228020006",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 5567,
- "with_result": 4380,
+ "with_result": 4385,
  "without_url": 0,
  "pending_eligible": 1152
 }
