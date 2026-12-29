@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30 18:20",
+ "updated": "2026-12-30 21:40",
  "failures": [
   {
    "race": "2026-12-29 iwakitaira 9R",
@@ -8,7 +8,7 @@
     "race_id": "1320261228020009",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/iwakitaira/raceresult/13202612280200/",
-    "day_html_len": 134148,
+    "day_html_len": 135360,
     "day_races": [
      1,
      2,
@@ -39,39 +39,53 @@
     "race_id": "8420261228020005",
     "primary": "skipped",
     "day_url": "https://keirin.kdreams.jp/takeo/raceresult/84202612280200/",
-    "day_html_len": 103202,
+    "day_html_len": 136789,
     "day_races": [
      1,
      2,
      3,
      4,
-     6
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
     ],
     "day_text_head": "",
     "day_parsed": false
    }
   },
   {
-   "race": "2026-12-29 takeo 7R",
-   "diag": {
-    "venue": "takeo",
-    "race_id": "8420261228020007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
+   "race": "2026-12-29 gifu 1R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    3,
+    2,
+    4,
+    1,
+    7,
+    6,
+    5
+   ]
   },
   {
-   "race": "2026-12-29 maebashi 7R",
-   "diag": {
-    "venue": "maebashi",
-    "race_id": "2220261227030007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
+   "race": "2026-12-29 matsudo 1R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    1,
+    5,
+    3,
+    6,
+    2,
+    7,
+    4
+   ]
   }
  ],
- "tracked": 5626,
- "with_result": 4387,
+ "tracked": 5638,
+ "with_result": 4398,
  "without_url": 0,
- "pending_eligible": 1216
+ "pending_eligible": 1229
 }
