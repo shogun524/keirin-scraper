@@ -1,0 +1,16 @@
+name: 診断 Kドリームスのオッズのページを保存
+on:
+  workflow_dispatch:
+    inputs:
+      url: { required: true }
+permissions: { contents: write }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sL -A "Mozilla/5.0" "${{ github.event.inputs.url }}" -o /tmp/kd_odds.html; ls -la /tmp/kd_odds.html
+          gh release upload diag /tmp/kd_odds.html --clobber
