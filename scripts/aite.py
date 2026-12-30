@@ -210,6 +210,29 @@ def _ex(rd):
         return None
 
 
+def _lp(rd, res, j):
+    """12/30: ラインの力(自前のラインパワー)。scripts/tenkai2.py の 勝つラインAI・主導権AI・ワンツーAI・3着内人数AI
+    → [[車番の並び(前から), このラインから1着が出る率, 主導権(B)を取る率, ワンツー率, 3着内に入る人数の見込み, AIの1着率の合計], ...](周回の前から)"""
+    try:
+        import ml_ai, tenkai2
+        ctx = (res.get("ml_ctx") or ["", None]) + [None]
+        D = ml_ai.features(rd.get("racers") or [], ctx[0], ctx[1], ctx[2])
+        if D.empty or D["line_id"].nunique() < 2: return None
+        D = tenkai2.add_live(D)
+        p1 = {}
+        for a, b, c, p, *_ in j: p1[a] = p1.get(a, 0) + p
+        tot = sum(p1.values()) or 1
+        out = []
+        for lid, g in D.sort_values("lpos").groupby("line_id", sort=True):
+            r0 = g.iloc[0]
+            v = lambda c: round(float(r0[c]), 3) if c in g and r0[c] == r0[c] else None
+            out.append([[int(x) for x in g["car"]], v("t_line"), v("pB_line"), v("t_line12"), v("t_line3"), round(sum(p1.get(int(x), 0) for x in g["car"]) / tot, 3)])
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] ラインの力: {e}")
+        return None
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -252,7 +275,7 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j),
+            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j), lp=_lp(rd, res, j),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
