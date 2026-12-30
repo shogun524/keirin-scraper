@@ -1,40 +1,6 @@
 {
- "updated": "2026-12-31 19:34",
+ "updated": "2026-12-31 21:50",
  "failures": [
-  {
-   "race": "2026-12-30 iwakitaira 8R",
-   "error": "着順が壊れて見えるため記録しない",
-   "cars": [
-    5,
-    3,
-    2,
-    6
-   ]
-  },
-  {
-   "race": "2026-12-30 tachikawa 10R",
-   "diag": {
-    "venue": "tachikawa",
-    "race_id": "2820261228030010",
-    "primary": "skipped",
-    "day_url": "https://keirin.kdreams.jp/tachikawa/raceresult/28202612280300/",
-    "day_html_len": 131400,
-    "day_races": [
-     1,
-     2,
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     11
-    ],
-    "day_text_head": "",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2026-12-30 takeo 3R",
    "error": "結果の車番が出走車番と一致しない",
@@ -73,10 +39,36 @@
     6,
     3
    ]
+  },
+  {
+   "race": "2026-12-30 takeo 7R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    5,
+    7,
+    1,
+    4,
+    3,
+    2,
+    6
+   ]
+  },
+  {
+   "race": "2026-12-30 takeo 8R",
+   "error": "結果の車番が出走車番と一致しない",
+   "cars": [
+    1,
+    5,
+    2,
+    7,
+    4,
+    3,
+    6
+   ]
   }
  ],
- "tracked": 5669,
- "with_result": 4437,
+ "tracked": 5681,
+ "with_result": 4447,
  "without_url": 0,
- "pending_eligible": 1232
+ "pending_eligible": 1234
 }
