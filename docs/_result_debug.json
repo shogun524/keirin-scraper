@@ -1,64 +1,8 @@
 {
- "updated": "2026-12-31 22:22",
- "failures": [
-  {
-   "race": "2026-12-30 hiratsuka 6R",
-   "diag": {
-    "venue": "hiratsuka",
-    "race_id": "3520261230010006",
-    "primary": "skipped",
-    "day_url": "https://keirin.kdreams.jp/hiratsuka/raceresult/35202612300100/",
-    "day_html_len": 95760,
-    "day_races": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "day_text_head": "",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-30 tamano 6R",
-   "diag": {
-    "venue": "tamano",
-    "race_id": "6120261230010006",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-30 hiratsuka 7R",
-   "diag": {
-    "venue": "hiratsuka",
-    "race_id": "3520261230010007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-30 tamano 7R",
-   "diag": {
-    "venue": "tamano",
-    "race_id": "6120261230010007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2026-12-30 hiratsuka 8R",
-   "diag": {
-    "venue": "hiratsuka",
-    "race_id": "3520261230010008",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  }
- ],
- "tracked": 5681,
- "with_result": 4450,
+ "updated": "2026-12-31 08:19",
+ "failures": [],
+ "tracked": 5699,
+ "with_result": 4458,
  "without_url": 0,
- "pending_eligible": 1231
+ "pending_eligible": 1180
 }
