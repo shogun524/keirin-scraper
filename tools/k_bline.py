@@ -27,11 +27,21 @@ bfit = lambda tr: T2.bfit(tr, BF)
 bapply = lambda ap, M: T2.bapply(ap, M, BF)
 y26 = X.yr == "2026"; h1 = X.date < 20260701
 L = X[lab]
-parts = [bapply(X[y26 & ~h1], bfit(L[L.date < 20260701])), bapply(X[y26 & h1], bfit(L[L.date >= 20260701])), bapply(X[~y26], bfit(L))]
+# 12/30夜: 2025年のS/Bも集めたので、半年ごとの4つに分けて「ほかの3つで学習 → 残り1つを予想」(答えのない期間は全部で学習したもので予想)
+HB = (X.date // 100 % 100 > 6).astype(int) + 2 * (X.yr == "2026").astype(int)
+parts = []
+for k in range(4):
+    trk = L[HB[L.index] != k]
+    if L[HB[L.index] == k].empty:
+        continue
+    parts.append(bapply(X[HB == k], bfit(trk)))
+done = pd.concat(parts).index
+rest = X.index.difference(done)
+if len(rest): parts.append(bapply(X.loc[rest], bfit(L)))
 X = pd.concat([X, pd.concat(parts).reindex(X.index)], axis=1)
 # 主導権AIそのものの当たり
 t = X[lab]; top = t.loc[t.groupby("race_id").pB.idxmax()]
-for h, d in top.groupby(np.where(top.date < 20260701, "1-6月", "7月-")):
+for h, d in top.groupby(top.yr + np.where(top.date // 100 % 100 <= 6, "前半", "後半")):
     print(f"主導権AI {h}: 一番Bを取りそうな選手が実際にB {d.isB.mean()*100:.1f}% ({len(d)}R)", flush=True)
 tl = t.drop_duplicates("lk"); tl = tl.assign(bl=tl.lk.map(t.groupby("lk").isB.max()))
 tl = tl.loc[tl.groupby("race_id").pB_line.idxmax()]; print("  一番Bを取りそうなラインが実際にB", round(tl.bl.mean() * 100, 1), "%")
@@ -43,6 +53,8 @@ y25 = X.yr == "2025"; h25 = X.date < 20250701
 pt = [T2.apply(X[b], T2.fit(X[a], RF), RF) for a, b in ((y25 & h25, y25 & ~h25), (y25 & ~h25, y25 & h25), (y25, ~y25))]
 X = pd.concat([X, pd.concat(pt).reindex(X.index)], axis=1)
 P = dict(objective="binary", learning_rate=0.03, num_leaves=31, min_data_in_leaf=100, feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, num_threads=2)
+X.to_parquet("/home/claude/data_k/k_bline_X.parquet")
+if "--dump" in sys.argv: sys.exit()
 tr = X[(X.ym >= 202501) & (X.ym <= 202511)]; va = X[X.ym == 202512]; te = X[y26].copy()
 VARS = {"今のAI(+展開)": BASE + T2.TK + T2.TS, "+並び順+主導権": BASE + T2.TK + T2.TS + OF + BS}
 IT = {}
