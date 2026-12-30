@@ -242,6 +242,9 @@ def predict(racers, line_text, venue_slug=None, title=None):
     D = features(racers, line_text, venue_slug, title)
     if D.empty:
         return None, None
+    if "t_hier2" in mw.feature_name():   # 12/30: 展開の読み(scripts/tenkai2.py)を使うモデル
+        import tenkai2
+        D = tenkai2.add_live(D)
     for c in mw.feature_name():
         if c not in D: D[c] = np.nan
     X = D[mw.feature_name()].astype(float)   # モデルが覚えている特徴量の順に(古いモデルでも新しいモデルでも動く)
