@@ -260,7 +260,32 @@ def predict(racers, line_text, venue_slug=None, title=None):
         q = 1 / (1 + np.exp(-m3.predict(D[m3.feature_name()].astype(float), raw_score=True)))
         q = np.clip(q * min(3, len(D)) / q.sum(), 0, 0.98)
         out3 = dict(zip(D["car"], q))
+    if "t_hier2" in mw.feature_name():   # 12/30夜: 展開シナリオAI(scripts/tenkai_sc.py)と掛け合わせる
+        try:
+            import tenkai_sc
+            sw, s3, _ = tenkai_sc.live(D)
+            if sw is not None:
+                a = tenkai_sc.ALPHA
+                z = np.exp(a * np.log(np.clip(p1, 1e-9, 1)) + (1 - a) * np.log(np.clip(sw.values, 1e-9, 1))); p1 = z / z.sum()
+                if out3 is not None:
+                    out3 = {c: float(np.clip(a * out3[c] + (1 - a) * v, 0, 0.98)) for c, v in zip(D["car"], s3.values)}
+        except Exception as e:  # noqa: BLE001
+            print("[WARN] 展開シナリオAI:", e)
     return dict(zip(D["car"], p1)), out3
+
+
+def scenarios(racers, line_text, venue_slug=None, title=None):
+    """12/30夜: 展開シナリオ(起こりやすい順)。[{p, type, Sl, Bl, top:[[車番, そのシナリオでの1着率], ...]}, ...] 。無ければ None"""
+    try:
+        import tenkai2, tenkai_sc
+        D = features(racers, line_text, venue_slug, title)
+        if D.empty or D["line_id"].nunique() < 2:
+            return None
+        D = tenkai2.add_live(D)
+        return tenkai_sc.live(D)[2]
+    except Exception as e:  # noqa: BLE001
+        print("[WARN] 展開シナリオ:", e)
+        return None
 
 
 def predict_mkt(racers, line_text, venue_slug=None, title=None):

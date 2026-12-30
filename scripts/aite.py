@@ -237,6 +237,19 @@ def _lp(rd, res, j):
         return None
 
 
+def _sc(rd, res):
+    """12/30夜: 展開シナリオ(上位4つ)。[[起こりやすさ, 型, Sのライン, Bのライン, [[車番, そのシナリオでの1着率]x3]], ...]"""
+    try:
+        import ml_ai
+        ctx = (res.get("ml_ctx") or ["", None]) + [None]
+        S = ml_ai.scenarios(rd.get("racers") or [], ctx[0], ctx[1], ctx[2])
+        if not S: return None
+        return [[round(x["p"], 3), x["type"], x["Sl"], x["Bl"], x["top"]] for x in S[:4]]
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 展開シナリオ: {e}")
+        return None
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -279,7 +292,7 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j), lp=_lp(rd, res, j),
+            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j), lp=_lp(rd, res, j), sc=_sc(rd, res),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)
