@@ -190,3 +190,21 @@ def add_live(D):
         for c in BS:
             D[c] = np.nan
     return D
+
+
+# 12/30夜: EXデータのライン単位(展開): 自分のラインの先頭のちぎり率・番手のちぎられ率・先頭/番手の位置別成績
+LXF = ["ln_front_chigiri", "ln_bante_chigirare", "ln_front_pos_wd", "ln_bante_pos_t3d", "my_front_chigiri_x", "my_bante_chigirare_x"]
+
+
+def add_ex_line(X):
+    X = X.copy()
+    if "lk" not in X:
+        X["lk"] = X["race_id"].astype(str) + "_" + X["line_id"].astype(int).astype(str)
+    for c in ("ex_chigiri", "ex_chigirare", "ex_pos_wd", "ex_pos_t3d"):
+        if c not in X: X[c] = np.nan
+    lead = X[X.lpos == 1].drop_duplicates("lk").set_index("lk"); ban = X[X.lpos == 2].drop_duplicates("lk").set_index("lk")
+    X["ln_front_chigiri"] = X.lk.map(lead.ex_chigiri); X["ln_bante_chigirare"] = X.lk.map(ban.ex_chigirare)
+    X["ln_front_pos_wd"] = X.lk.map(lead.ex_pos_wd); X["ln_bante_pos_t3d"] = X.lk.map(ban.ex_pos_t3d)
+    X["my_front_chigiri_x"] = X.ln_front_chigiri * (X.lpos == 2).astype(int)
+    X["my_bante_chigirare_x"] = X.ln_bante_chigirare * (X.lpos == 1)
+    return X

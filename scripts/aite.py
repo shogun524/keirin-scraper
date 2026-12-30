@@ -201,9 +201,13 @@ def _ex(rd):
         import ml_ai
         T = ml_ai.ex_table().get("racers") or {}
         out = {}
+        vs = (rd.get("race_info") or {}).get("venue")
         for r in rd.get("racers") or []:
             t = T.get(ml_ai.ex_key(r) or "")
-            if t: out[str(r["car"])] = t
+            if t:
+                t = {k: v for k, v in t.items() if k != "venue"}   # 12/30: 場ごとの着数は、このレースの場の分だけ(この場)
+                t["here"] = {"この場": ((T.get(ml_ai.ex_key(r) or "") or {}).get("venue") or {}).get(vs) or [0, 0, 0, 0]}
+                out[str(r["car"])] = t
         return out or None
     except Exception as e:  # noqa: BLE001
         print(f"[WARN] EXデータ: {e}")

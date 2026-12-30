@@ -149,6 +149,8 @@ def table(E):
         for c, vals in CATS.items():
             d[c] = {v: [int((x.fin == 1).sum()), int((x.fin == 2).sum()), int((x.fin == 3).sum()), int((x.fin > 3).sum())] for v in vals for x in [g[g[c] == v]] if len(x)}
         d["lead"] = [int(g.chg_y.sum()), int(g.chg_n.sum())]; d["led"] = [int(g.chd_y.sum()), int(g.chd_n.sum())]
+        # 12/30: 場ごとの着数(Kドリームスの場の名前にそろえる)
+        d["venue"] = {{"iwakidaira": "iwakitaira"}.get(v, v): [int((x.fin == 1).sum()), int((x.fin == 2).sum()), int((x.fin == 3).sum()), int((x.fin > 3).sum())] for v, x in g.groupby("venue_slug")}
         out[f"{nm}_{int(term)}"] = d
     return out
 

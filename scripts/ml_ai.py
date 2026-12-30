@@ -152,12 +152,14 @@ def _ex_feats(D, racers, venue_slug, title):
         for c, val in (("pos", pos), ("rt", rtype(title)), ("bank", bank), ("slot", slot)):
             x = (t.get(c) or {}).get(val) or [0, 0, 0, 0]; m = sum(x)
             v[f"ex_{c}_n"] = m; v[f"ex_{c}_wd"] = (x[0] + K * bw) / (m + K) - bw; v[f"ex_{c}_t3d"] = (sum(x[:3]) + K * bt) / (m + K) - bt
+        x = (t.get("venue") or {}).get(venue_slug or "") or [0, 0, 0, 0]; m = sum(x)   # 12/30: 選手の場ごとの成績
+        v["vn_n"] = m; v["vn_wd"] = (x[0] + K * bw) / (m + K) - bw; v["vn_t3d"] = (sum(x[:3]) + K * bt) / (m + K) - bt
         a = t.get("lead") or [0, 0]; b = t.get("led") or [0, 0]
         v["ex_chigiri"] = (a[0] + 0.6) / (a[1] + 2); v["ex_chigirare"] = (b[0] + 0.6) / (b[1] + 2)
         rows.append(v)
     X = pd.DataFrame(rows, index=D.index)
     for k in X.columns: D[k] = X[k]
-    for c in ["ex_pos_wd", "ex_pos_t3d"]: D[c + "_rk"] = D[c].rank(ascending=False, method="min")
+    for c in ["ex_pos_wd", "ex_pos_t3d", "vn_wd", "vn_t3d"]: D[c + "_rk"] = D[c].rank(ascending=False, method="min")
 
 
 # 12/6夜: 直前にわかる情報の指数(今場所・前場所・前々場所の着順、調子指数、落車、コメント)。
@@ -245,6 +247,8 @@ def predict(racers, line_text, venue_slug=None, title=None):
     if "t_hier2" in mw.feature_name():   # 12/30: 展開の読み(scripts/tenkai2.py)を使うモデル
         import tenkai2
         D = tenkai2.add_live(D)
+        if "ln_front_chigiri" in mw.feature_name():
+            D = tenkai2.add_ex_line(D)
     for c in mw.feature_name():
         if c not in D: D[c] = np.nan
     X = D[mw.feature_name()].astype(float)   # モデルが覚えている特徴量の順に(古いモデルでも新しいモデルでも動く)
