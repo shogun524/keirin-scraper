@@ -383,6 +383,11 @@ def apply(result, racers, odds=None, minutes_to_close=None):
         result["tri_joint"] = jt          # フォーメーション作り(report.render_formation_builder)用
         result["tri_odds"] = dict(odds)
         rebuild(result, jt)
+        try:   # 12/30夜: 3着内率は top3_fix.py(市場の3着内率 + AI)で置き換え
+            import top3_fix
+            top3_fix.apply(result, racers, odds)
+        except Exception as e:  # noqa: BLE001
+            print(f"[WARN] top3_fix: {e}")
         result["fix_mode"] = "odds"
         result["sharpen_tau"] = round(tau, 3)
         return mark_buys(result, odds, ai_top, aj0)
