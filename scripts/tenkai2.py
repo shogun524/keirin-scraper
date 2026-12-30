@@ -21,6 +21,9 @@ TS = ["t_nige", "t_mak", "t_sashi", "t_line", "t_line_rank", "t_win", "t_in", "t
       "race_nige", "race_mak", "race_sashi", "t_line_top"]
 LF = ["size", "fn", "fm", "fs", "ls", "lmx", "lmin", "n1", "n2", "ng", "nj", "nr", "n", "nl", "lf", "lr3", "lr1", "lm", "lm_gap", "lrank", "lmx_gap", "venue", "rc"]
 NAMES = ("rider", "line", "inline", "line12", "line3")
+# 12/30: 並び順(並び予想の書き順=周回の前から)と主導権AI(誰がB=バックを最初に通過するか。Sも)。答えはKドリームスの結果(tools/kd_result_backfill.py)
+OF = ["line_order", "line_order_r", "is_maeuke", "is_last_line"]
+BS = ["pB", "pS", "pB_line", "pB_line_rank", "pB_line_other_max", "pB_rank", "pB_bante", "pB_3ban", "pB_self_front", "pS_line", "pB_max"]
 _M = {}
 
 
@@ -48,6 +51,40 @@ def add_tk(X):
     X["mak_vs_mogaki"] = X.mak_pow.fillna(0) * X.lpos.eq(1) * X.mogaki
     X["line_score_gap"] = X.line_sum / X.lsize - X.groupby("race_id").line_mean.transform("max")
     return X
+
+
+def add_order(X):
+    X = X.copy()
+    X["line_order"] = X.groupby("race_id").line_id.rank(method="dense") - 1
+    X["line_order_r"] = X.line_order / (X.n_lines - 1).replace(0, np.nan)
+    X["is_maeuke"] = (X.line_order == 0).astype(int); X["is_last_line"] = (X.line_order == X.n_lines - 1).astype(int)
+    return X
+
+
+def bfit(tr, BF, rounds=300):
+    import lightgbm as lgb
+    PB = dict(objective="binary", learning_rate=0.05, num_leaves=31, min_data_in_leaf=100, feature_fraction=0.8, bagging_fraction=0.8, bagging_freq=1, lambda_l2=1.0, verbose=-1, num_threads=2)
+    return {k: lgb.train(PB, lgb.Dataset(tr[BF], tr[k]), rounds) for k in ("isB", "isS")}
+
+
+def bapply(ap, M, BF):
+    o = pd.DataFrame(index=ap.index)
+    for k, nm in (("isB", "pB"), ("isS", "pS")):
+        q = pd.Series(M[k].predict(ap[BF].astype(float)), index=ap.index); o[nm] = q / q.groupby(ap.race_id).transform("sum")
+    o["pB_line"] = o.pB.groupby(ap.lk).transform("sum")
+    o["pB_line_rank"] = o.pB_line.groupby(ap.race_id).rank(ascending=False, method="dense")
+    Lb = pd.DataFrame({"r": ap.race_id, "lk": ap.lk, "v": o.pB_line}).drop_duplicates("lk")
+    oth = {}
+    for r, g in Lb.groupby("r"):
+        v = g.set_index("lk").v
+        for k in v.index: oth[k] = v.drop(k).max() if len(v) > 1 else 0.0
+    o["pB_line_other_max"] = ap.lk.map(oth).values
+    o["pB_rank"] = o.pB.groupby(ap.race_id).rank(ascending=False, method="min")
+    o["pB_bante"] = o.pB_line * ap.is_bante.values; o["pB_3ban"] = o.pB_line * ap.is_3ban.values
+    o["pB_self_front"] = o.pB * (ap.lpos.values == 1)
+    o["pS_line"] = o.pS.groupby(ap.lk).transform("sum")
+    o["pB_max"] = o.pB.groupby(ap.race_id).transform("max")
+    return o[BS]
 
 
 def lines(D):
@@ -103,8 +140,11 @@ def apply(ap, M, RF):
     return out[TS]
 
 
-def save(M, RF):
+def save(M, RF, MB=None):
     import json
+    if MB is not None:
+        for k in ("isB", "isS"):
+            MB[k].save_model(os.path.join(HERE, f"tenkai2_{k}.txt"))
     for k in NAMES:
         M[k].save_model(os.path.join(HERE, f"tenkai2_{k}.txt"))
     json.dump(RF, open(os.path.join(HERE, "tenkai2_rf.json"), "w"))
@@ -117,21 +157,22 @@ def load():
         try:
             _M["M"] = {k: lgb.Booster(model_file=os.path.join(HERE, f"tenkai2_{k}.txt")) for k in NAMES}
             _M["RF"] = json.load(open(os.path.join(HERE, "tenkai2_rf.json")))
+            _M["MB"] = {k: lgb.Booster(model_file=os.path.join(HERE, f"tenkai2_{k}.txt")) for k in ("isB", "isS")} if os.path.exists(os.path.join(HERE, "tenkai2_isB.txt")) else None
         except Exception:  # noqa: BLE001
             _M["M"] = None
     return _M["M"], _M.get("RF")
 
 
 def add_live(D):
-    """予想のとき: ml_ai.features の D(1レース分)に 展開の材料・展開の読み を足す。モデルが無ければ NaN"""
+    """予想のとき: ml_ai.features の D(1レース分)に 展開の材料・展開の読み・並び順・主導権 を足す。モデルが無ければ NaN"""
     D = D.copy()
     D["race_id"] = "r"
-    X = add_tk(D)
+    X = add_order(add_tk(D))
     M, RF = load()
-    for c in TK:
+    for c in TK + OF:
         D[c] = X[c].values
     if M is None:
-        for c in TS:
+        for c in TS + BS:
             D[c] = np.nan
         return D
     for c in RF:
@@ -140,4 +181,12 @@ def add_live(D):
     T = apply(X, M, RF)
     for c in TS:
         D[c] = T[c].values
+    MB = _M.get("MB")
+    if MB is not None:
+        B = bapply(X, MB, RF + OF)
+        for c in BS:
+            D[c] = B[c].values
+    else:
+        for c in BS:
+            D[c] = np.nan
     return D
