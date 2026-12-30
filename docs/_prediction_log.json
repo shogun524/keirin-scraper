@@ -1268885,7 +1268885,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_hiratsuka_7": {
@@ -1269107,7 +1269107,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_hiratsuka_8": {
@@ -1269329,7 +1269329,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_hiratsuka_9": {
@@ -1269551,7 +1269551,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_tamano_1": {
@@ -1270740,9 +1270740,30 @@
     74.8
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    4,
+    1,
+    5,
+    7,
+    6,
+    2
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 4,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 22:22"
  },
  "2026-12-30_tamano_6": {
   "date": "2026-12-30",
@@ -1270959,7 +1270980,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_tamano_7": {
@@ -1271181,7 +1271202,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_tamano_8": {
@@ -1271403,7 +1271424,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_tamano_9": {
@@ -1271621,7 +1271642,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-30_takeo_1": {
@@ -1274276,7 +1274297,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_2": {
@@ -1274498,7 +1274519,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_3": {
@@ -1274720,7 +1274741,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_4": {
@@ -1274942,7 +1274963,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_5": {
@@ -1275164,7 +1275185,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_6": {
@@ -1275357,7 +1275378,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_7": {
@@ -1275550,7 +1275571,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_8": {
@@ -1275750,7 +1275771,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_9": {
@@ -1275950,7 +1275971,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_10": {
@@ -1276172,7 +1276193,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_11": {
@@ -1276394,7 +1276415,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_shizuoka_12": {
@@ -1276616,7 +1276637,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_1": {
@@ -1276838,7 +1276859,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_2": {
@@ -1277060,7 +1277081,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_3": {
@@ -1277282,7 +1277303,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_4": {
@@ -1277504,7 +1277525,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_5": {
@@ -1277726,7 +1277747,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_6": {
@@ -1277926,7 +1277947,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_7": {
@@ -1278126,7 +1278147,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_8": {
@@ -1278326,7 +1278347,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_9": {
@@ -1278548,7 +1278569,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_10": {
@@ -1278770,7 +1278791,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_11": {
@@ -1278992,7 +1279013,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_kishiwada_12": {
@@ -1279214,7 +1279235,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_1": {
@@ -1279436,7 +1279457,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_2": {
@@ -1279658,7 +1279679,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_3": {
@@ -1279880,7 +1279901,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_4": {
@@ -1280102,7 +1280123,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_5": {
@@ -1280324,7 +1280345,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_6": {
@@ -1280546,7 +1280567,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_beppu_7": {
@@ -1280768,7 +1280789,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2026-12-31_nagoya_1": {
@@ -1280990,7 +1281011,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_2": {
@@ -1281212,7 +1281233,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_3": {
@@ -1281434,7 +1281455,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_4": {
@@ -1281656,7 +1281677,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_5": {
@@ -1281878,7 +1281899,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_6": {
@@ -1282071,7 +1282092,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_7": {
@@ -1282264,7 +1282285,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_8": {
@@ -1282486,7 +1282507,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_9": {
@@ -1282708,7 +1282729,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_10": {
@@ -1282930,7 +1282951,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_11": {
@@ -1283152,7 +1283173,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  },
  "2026-12-31_nagoya_12": {
@@ -1283374,7 +1283395,7 @@
    ]
   ],
   "result": null,
-  "attempts": 2,
+  "attempts": 3,
   "parser_v": 5
  }
 }

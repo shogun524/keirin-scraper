@@ -155,6 +155,21 @@ function allocSplit(w, B){ var t = w.reduce(function(a, c){ return a + c; }, 0),
   while (sum() > B) { var i = -1, bi = -1e9; r.forEach(function(x, j){ if (x > 100 && x - s[j] > bi) { bi = x - s[j]; i = j; } }); if (i < 0) break; r[i] -= 100; }
   while (sum() + 100 <= B) { var k = 0, bk = -1e9; r.forEach(function(x, j){ if (s[j] - x > bk) { bk = s[j] - x; k = j; } }); r[k] += 100; }
   return r; }
+// 12/30夜: 資金配分AI(競輪の3連単)。来る確率に比例して配るのではなく、オッズの形とラインの形だけで配り方を学んだもの(tools/k_stake.py)。
+//   材料: 買い目の中でのオッズ(対数・平均との差)・全体の人気順、3連単全体から作った理論オッズとの差、1・2着が同じラインか、1着がラインの先頭か番手か
+//   2025年で学習 → 2026年の前半/後半(予算3,000円・100円単位)で均等買いと比べた回収率: 2頭軸 69.8→73.3% / 74.0→77.6%、4車ボックス 70.5→73.3% / 73.1→76.0%、
+//   穴の1着流し 67.5→70.9% / 63.9→68.9%、1着固定流し 72.9→72.6% / 71.0→73.5%
+var KSTAKE = [-0.8146, 0.0208, -0.1494, -0.1494, 0.332, 0.5355, -0.4482];   // lo_dev, lrank, val, val_dev, same_line, a_front, a_bante
+function kStakeW(R, L){ var J = R.j || [], n = nums(R).length, nc = n * (n - 1) * (n - 2), pw = {}, tot = 0, os = [];
+  J.forEach(function(x){ if (x[4] > 0) { pw[x[0]] = (pw[x[0]] || 0) + 1 / x[4]; tot += 1 / x[4]; os.push(x[4]); } });
+  for (var k in pw) pw[k] /= tot || 1;
+  var pos = {}; (R.lp || []).forEach(function(l, li){ l[0].forEach(function(c, i){ pos[c] = [li, i + 1]; }); });
+  var F = L.map(function(x){ var c = x.k.split('-').map(Number), a = pw[c[0]] || 1e-4, b = pw[c[1]] || 1e-4, d = pw[c[2]] || 1e-4;
+    var hv = a * b / Math.max(1e-9, 1 - a) * d / Math.max(1e-9, 1 - a - b), rk = 1 + os.filter(function(o){ return o < x.o; }).length;
+    var pa = pos[c[0]] || [-1 - c[0], 1], pb = pos[c[1]] || [-1 - c[1], 1];
+    return [Math.log(x.o), Math.log(rk / (nc || 1)), Math.log(x.o * hv / 0.75), 0, pa[0] == pb[0] ? 1 : 0, pa[1] == 1 ? 1 : 0, pa[1] == 2 ? 1 : 0]; });
+  var m0 = F.reduce(function(s, f){ return s + f[0]; }, 0) / F.length, m2 = F.reduce(function(s, f){ return s + f[2]; }, 0) / F.length;
+  return F.map(function(f){ var g = [f[0] - m0, f[1], f[2], f[2] - m2, f[4], f[5], f[6]]; return Math.exp(g.reduce(function(s, v, i){ return s + v * KSTAKE[i]; }, 0)); }); }
 function allocBox(R, bt, tks){ if (!tks.length) return '';
   var B = S.budget || 5000, P = probs(R, bt), fb = bt == '3t' && R.tmx > 0 ? R.tmx : 0, miss = 0;
   var L = tks.map(function(k){ var o = oddsOf(R, bt, k), est = false; if (!(o > 0) && fb) { o = fb; est = true; miss++; } return {k:k, o:o, p:P[k] || 0, est:est}; });
@@ -162,7 +177,8 @@ function allocBox(R, bt, tks){ if (!tks.length) return '';
   if (L.some(function(x){ return !(x.o > 0); })) return h + '<div class="empty">オッズが出ると配分が出ます</div>';
   if (L.length * 100 > B) return h + '<div class="empty">予算が足りません(' + L.length + '点なので最低 ' + (L.length * 100).toLocaleString() + '円)</div>';
   L.sort(function(a, b){ return b.p - a.p; });
-  var A = allocSplit(L.map(function(x){ return 1 / x.o; }), B), Bb = allocSplit(L.map(function(x){ return Math.max(x.p, 1e-6); }), B);
+  var KAI = CFG.unit == '車' && bt == '3t';   // 競輪の3連単は B の代わりに資金配分AI
+  var A = allocSplit(L.map(function(x){ return 1 / x.o; }), B), Bb = allocSplit(KAI ? kStakeW(R, L) : L.map(function(x){ return Math.max(x.p, 1e-6); }), B);
   var sm = function(st){ var tot = st.reduce(function(a, c){ return a + c; }, 0), ret = L.map(function(x, i){ return st[i] * x.o; }), ev = L.reduce(function(a, x, i){ return a + x.p * ret[i]; }, 0);
     return {tot:tot, ret:ret, ev:ev, tg:ret.filter(function(r){ return r < tot; }).length, mn:Math.min.apply(null, ret), mx:Math.max.apply(null, ret)}; };
   var a = sm(A), b = sm(Bb), ph = L.reduce(function(s, x){ return s + x.p; }, 0), y = function(v){ return Math.round(v).toLocaleString() + '円'; };
@@ -173,15 +189,15 @@ function allocBox(R, bt, tks){ if (!tks.length) return '';
     + '<button class="btn ghost" data-copy="' + id + '">この配分をコピー</button></div>'; };
   h += '<p class="note" style="padding-top:0">' + L.length + '点 ・ AIの当たる見込み ' + pct(ph, 0) + '。100円単位で予算を使い切るように配ります。' + (miss ? miss + '点はオッズ未取得のため、取れた一番下のオッズ(' + fb + '倍)で計算しています(実際はもっと高い)。' : '') + '</p>';
   h += card('A どれが当たっても同じくらい戻る', 'オッズの低い目に多く置く。トリガミを防ぎ、払戻のぶれが小さい', a, 'A')
-     + card('B AIの見込み重視', 'AIの確率が高い目に多く置く', b, 'B');
-  h += '<table class="t"><thead><tr><th>買い目</th><th>オッズ</th><th>AI</th><th>A 金額<br><small>払戻</small></th><th>B 金額<br><small>払戻</small></th></tr></thead><tbody>';
+     + (KAI ? card('B 資金配分AI(回収率重視)', '来る確率ではなく、オッズの形とラインの形で配る。2026年で均等買いより回収率が約3〜5pt上(1着固定流しは差なし〜+2pt)', b, 'B') : card('B AIの見込み重視', 'AIの確率が高い目に多く置く', b, 'B'));
+  h += '<table class="t"><thead><tr><th>買い目</th><th>オッズ</th><th>AI</th><th>A 金額<br><small>払戻</small></th><th>B' + (CFG.unit == '車' && bt == '3t' ? ' 配分AI' : '') + ' 金額<br><small>払戻</small></th></tr></thead><tbody>';
   L.forEach(function(x, i){ var ev = x.p * x.o;
     h += '<tr><td style="white-space:nowrap"><b>' + x.k + '</b></td><td style="text-align:right">' + (x.est ? '約' : '') + x.o + '</td><td style="text-align:right">' + pct(x.p, 1) + '<small style="display:block;color:' + (ev >= 1 ? '#1F7A3A' : '#999') + '">期待' + ev.toFixed(2) + '</small></td>'
       + '<td style="text-align:right"><b>' + A[i].toLocaleString() + '</b><small style="display:block' + (a.ret[i] < a.tot ? ';color:#C9362F' : '') + '">' + y(a.ret[i]) + '</small></td>'
       + '<td style="text-align:right"><b>' + Bb[i].toLocaleString() + '</b><small style="display:block' + (b.ret[i] < b.tot ? ';color:#C9362F' : '') + '">' + y(b.ret[i]) + '</small></td></tr>'; });
   h += '</tbody></table><p class="note">' + (CFG.unit == '馬'
       ? '競馬(地方競馬・南関東以外の2026年 約5,100レース、3連単)で比べると、AIの上位10点で回収率 A 77%／73%、B 79%／70%(前半／後半)、本命の頭を外した15点で A 72%／75%、B 73%／72%。はっきりした差はなく、Aはトリガミがほぼありませんでした(Bは当たりの1割前後がトリガミ)。迷ったらA。'
-      : '競輪ではまだ過去のオッズで比べていません。') + '「期待」はAIの確率×オッズ(1を超えると得になる目)。</p>';
+      : '競輪の3連単(2025年で学習、2026年の前半/後半・予算3,000円で確認)。均等買いと比べた回収率: 2頭軸 69.8→73.3% / 74.0→77.6%、4車ボックス 70.5→73.3% / 73.1→76.0%、穴の1着流し 67.5→70.9% / 63.9→68.9%、1着固定流し 72.9→72.6% / 71.0→73.5%(A 払戻均等は その間くらい)。どの配り方でも回収率100%は超えません(控除があるため)。') + '「期待」はAIの確率×オッズ(1を超えると得になる目)。</p>';
   S._alloc = {bt:bt, L:L, A:A, B:Bb};
   return h; }
 // ---- 画面
