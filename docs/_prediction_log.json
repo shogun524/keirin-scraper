@@ -1279618,9 +1279618,26 @@
     75.1
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    4,
+    2,
+    3,
+    7,
+    5
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 4,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 09:22"
  },
  "2026-12-31_beppu_2": {
   "date": "2026-12-31",
@@ -1279840,9 +1279857,30 @@
     73.1
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    7,
+    5,
+    4,
+    1,
+    6,
+    2
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 4,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 09:22"
  },
  "2026-12-31_beppu_3": {
   "date": "2026-12-31",
