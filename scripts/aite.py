@@ -250,6 +250,23 @@ def _sc(rd, res):
         return None
 
 
+def _ord(rd, res):
+    """12/31: 着順着差AI → [[車番, 先着できる人数の見込み, 次の順位の人に先着する率], ...](予想着順の順)"""
+    try:
+        import ml_ai
+        ctx = (res.get("ml_ctx") or ["", None]) + [None]
+        O = ml_ai.pair_order(rd.get("racers") or [], ctx[0], ctx[1], ctx[2])
+        if not O: return None
+        out = []
+        for i, (c, ps, vs) in enumerate(O):
+            nxt = O[i + 1][0] if i + 1 < len(O) else None
+            out.append([c, ps, next((v for b, v in vs if b == nxt), None)])
+        return out
+    except Exception as e:  # noqa: BLE001
+        print(f"[WARN] 着順着差AI: {e}")
+        return None
+
+
 def build_data(all_race_data, today):
     from report import VENUE_NAMES
     vo = _venue_order(all_race_data)
@@ -292,7 +309,7 @@ def build_data(all_race_data, today):
             o3f={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("trio_odds") or {}).items()},
             ou={"-".join(map(str, sorted(k))): round(float(v), 1) for k, v in (res.get("quin_odds") or {}).items()},
             ow={"-".join(map(str, sorted(k))): round(float(v if not isinstance(v, (list, tuple)) else v[0]), 1) for k, v in (res.get("wide_odds") or {}).items()},
-            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j), lp=_lp(rd, res, j), sc=_sc(rd, res),
+            res=_res_of(info), tk=_tenkai(res, info), cx=_ctx(res, info), ex=_ex(rd), ax=_axis(rd, res, j), lp=_lp(rd, res, j), sc=_sc(rd, res), od2=_ord(rd, res),
             j=j))
     races.sort(key=lambda r: (r["vi"], r["no"]))
     now = datetime.datetime.now(JST)

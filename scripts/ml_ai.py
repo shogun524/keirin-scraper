@@ -288,6 +288,23 @@ def scenarios(racers, line_text, venue_slug=None, title=None):
         return None
 
 
+def pair_order(racers, line_text, venue_slug=None, title=None):
+    """12/31: 着順着差AI(scripts/pair_ai.py)。全員の予想着順(最下位まで)。無ければ None"""
+    try:
+        import tenkai2, tenkai_sc, pair_ai
+        D = features(racers, line_text, venue_slug, title)
+        if D.empty or D["line_id"].nunique() < 2:
+            return None
+        D = tenkai2.add_ex_line(tenkai2.add_live(D))
+        sw, s3, _ = tenkai_sc.live(D)
+        if sw is not None:
+            D["sc_win"] = sw.values; D["sc_top3"] = s3.values
+        return pair_ai.order(D)
+    except Exception as e:  # noqa: BLE001
+        print("[WARN] 着順着差AI:", e)
+        return None
+
+
 def predict_mkt(racers, line_text, venue_slug=None, title=None):
     """12/27: 「予想オッズ」。オッズが出る前に、市場(確定2車単オッズから出した1着率)がどうなりそうかを予想する(ml_ai_mkt.txt)。
     → {車番: 市場の1着率の予想}。モデルが無ければ None"""
