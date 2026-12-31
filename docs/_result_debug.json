@@ -1,8 +1,18 @@
 {
- "updated": "2026-12-31 19:25",
- "failures": [],
+ "updated": "2026-12-31 20:26",
+ "failures": [
+  {
+   "race": "2026-12-31 nagoya 12R",
+   "diag": {
+    "venue": "nagoya",
+    "race_id": "4220261230020012",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  }
+ ],
  "tracked": 5699,
- "with_result": 4496,
+ "with_result": 4498,
  "without_url": 0,
- "pending_eligible": 1182
+ "pending_eligible": 1183
 }
