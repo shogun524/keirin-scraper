@@ -558,10 +558,12 @@ def main():
     if not light:
         clean_stale_venue_dirs(set(by_venue.keys()))
 
-    if light:   # 終わったレースの結果を取る(トップのカードに結果を出すため。全体の更新では後で取る)
+    # 終わったレースの結果を取る(トップのカード・AI相手選びに結果を出すため)。12/31: 全体の更新でも、ページを作る前に取る
+    #   (前は全体の更新では後で取っていたので、1時間おきの軽い更新が止まっていると、ページに結果が1回遅れでしか出なかった)
+    if True:
         try:
             import nb_log
-            nb_log.tally(max_fetch=40)
+            nb_log.tally(max_fetch=40 if light else 150)
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] 結果の取得に失敗: {e}")
     # トップページ（競輪場一覧）

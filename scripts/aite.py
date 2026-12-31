@@ -182,7 +182,7 @@ def _axis(rd, res, j):
     try:
         import ml_ai
         p1 = {}
-        for a, b, c, p, _ in j: p1[a] = p1.get(a, 0) + p
+        for a, b, c, p, *_ in j: p1[a] = p1.get(a, 0) + p
         if not p1: return None
         f = max(p1, key=p1.get)
         ctx = (res.get("ml_ctx") or ["", None]) + [None]
