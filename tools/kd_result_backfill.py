@@ -21,7 +21,7 @@ def parse(h):
         c = [TAG.sub("", x).strip() for x in TD.findall(tr)]
         if len(c) < 8 or not c[2].isdigit():
             continue
-        out.append(dict(fin=c[1], car=int(c[2]), agari=c[5], kim=c[6], sb=c[7]))
+        out.append(dict(fin=c[1], car=int(c[2]), sa=c[4], agari=c[5], kim=c[6], sb=c[7]))   # 12/31: 着差(sa)も
     return out or None
 
 
