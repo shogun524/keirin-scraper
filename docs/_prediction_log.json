@@ -1276736,9 +1276736,30 @@
     95.7
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    2,
+    5,
+    7,
+    4,
+    1,
+    3,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 4,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 16:13"
  },
  "2026-12-31_shizuoka_12": {
   "date": "2026-12-31",
@@ -1276958,9 +1276979,30 @@
     98.0
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    1,
+    4,
+    7,
+    5,
+    2,
+    3,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 4,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 16:13"
  },
  "2026-12-31_kishiwada_1": {
   "date": "2026-12-31",
@@ -1279287,9 +1279329,30 @@
     101.6
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    4,
+    2,
+    1,
+    5,
+    3,
+    7,
+    6
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 5,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 16:13"
  },
  "2026-12-31_kishiwada_11": {
   "date": "2026-12-31",
@@ -1279509,9 +1279572,24 @@
     93.3
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    2,
+    1,
+    4,
+    3
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 4,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 16:13"
  },
  "2026-12-31_kishiwada_12": {
   "date": "2026-12-31",
@@ -1279732,7 +1279810,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2026-12-31_beppu_1": {
@@ -1281642,9 +1281720,30 @@
     73.2
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    2,
+    5,
+    7,
+    1,
+    6,
+    4
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 3,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2026-12-31 16:13"
  },
  "2026-12-31_nagoya_2": {
   "date": "2026-12-31",
