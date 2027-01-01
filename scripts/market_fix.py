@@ -385,7 +385,9 @@ def apply(result, racers, odds=None, minutes_to_close=None):
         rebuild(result, jt)
         try:   # 12/30夜: 3着内率は top3_fix.py(市場の3着内率 + AI)で置き換え
             import top3_fix
-            top3_fix.apply(result, racers, odds)
+            if top3_fix.apply(result, racers, odds) is not None or result.get("top3_fix"):
+                # 1/2: ◎(先頭)は3着内率の順。成績の記録(prediction_log の order)もこの並び
+                result["rows"].sort(key=lambda r: (-r.get("place_rate", 0), -r.get("adjusted", 0)))
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] top3_fix: {e}")
         result["fix_mode"] = "odds"

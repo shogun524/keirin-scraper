@@ -907,7 +907,7 @@ def render_tag_line(result):
     tags = honmei_tags.race_tags(result)
     names = {r["car"]: r["name"] for r in result.get("rows") or []}
     if not tags:
-        mk = honmei_tags.marks(result.get("rows") or [])
+        mk = honmei_tags.marks(result.get("rows") or [], result)
         h = next((c for c, m in mk.items() if m == "◎"), None)
         return (f'<div>◎ <b>{h}番 {names.get(h, "")}</b> <span class="st">(◎の過去 {honmei_tags.MARK_STATS["◎"]}。'
                 f'一言はオッズが出てから)</span></div>') if h else ""
@@ -929,7 +929,7 @@ def render_race_card(race_data, tab_id):
     top = result["top"]
     high_prob = result["is_high_prob"]
 
-    mks = honmei_tags.marks(result["rows"])
+    mks = honmei_tags.marks(result["rows"], result)
     tags = honmei_tags.race_tags(result)
     aip = honmei_tags.ai_probs(result["rows"])
     odds_mode = result.get("fix_mode") == "odds"
@@ -3587,7 +3587,7 @@ def _print_card_html(rd):
         flags.append("value")
 
     shown = {r["car"]: float(r.get("adjusted") or 0) for r in rows}
-    order = sorted(shown, key=lambda c: -shown[c])
+    order = honmei_tags.honmei_order(result) or sorted(shown, key=lambda c: -shown[c])   # 1/2: オッズ後は3着内率の順
     mk = {c: m for c, m in zip(order, "◎○▲△×")}
     ms = _mkt_share(result)
     pop = {c: i + 1 for i, c in enumerate(sorted(ms, key=lambda c: -ms[c]))}
@@ -4690,7 +4690,7 @@ def _jra_card(rd, vi):
     rows = result["rows"]
     odds_mode = result.get("fix_mode") == "odds"
     aip = honmei_tags.ai_probs(rows)
-    mks = honmei_tags.marks(rows)
+    mks = honmei_tags.marks(rows, result)
     tags = honmei_tags.race_tags(result)
     ms = _mkt_share(result)
     pop = {c: i + 1 for i, c in enumerate(sorted(ms, key=lambda c: -ms[c]))}
@@ -4701,7 +4701,7 @@ def _jra_card(rd, vi):
     # 1着率は1つに統一(11/28): オッズがあるときはAIとオッズを合わせた込%(過去5万レースで当たり方が一番正確)、無いときはAI
     shown = ({r["car"]: r["adjusted"] for r in rows} if odds_mode else {c: v * 100 for c, v in cw.items()})
     top = max(shown, key=shown.get) if shown else top
-    mks = {c: m for c, m in zip(sorted(shown, key=lambda c: -shown[c]), "◎○▲△")}   # 印もこの1着率の順
+    mks = {c: m for c, m in zip(honmei_tags.honmei_order(result) or sorted(shown, key=lambda c: -shown[c]), "◎○▲△")}   # 印: オッズ後は3着内率の順(1/2)、前は1着率の順
     # 12/2夜: おすすめの頭 = 1着率10%以上で、頭にした合成3倍の買い目の期待値の平均が一番高い選手(0.70以下=買わなくていい は除く)。
     # 過去約5万レース: 1着率1位を頭にするより回収が高い 2025 77%(1位74%)・2026 76%(1位70%)、約3か月ごと8期間すべてで上回った(差は2〜10%)
     best_head, skip_heads = _head_labels(result, shown, info) if odds_mode else (None, set())

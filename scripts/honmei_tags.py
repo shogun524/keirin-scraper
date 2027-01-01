@@ -78,7 +78,7 @@ CSS = (".tg{display:inline-block;font-size:10.5px;font-weight:700;padding:1px 6p
 GUIDE = ('<details class="kguide"><summary>見かた(数字は2026年 約2万4千レースの実際)</summary><ul>'
          '<li><b>1着率</b> … オッズ込みの1着率(込%)。オッズが出る前はAIの1着率を実際に合わせて直したもの。'
          'どの帯も実際とほぼ合う(差1〜2pt)。小さい「AI」はオッズを使わないAIの1着率。</li>'
-         '<li><b>印 ◎○▲△</b> … AI(方程式込み・オッズなし)の1着率の順。◎ 勝率43%・3着内77% / ○ 22%・63% / ▲ 12%・44% / △ 9%・38%。</li>'
+         '<li><b>印 ◎○▲△</b> … オッズが出たあとは3着内率(オッズ込みの予測精度モデル)の順(◎の3着内 約81%)。オッズが出る前はAI(方程式込み・オッズなし)の1着率の順。</li>'
          '<li><b>一言</b>(◎が何番人気か) … 普通=1〜2番人気(◎の勝率46%・3着内80%) / 注意=3番人気(15%・56%) / '
          '危険！=4番人気以下(11%・41%) / 推し=注意・危険のときの1番人気(38%・73%)。</li>'
          '<li><b>買い目</b> … 推奨=過去の回収率が100%を超えた形 / 参考=買うならこれ(72〜85%)。3連単タブで自分でも組める。</li>'
@@ -89,7 +89,20 @@ def ai_probs(rows):
     return {r["car"]: (r.get("ai_raw") if r.get("ai_raw") is not None else r["adjusted"]) for r in rows}
 
 
-def marks(rows):
+def honmei_order(result):
+    """1/2: オッズが出ていて3着内率の予測精度モデル(top3_fix)が入ったレースは、◎○▲△を3着内率の順にする。
+    (2026年 約2.25万レース・前半⇄後半: ◎の3着内 人気80.8/80.4% → 81.4/81.2%、今の1着率順 AI 79.7/79.2%)
+    戻り: 車番の並び。使えないときは None"""
+    rows = (result or {}).get("rows") or []
+    if not (result or {}).get("top3_fix") or not rows or any(r.get("place_rate") is None for r in rows):
+        return None
+    return [r["car"] for r in sorted(rows, key=lambda r: (-r["place_rate"], -r.get("adjusted", 0)))]
+
+
+def marks(rows, result=None):
+    o = honmei_order(result) if result is not None else None
+    if o:
+        return {c: m for c, m in zip(o, "◎○▲△")}
     a = ai_probs(rows)
     return {c: m for c, m in zip(sorted(a, key=lambda c: -a[c]), "◎○▲△")}
 
