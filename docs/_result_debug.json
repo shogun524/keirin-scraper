@@ -1,24 +1,6 @@
 {
- "updated": "2027-01-01 19:49",
+ "updated": "2027-01-01 20:36",
  "failures": [
-  {
-   "race": "2027-01-01 shizuoka 8R",
-   "diag": {
-    "venue": "shizuoka",
-    "race_id": "3820261231020008",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
-  {
-   "race": "2027-01-01 kishiwada 8R",
-   "diag": {
-    "venue": "kishiwada",
-    "race_id": "5620261231020008",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2027-01-01 kishiwada 11R",
    "error": "着順が壊れて見えるため記録しない",
@@ -39,17 +21,26 @@
    ]
   },
   {
-   "race": "2027-01-01 nagoya 10R",
+   "race": "2027-01-01 nagoya 12R",
    "diag": {
     "venue": "nagoya",
-    "race_id": "4220261230030010",
+    "race_id": "4220261230030012",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2027-01-01 hiratsuka 1R",
+   "diag": {
+    "venue": "hiratsuka",
+    "race_id": "3520261230030001",
     "primary": "skipped",
     "day_parsed": false
    }
   }
  ],
  "tracked": 5791,
- "with_result": 4563,
+ "with_result": 4567,
  "without_url": 0,
  "pending_eligible": 1207
 }
