@@ -563,6 +563,7 @@ def main():
     if True:
         try:
             import nb_log
+            nb_log.ensure(all_race_data, today)
             nb_log.tally(max_fetch=40 if light else 150)
         except Exception as e:  # noqa: BLE001
             print(f"[WARN] 結果の取得に失敗: {e}")

@@ -90,6 +90,33 @@ def log(all_race_data, today):
     print(f"[INFO] AIの買い目を記録しました({n}レース)")
 
 
+def ensure(all_race_data, today):
+    """1/1: 結果を取るための控え。締切を過ぎたあとに初めて更新が動いた日でも、全レースの結果がページに出るように、
+    まだ記録していないレースを買い目なしで入れておく(朝一番の更新ではオッズがまだ出ず、買い目が作れないため記録されていなかった)"""
+    d = _load(); bd = _board(today); n = 0
+    for rd in all_race_data:
+        info = rd.get("race_info") or {}
+        try:
+            no = int(info["race_no"])
+        except (KeyError, ValueError, TypeError):
+            continue
+        key = f"{today.isoformat()}_{info.get('venue')}_{no}"
+        if key in d: continue
+        rid, close_at = bd.get((info.get("venue"), no), (None, None))
+        if not rid: continue
+        if close_at is None:
+            try:
+                h, m = map(int, (info.get("deadline") or "").split(":"))
+                close_at = datetime.datetime(today.year, today.month, today.day, h, m, tzinfo=JST).timestamp()
+            except ValueError:
+                continue
+        d[key] = dict(date=today.isoformat(), venue=info["venue"], race_no=no, rid=rid, close_at=close_at, n_cars=len((rd.get("prediction") or {}).get("rows") or []),
+                      logged_at=int(time.time()), ca={}, p1={}, rules={}, stub=True)
+        n += 1
+    if n:
+        _save(d); print(f"[INFO] 結果を取るための控えを{n}レース分入れました")
+
+
 def tally(max_fetch=150):
     import nk_api
     d = _load()
