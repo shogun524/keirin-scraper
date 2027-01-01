@@ -1,0 +1,38 @@
+name: 競輪 オッズ・結果の軽い更新を1回だけ(頼まれたとき)
+
+# 1/1: 常駐の更新(refresh.yml・keeper.yml)は止めているので、外から15分おきに1回ずつ起動する。
+# 出走表は1時間おきのフル更新(daily.yml)が保存したものを使い、オッズと結果だけ取り直してページを書き直す(2〜3分)。
+# 通知(ntfy)は星野さんの指示で止めているので送らない。
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4 numpy pandas lightgbm
+      - name: オッズと結果を取り直してページを更新
+        env:
+          KEIRIN_LIGHT: "1"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          (cd scripts && timeout -s ABRT 600 python -u -X faulthandler run_daily.py > /tmp/light.log 2>&1) || { echo "軽い更新に失敗"; tail -60 /tmp/light.log; exit 1; }
+          tail -5 /tmp/light.log
+          git add docs/ cache/odds_final/ 2>/dev/null || git add docs/
+          if ! git diff --staged --quiet; then
+            git commit -q -m "chore: オッズと結果を取り直してページを更新 ($(TZ=Asia/Tokyo date +'%m-%d %H:%M'))"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs -q && git push -q && break || { git rebase --abort 2>/dev/null; sleep 5; }; done
+          fi
