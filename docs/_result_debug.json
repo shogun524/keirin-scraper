@@ -1,15 +1,6 @@
 {
- "updated": "2027-01-01 18:25",
+ "updated": "2027-01-01 19:33",
  "failures": [
-  {
-   "race": "2027-01-01 toride 5R",
-   "diag": {
-    "venue": "toride",
-    "race_id": "2320270101010005",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2027-01-01 shizuoka 8R",
    "diag": {
@@ -46,10 +37,19 @@
     7,
     1
    ]
+  },
+  {
+   "race": "2027-01-01 hiroshima 10R",
+   "diag": {
+    "venue": "hiroshima",
+    "race_id": "6220270101010010",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 5791,
- "with_result": 4557,
+ "with_result": 4562,
  "without_url": 0,
  "pending_eligible": 1206
 }

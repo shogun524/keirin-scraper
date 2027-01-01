@@ -5,112 +5,112 @@
     "堅い": {
       "syn1.5": {
         "all": {
-          "races": 1099,
-          "hits": 669,
-          "points": 11564,
-          "return": 10100.5,
-          "hit_pct": 60.9,
+          "races": 1102,
+          "hits": 670,
+          "points": 11603,
+          "return": 10135.1,
+          "hit_pct": 60.8,
           "roi_pct": 87.3
         },
         "live": {
-          "races": 1099,
-          "hits": 669,
-          "points": 11564,
-          "return": 10100.5,
-          "hit_pct": 60.9,
+          "races": 1102,
+          "hits": 670,
+          "points": 11603,
+          "return": 10135.1,
+          "hit_pct": 60.8,
           "roi_pct": 87.3
         }
       },
       "top5": {
         "all": {
-          "races": 1099,
+          "races": 1102,
           "hits": 521,
-          "points": 5495,
+          "points": 5510,
           "return": 4971.6,
-          "hit_pct": 47.4,
-          "roi_pct": 90.5
+          "hit_pct": 47.3,
+          "roi_pct": 90.2
         },
         "live": {
-          "races": 1099,
+          "races": 1102,
           "hits": 521,
-          "points": 5495,
+          "points": 5510,
           "return": 4971.6,
-          "hit_pct": 47.4,
-          "roi_pct": 90.5
+          "hit_pct": 47.3,
+          "roi_pct": 90.2
         }
       },
       "top10": {
         "all": {
-          "races": 1099,
-          "hits": 690,
-          "points": 10990,
-          "return": 9826.7,
-          "hit_pct": 62.8,
-          "roi_pct": 89.4
+          "races": 1102,
+          "hits": 691,
+          "points": 11020,
+          "return": 9861.3,
+          "hit_pct": 62.7,
+          "roi_pct": 89.5
         },
         "live": {
-          "races": 1099,
-          "hits": 690,
-          "points": 10990,
-          "return": 9826.7,
-          "hit_pct": 62.8,
-          "roi_pct": 89.4
+          "races": 1102,
+          "hits": 691,
+          "points": 11020,
+          "return": 9861.3,
+          "hit_pct": 62.7,
+          "roi_pct": 89.5
         }
       }
     },
     "中間": {
       "syn1.5": {
         "all": {
-          "races": 1355,
-          "hits": 791,
-          "points": 28680,
-          "return": 24495.8,
+          "races": 1357,
+          "hits": 793,
+          "points": 28721,
+          "return": 24574.2,
           "hit_pct": 58.4,
-          "roi_pct": 85.4
+          "roi_pct": 85.6
         },
         "live": {
-          "races": 1355,
-          "hits": 791,
-          "points": 28680,
-          "return": 24495.8,
+          "races": 1357,
+          "hits": 793,
+          "points": 28721,
+          "return": 24574.2,
           "hit_pct": 58.4,
-          "roi_pct": 85.4
+          "roi_pct": 85.6
         }
       },
       "top5": {
         "all": {
-          "races": 1355,
+          "races": 1357,
           "hits": 420,
-          "points": 6775,
+          "points": 6785,
           "return": 6700.5,
           "hit_pct": 31.0,
-          "roi_pct": 98.9
+          "roi_pct": 98.8
         },
         "live": {
-          "races": 1355,
+          "races": 1357,
           "hits": 420,
-          "points": 6775,
+          "points": 6785,
           "return": 6700.5,
           "hit_pct": 31.0,
-          "roi_pct": 98.9
+          "roi_pct": 98.8
         }
       },
       "top10": {
         "all": {
-          "races": 1355,
-          "hits": 583,
-          "points": 13550,
-          "return": 11880.3,
-          "hit_pct": 43.0,
-          "roi_pct": 87.7
+          "races": 1357,
+          "hits": 585,
+          "points": 13570,
+          "return": 11958.7,
+          "hit_pct": 43.1,
+          "roi_pct": 88.1
         },
         "live": {
-          "races": 1355,
-          "hits": 583,
-          "points": 13550,
-          "return": 11880.3,
-          "hit_pct": 43.0,
-          "roi_pct": 87.7
+          "races": 1357,
+          "hits": 585,
+          "points": 13570,
+          "return": 11958.7,
+          "hit_pct": 43.1,
+          "roi_pct": 88.1
         }
       }
     },
