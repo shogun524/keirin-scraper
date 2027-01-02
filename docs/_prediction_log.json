@@ -1317001,7 +1317001,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2027-01-02_hiroshima_1": {
@@ -1319397,9 +1319397,22 @@
     99.2
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    5,
+    3,
+    1
+   ],
+   "ranks": [
+    1,
+    2,
+    3
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2027-01-02 20:35"
  },
  "2027-01-02_hiroshima_11": {
   "date": "2027-01-02",
@@ -1319620,7 +1319633,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2027-01-02_hiroshima_12": {
@@ -1319842,7 +1319855,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2027-01-02_beppu_1": {

@@ -1,27 +1,6 @@
 {
- "updated": "2027-01-02 19:31",
+ "updated": "2027-01-02 20:35",
  "failures": [
-  {
-   "race": "2027-01-02 shizuoka 6R",
-   "error": "着順が壊れて見えるため記録しない",
-   "cars": [
-    7,
-    3,
-    4,
-    1,
-    2,
-    5
-   ]
-  },
-  {
-   "race": "2027-01-02 kishiwada 7R",
-   "diag": {
-    "venue": "kishiwada",
-    "race_id": "5620261231030007",
-    "primary": "skipped",
-    "day_parsed": false
-   }
-  },
   {
    "race": "2027-01-02 toride 12R",
    "diag": {
@@ -30,10 +9,28 @@
     "primary": "skipped",
     "day_parsed": false
    }
+  },
+  {
+   "race": "2027-01-02 hiroshima 11R",
+   "diag": {
+    "venue": "hiroshima",
+    "race_id": "6220270101020011",
+    "primary": "skipped",
+    "day_parsed": false
+   }
+  },
+  {
+   "race": "2027-01-02 hiroshima 12R",
+   "diag": {
+    "venue": "hiroshima",
+    "race_id": "6220270101020012",
+    "primary": "skipped",
+    "day_parsed": false
+   }
   }
  ],
  "tracked": 5873,
- "with_result": 4622,
+ "with_result": 4623,
  "without_url": 0,
- "pending_eligible": 1227
+ "pending_eligible": 1229
 }
