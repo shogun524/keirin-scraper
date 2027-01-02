@@ -1302187,7 +1302187,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 5,
+  "attempts": 6,
   "parser_v": 5
  },
  "2027-01-01_hiratsuka_2": {
@@ -1302817,7 +1302817,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2027-01-01_hiratsuka_5": {
@@ -1303017,7 +1303017,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_hiratsuka_6": {
@@ -1303217,7 +1303217,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_hiratsuka_7": {
@@ -1303417,7 +1303417,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_hiratsuka_8": {
@@ -1303592,7 +1303592,7 @@
   },
   "ev": null,
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_hiratsuka_9": {
@@ -1303792,7 +1303792,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_tamano_1": {
@@ -1303992,7 +1303992,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2027-01-01_tamano_2": {
@@ -1304192,7 +1304192,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2027-01-01_tamano_3": {
@@ -1304392,7 +1304392,7 @@
    ]
   ],
   "result": null,
-  "attempts": 4,
+  "attempts": 5,
   "parser_v": 5
  },
  "2027-01-01_tamano_4": {
@@ -1304592,7 +1304592,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_tamano_5": {
@@ -1304792,7 +1304792,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_tamano_6": {
@@ -1304992,7 +1304992,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_tamano_7": {
@@ -1305192,7 +1305192,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_tamano_8": {
@@ -1305392,7 +1305392,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_tamano_9": {
@@ -1305592,7 +1305592,7 @@
    ]
   ],
   "result": null,
-  "attempts": 3,
+  "attempts": 4,
   "parser_v": 5
  },
  "2027-01-01_beppu_1": {
@@ -1319790,9 +1319790,30 @@
     65.2
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    7,
+    3,
+    1,
+    5,
+    4,
+    6,
+    2
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 1,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2027-01-02 10:23"
  },
  "2027-01-02_beppu_4": {
   "date": "2027-01-02",
@@ -1320012,9 +1320033,24 @@
     80.7
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    3,
+    5,
+    2,
+    4
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2027-01-02 10:23"
  },
  "2027-01-02_beppu_5": {
   "date": "2027-01-02",
@@ -1320235,7 +1320271,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2027-01-02_beppu_6": {
@@ -1321383,7 +1321419,7 @@
    ]
   ],
   "result": null,
-  "attempts": 1,
+  "attempts": 2,
   "parser_v": 5
  },
  "2027-01-02_matsuyama_4": {
@@ -1321604,9 +1321640,30 @@
     76.8
    ]
   ],
-  "result": null,
+  "result": {
+   "finish_order": [
+    4,
+    2,
+    7,
+    3,
+    5,
+    6,
+    1
+   ],
+   "ranks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "winner_kimarite": null
+  },
   "attempts": 0,
-  "parser_v": 5
+  "parser_v": 5,
+  "res_at": "2027-01-02 10:23"
  },
  "2027-01-02_matsuyama_5": {
   "date": "2027-01-02",
@@ -1321827,7 +1321884,7 @@
    ]
   ],
   "result": null,
-  "attempts": 0,
+  "attempts": 1,
   "parser_v": 5
  },
  "2027-01-02_matsuyama_6": {

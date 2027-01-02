@@ -24338,9 +24338,9 @@
   "森 柾斗__beppu": {
     "name": "森 柾斗",
     "venue": "beppu",
-    "races": 2,
-    "wins": 1,
-    "top3": 2,
+    "races": 3,
+    "wins": 2,
+    "top3": 3,
     "kimarite": {
       "逃": 0,
       "捲": 0,
@@ -71294,9 +71294,9 @@
   "石川 航大__beppu": {
     "name": "石川 航大",
     "venue": "beppu",
-    "races": 2,
+    "races": 3,
     "wins": 1,
-    "top3": 2,
+    "top3": 3,
     "kimarite": {
       "逃": 0,
       "捲": 0,
@@ -109423,7 +109423,7 @@
   "高谷__beppu": {
     "name": "高谷",
     "venue": "beppu",
-    "races": 4,
+    "races": 5,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -109449,7 +109449,7 @@
   "木村__beppu": {
     "name": "木村",
     "venue": "beppu",
-    "races": 8,
+    "races": 9,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -109553,7 +109553,7 @@
   "岡田__beppu": {
     "name": "岡田",
     "venue": "beppu",
-    "races": 2,
+    "races": 3,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -111880,7 +111880,7 @@
   "竹内__beppu": {
     "name": "竹内",
     "venue": "beppu",
-    "races": 6,
+    "races": 7,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -213358,9 +213358,9 @@
   "大谷 靖茂__beppu": {
     "name": "大谷 靖茂",
     "venue": "beppu",
-    "races": 1,
+    "races": 2,
     "wins": 0,
-    "top3": 1,
+    "top3": 2,
     "kimarite": {
       "逃": 0,
       "捲": 0,
@@ -213553,7 +213553,7 @@
   "作田__matsuyama": {
     "name": "作田",
     "venue": "matsuyama",
-    "races": 1,
+    "races": 2,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -213618,7 +213618,7 @@
   "西本__beppu": {
     "name": "西本",
     "venue": "beppu",
-    "races": 1,
+    "races": 2,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -213657,7 +213657,7 @@
   "橋本__matsuyama": {
     "name": "橋本",
     "venue": "matsuyama",
-    "races": 1,
+    "races": 2,
     "wins": 0,
     "top3": 0,
     "kimarite": {
@@ -213722,9 +213722,9 @@
   "安谷屋 将志__matsuyama": {
     "name": "安谷屋 将志",
     "venue": "matsuyama",
-    "races": 1,
+    "races": 2,
     "wins": 0,
-    "top3": 1,
+    "top3": 2,
     "kimarite": {
       "逃": 0,
       "捲": 0,
@@ -216854,6 +216854,97 @@
   },
   "高嶋__matsuyama": {
     "name": "高嶋",
+    "venue": "matsuyama",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "疋田 敏__beppu": {
+    "name": "疋田 敏",
+    "venue": "beppu",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "三木 健治__beppu": {
+    "name": "三木 健治",
+    "venue": "beppu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "高木 竜司__beppu": {
+    "name": "高木 竜司",
+    "venue": "beppu",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "田中 洋輔__matsuyama": {
+    "name": "田中 洋輔",
+    "venue": "matsuyama",
+    "races": 1,
+    "wins": 1,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "徳永 泰粋__matsuyama": {
+    "name": "徳永 泰粋",
+    "venue": "matsuyama",
+    "races": 1,
+    "wins": 0,
+    "top3": 1,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "堂村__matsuyama": {
+    "name": "堂村",
+    "venue": "matsuyama",
+    "races": 1,
+    "wins": 0,
+    "top3": 0,
+    "kimarite": {
+      "逃": 0,
+      "捲": 0,
+      "差": 0,
+      "マ": 0
+    }
+  },
+  "野上__matsuyama": {
+    "name": "野上",
     "venue": "matsuyama",
     "races": 1,
     "wins": 0,
